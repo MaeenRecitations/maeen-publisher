@@ -16,7 +16,7 @@ KIND = {"Reel": "reel", "For you (Reel)": "reel", "Name of Allah (post)": "image
         "For you (post)": "image", "Carousel": "carousel"}
 # Threads: 3 a day (decided 2 Dec): the Name, carousel first slide, the "for you" post
 THREADS = {"Name of Allah (post)", "Carousel", "For you (post)"}
-# Daily Story: share the 9 AM Reel to Stories 3 hours later (extra feature 2)
+# Daily Story: share the 9 AM Reel to Stories 2 hours later (extra feature 2)
 STORY_SLOT = "09:00 AM"
 
 def topic_for(label, caption):
@@ -84,7 +84,7 @@ def main(month_dir, out):
                 it["threads_topic"] = topic_for(label, body)
                 it["threads_file"] = fl[0]
             if f"{hh}:{mm} {ap}" == STORY_SLOT and it["kind"] == "reel":
-                it["story_after_minutes"] = 180
+                it["story_after_minutes"] = 120
             items.append(it)
     json.dump({"timezone": "Asia/Bahrain", "items": items}, open(out, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
