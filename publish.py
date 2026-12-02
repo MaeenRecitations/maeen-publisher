@@ -141,6 +141,8 @@ def th_post(it, tok, uid):
 def main():
     sched = json.load(open(sys.argv[1], encoding="utf-8"))
     month_root = os.environ.get("MONTH_ROOT")  # local copy of the media, for file checks
+    if not DRY and not os.environ.get("META_PAGE_TOKEN"):
+        print("Posting is off: no META_PAGE_TOKEN secret yet."); return
     tok, page, ig = env("META_PAGE_TOKEN"), env("FB_PAGE_ID"), env("IG_USER_ID")
     if "--status" in sys.argv:
         print("Instagram quota used/total:", ig_quota(tok, ig)); return
