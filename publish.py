@@ -8,18 +8,17 @@ Run every few minutes (GitHub Actions or any timer). Each run posts what is due 
 
 Settings come from environment variables (stored as secrets, never in files):
   META_PAGE_TOKEN   Page access token (Facebook Login) for the Ma'een Page
-  FB_PAGE_ID        Ma'een Facebook Page id
-  IG_USER_ID        Instagram professional account id linked to the Page
-  THREADS_TOKEN     Threads user token (threads_basic, threads_content_publish)
-  THREADS_USER_ID   Threads user id
-  MEDIA_BASE_URL    public base address where the month folders are served
-  GRAPH_VERSION     optional, default v24.0
+  THREADS_TOKEN     Threads long-lived token of the Ma'een Threads profile
+  FB_PAGE_ID, IG_USER_ID, THREADS_USER_ID   optional: found from the tokens if not set
+  MEDIA_BASE_URL    optional, default the GitHub Pages address
+  GRAPH_VERSION     optional, default v26.0
+Safety: every run checks the accounts are the Ma'een ones (EXPECT_USERNAME) before posting.
 """
 import json, os, re, sys, time, urllib.parse
 from datetime import datetime, timedelta, timezone
 import requests
 
-V = os.environ.get("GRAPH_VERSION", "v24.0")
+V = os.environ.get("GRAPH_VERSION", "v26.0")
 G = f"https://graph.facebook.com/{V}"
 T = "https://graph.threads.net/v1.0"
 WINDOW = timedelta(minutes=90)        # an item missed by more than this is skipped and reported
@@ -80,11 +79,11 @@ def checks(it, state, month_root):
 
 # ---------- Instagram ----------
 def ig_wait(cid, tok, kind):
-    for _ in range(60):
+    for _ in range(24):  # about 6 minutes
         s = call("GET", f"{G}/{cid}", fields="status_code,status", access_token=tok)
-        if s.get("status_code") == "FINISHED": return
+        if s.get("status_code") in ("FINISHED", "PUBLISHED"): return
         if s.get("status_code") in ("ERROR", "EXPIRED"): raise RuntimeError(f"Instagram {kind} processing: {s}")
-        time.sleep(10)
+        time.sleep(15)
     raise RuntimeError("Instagram processing timed out")
 
 def ig_quota(tok, ig):
@@ -95,7 +94,9 @@ def ig_quota(tok, ig):
 def ig_post(it, tok, ig, story=False):
     cap = it["caption"]
     if story:
-        cid = call("POST", f"{G}/{ig}/media", media_type="STORIES", video_url=url(it["files"][0]), access_token=tok)["id"]
+        f = it["files"][0]
+        media = {"video_url": url(f)} if f.endswith(".mp4") else {"image_url": url(f)}
+        cid = call("POST", f"{G}/{ig}/media", media_type="STORIES", access_token=tok, **media)["id"]
         ig_wait(cid, tok, "story")
     elif it["kind"] == "reel":
         cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(it["files"][0]),
@@ -139,14 +140,56 @@ def th_post(it, tok, uid):
     time.sleep(30)  # Meta recommends waiting before publishing a Threads container
     return call("POST", f"{T}/{uid}/threads_publish", creation_id=c, access_token=tok)["id"]
 
+EXPECT = os.environ.get("EXPECT_USERNAME", "maeenrecitations").lower()
+
+def accounts(tok):
+    """Find and check the Ma'een Page, Instagram and Threads ids. Stops if any is not Ma'een."""
+    page = os.environ.get("FB_PAGE_ID") or call("GET", f"{G}/me", fields="id", access_token=tok)["id"]
+    p = call("GET", f"{G}/{page}", fields="name,username,instagram_business_account{id,username}", access_token=tok)
+    if (p.get("username") or "").lower() != EXPECT:
+        raise SystemExit(f"STOP: Page token belongs to '{p.get('username') or p.get('name')}', not {EXPECT}")
+    iga = p.get("instagram_business_account") or {}
+    ig = os.environ.get("IG_USER_ID") or iga.get("id")
+    if (iga.get("username") or "").lower() != EXPECT:
+        raise SystemExit(f"STOP: linked Instagram is '{iga.get('username')}', not {EXPECT}")
+    th = None
+    if os.environ.get("THREADS_TOKEN"):
+        me = call("GET", f"{T}/me", fields="id,username", access_token=os.environ["THREADS_TOKEN"])
+        if (me.get("username") or "").lower() != EXPECT:
+            raise SystemExit(f"STOP: Threads token belongs to '{me.get('username')}', not {EXPECT}")
+        th = os.environ.get("THREADS_USER_ID") or me["id"]
+    return page, ig, th
+
+def test_post(tok, page, ig, th):
+    """One welcome post on each platform: Instagram Story, Facebook photo, Threads image."""
+    t = json.load(open(os.path.join(HERE, "test", "welcome.json"), encoding="utf-8"))
+    it = {"id": "welcome", "kind": "image", "files": [t["file"]], "caption": t["caption"],
+          "caption_fb": t["caption"], "threads_file": t["file"], "threads_text": t["threads_text"],
+          "threads_topic": "Quran"}
+    for plat in sys.argv[sys.argv.index("--test") + 1:] or ["instagram-story", "facebook", "threads"]:
+        try:
+            if plat == "instagram-story": pid = ig_post(it, tok, ig, story=True)
+            elif plat == "facebook": pid = fb_post(it, tok, page)
+            elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
+            else: continue
+            log(item="welcome", platform=plat, result="posted", post_id=pid)
+        except Exception as e:
+            log(item="welcome", platform=plat, result="error", why=str(e)[:500])
+
 def main():
     sched = json.load(open(sys.argv[1], encoding="utf-8"))
     month_root = os.environ.get("MONTH_ROOT")  # local copy of the media, for file checks
     if not DRY and not os.environ.get("META_PAGE_TOKEN"):
         print("Posting is off: no META_PAGE_TOKEN secret yet."); return
-    tok, page, ig = env("META_PAGE_TOKEN"), env("FB_PAGE_ID"), env("IG_USER_ID")
+    tok = env("META_PAGE_TOKEN")
+    if DRY and not os.environ.get("META_PAGE_TOKEN"):
+        page, ig, th = "<page>", "<ig>", "<threads>"
+    else:
+        page, ig, th = accounts(tok)
     if "--status" in sys.argv:
-        print("Instagram quota used/total:", ig_quota(tok, ig)); return
+        print("Accounts OK:", EXPECT, "| Instagram quota used/total:", ig_quota(tok, ig)); return
+    if "--test" in sys.argv:
+        test_post(tok, page, ig, th); return
     state = load_state()
     now = datetime.now(timezone.utc)
     if "--now" in sys.argv: now = datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1])
@@ -172,7 +215,9 @@ def main():
                     pid = ig_post(it, tok, ig)
                 elif plat == "instagram-story": pid = ig_post(it, tok, ig, story=True)
                 elif plat == "facebook": pid = fb_post(it, tok, page)
-                elif plat == "threads": pid = th_post(it, env("THREADS_TOKEN"), env("THREADS_USER_ID"))
+                elif plat == "threads":
+                    if not th: raise RuntimeError("no THREADS_TOKEN secret yet")
+                    pid = th_post(it, os.environ["THREADS_TOKEN"], th)
                 state["done"][key] = pid
                 if plat == "instagram": state["keys"][it["content_key"]] = it["id"]
                 log(item=it["id"], platform=plat, result="posted", post_id=pid)

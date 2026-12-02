@@ -3,7 +3,13 @@ name: Ma'een publisher
 on:
   schedule:
     - cron: "*/10 * * * *"   # every 10 minutes (GitHub may start runs a few minutes late)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal = post what is due; status = check accounts only; test = one welcome post on each platform"
+        default: normal
+        type: choice
+        options: [normal, status, test]
 concurrency: publisher
 permissions:
   contents: write
@@ -18,13 +24,15 @@ jobs:
       - name: Post what is due
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           MONTH_ROOT: media
-        run: python3 publish.py schedule.json
+          EXPECT_USERNAME: maeenrecitations
+        run: |
+          case "${{ github.event.inputs.mode }}" in
+            status) python3 publish.py schedule.json --status ;;
+            test)   python3 publish.py schedule.json --test ;;
+            *)      python3 publish.py schedule.json ;;
+          esac
       - name: Save the posting record
         if: always()
         run: |
