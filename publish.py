@@ -49,7 +49,8 @@ def save_state(s):
     json.dump(s, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 def url(path):
-    return env("MEDIA_BASE_URL").rstrip("/") + "/" + urllib.parse.quote(path)
+    base = os.environ.get("MEDIA_BASE_URL") or "https://maeenrecitations.github.io/maeen-publisher/media"
+    return base.rstrip("/") + "/" + urllib.parse.quote(path)
 
 def call(method, u, **params):
     for attempt in range(3):

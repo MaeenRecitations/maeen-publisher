@@ -7,6 +7,6 @@ Posts Ma'een's daily content to Instagram, the Facebook Page and Threads through
 - `media/`: the images and Reels, served to Meta through GitHub Pages.
 
 Secrets (Settings > Secrets and variables > Actions): META_PAGE_TOKEN, FB_PAGE_ID, IG_USER_ID, THREADS_TOKEN, THREADS_USER_ID.
-Variable: MEDIA_BASE_URL = https://maeenrecitations.github.io/maeen-publisher/media
+Media address: https://maeenrecitations.github.io/maeen-publisher/media (built in; a MEDIA_BASE_URL variable can override it).
 
 Posting stays off until those secrets exist; a run without them stops before posting anything.
