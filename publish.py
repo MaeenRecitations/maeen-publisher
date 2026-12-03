@@ -177,6 +177,13 @@ def test_post(tok, page, ig, th):
             elif plat == "instagram-container":  # quiet: container only, never published
                 pid = call("POST", f"{G}/{ig}/media", media_type="STORIES", image_url=url(t["file"]), access_token=tok)["id"]
             elif plat == "facebook": pid = fb_post(it, tok, page, hidden=True)  # welcome is already on the Page
+            elif plat == "ig-check":   # quiet: process Reel containers for each file in CHECK_FILES, never publish
+                res = []
+                for f in os.environ.get("CHECK_FILES", "").split():
+                    cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(f), access_token=tok)["id"]
+                    try: ig_wait(cid, tok, "check"); res.append(f"{f}: OK")
+                    except Exception as e: res.append(f"{f}: {e}")
+                pid = " | ".join(res)
             elif plat == "instagram-reel": pid = ig_post(it, tok, ig)        # public test Reel
             elif plat == "facebook-reel": pid = fb_post(it, tok, page)       # public test Reel
             elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
