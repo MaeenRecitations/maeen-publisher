@@ -17,7 +17,7 @@ Posts Ma'een's daily content to Instagram (@maeenrecitations) and the Facebook P
 ## Files
 
 - `schedule.json`: every post with its time (Bahrain time), files and captions. Built from a month folder by `build_schedule.py`.
-- `publish.py`: runs every 10 minutes from `.github/workflows/publish.yml`. It posts what is due, checks each post first and records the results in `state/`.
+- `publish.py`: runs every minute inside a long-running `.github/workflows/publish.yml` job. Each run stays up about 5 h 40 min and then starts the next one, because GitHub's own timer can be hours late (a 30-minute timer is only a backup). It posts what is due, checks each post first and records the results in `state/`.
 - `media/`: the images and Reels, served to Meta through GitHub Pages at https://maeenrecitations.github.io/maeen-publisher/media
 - `test/welcome.json`: the welcome post used by the test modes.
 
