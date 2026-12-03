@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal = post what is due; status = check accounts only; test = one welcome post on each platform"
+        description: "normal = post what is due; status = check accounts only; test = one welcome post on each platform; quiettest = permission calls with nothing public"
         default: normal
         type: choice
-        options: [normal, status, test]
+        options: [normal, status, test, quiettest]
 concurrency: publisher
 permissions:
   contents: write
@@ -31,6 +31,7 @@ jobs:
           case "${{ github.event.inputs.mode }}" in
             status) python3 publish.py schedule.json --status ;;
             test)   python3 publish.py schedule.json --test ;;
+            quiettest) python3 publish.py schedule.json --test instagram-container facebook ;;
             *)      python3 publish.py schedule.json ;;
           esac
       - name: Save the posting record
