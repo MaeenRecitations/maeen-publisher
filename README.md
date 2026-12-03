@@ -7,8 +7,9 @@ Posts Ma'een's daily content to Instagram (@maeenrecitations) and the Facebook P
 - Meta app: **Ma'een Poster** (id 1683780863735140). It's live and has only the Instagram and Page use cases. Never add ads or oEmbed use cases, because they block publishing. The old app "Ma'een Publisher" is archived.
 - Key: the GitHub secret `META_PAGE_TOKEN` holds a never-expiring Page token made with Ma'een Poster. Changing the Facebook password can cancel it. If that happens, make a new one (Graph API Explorer > extend token > `me/accounts`) and overwrite the secret.
 - Checks done 3 Dec: the status check passed, the welcome Story was posted, and the quiet test passed.
-- December (month 1) is scheduled by hand in Meta through 29 Dec. Instagram auto-shares to Facebook until 29 Dec, and that is switched off on 29 Dec (reminder set).
-- Automatic posting (month 2, 180 items, 6 a day) starts **30 Dec at 9 AM Bahrain time** and runs to 28 Jan.
+- Hand-scheduled Business Suite posts run up to Fri 4 Dec. On Sat 5 Dec the person deletes the remaining hand-scheduled posts and turns Instagram's auto-share to Facebook off.
+- Automatic posting (month 2, 180 items, 6 a day: 4 Reels + 2 carousels) starts **Sat 5 Dec at 9 AM Bahrain time** and runs to Sun 3 Jan. Every post ends with the fixed Ruqaa end card.
+- Month 3 starts Mon 4 Jan with the 75 rebuilt December posts (/mnt/project-files/instagram/month-3-start/), and the rest is due by mid-January.
 - Reels use the v2 sound library and the end card (made with mkreel5). Sound 07 "layl night" was removed and must never be used.
 - Threads is paused. It will be added about a week after posting works and needs `THREADS_TOKEN`, `THREADS_APP_SECRET` and `GH_PAT`. Until then, `publish.py` skips Threads quietly.
 - Next: month 3 (Ramadan), ready before 28 Jan.
@@ -26,5 +27,8 @@ Posts Ma'een's daily content to Instagram (@maeenrecitations) and the Facebook P
 - `status`: check the accounts and the Instagram daily quota.
 - `test`: post the welcome Story on Instagram and a hidden photo on Facebook.
 - `quiettest`: make the same permission calls with nothing public.
+- `igcheck`: have Instagram process the Reels listed in `files` (paths separated by |) without publishing them.
+
+Error 2207076 from Instagram usually means it couldn't fetch the file yet, for example because GitHub Pages hadn't finished deploying. Wait for the deploy, then retry.
 
 Only `META_PAGE_TOKEN` is needed now. The Page and Instagram ids are looked up automatically.
