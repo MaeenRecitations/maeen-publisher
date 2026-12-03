@@ -1,25 +1,30 @@
 # Goes in the repository at .github/workflows/publish.yml
+# GitHub's own timer often starts runs hours late, so "normal" mode stays awake for ~5h45m,
+# checks every minute, and then starts the next run itself. The timer below is only a backup
+# that restarts the chain if it ever stops.
 name: Ma'een publisher
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may start runs a few minutes late)
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal = post what is due; status = check accounts only; test = one welcome post on each platform; quiettest = permission calls with nothing public"
+        description: "normal = post what is due (keeps running); status = check accounts only; test = welcome Story + hidden FB photo; quiettest = permission calls with nothing public; igcheck = process files on Instagram without publishing"
         default: normal
         type: choice
-        options: [normal, status, test, quiettest, versetest, versefix, verseig, igcheck]
+        options: [normal, status, test, quiettest, igcheck, versetest, verseig]
       files:
-        description: "igcheck only: media paths to test-process on Instagram (separated by |), nothing is published"
+        description: "igcheck only: media paths separated by |"
         default: ""
         type: string
-concurrency: publisher
+concurrency: publisher-${{ github.event.inputs.mode || 'normal' }}
 permissions:
   contents: write
+  actions: write
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,20 +36,35 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           MONTH_ROOT: media
           EXPECT_USERNAME: maeenrecitations
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+          CHECK_FILES: ${{ github.event.inputs.files }}
         run: |
-          case "${{ github.event.inputs.mode }}" in
-            status) python3 publish.py schedule.json --status ;;
-            test)   python3 publish.py schedule.json --test ;;
-            versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
-            versefix) DELETE_IDS="18100422908124426 2079340466103881" TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --delete --test instagram-reel facebook-reel ;;
-            verseig) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
-            igcheck) CHECK_FILES="${{ github.event.inputs.files }}" python3 publish.py schedule.json --test ig-check ;;
+          git config user.name "maeen-publisher"
+          git config user.email "actions@users.noreply.github.com"
+          save() { git add state/ && git commit -qm "posting record" && { git pull -q --rebase && git push -q || true; } || true; }
+          case "$MODE" in
+            status)    python3 publish.py schedule.json --status ;;
+            test)      python3 publish.py schedule.json --test ;;
             quiettest) python3 publish.py schedule.json --test instagram-container facebook ;;
-            *)      python3 publish.py schedule.json ;;
+            igcheck)   python3 publish.py schedule.json --test ig-check ;;
+            versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
+            verseig)   TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
+            *)
+              fail=0; end=$((SECONDS + 20400))      # about 5 h 40 min
+              while [ $SECONDS -lt $end ]; do
+                git pull -q --rebase || true        # pick up schedule changes
+                python3 publish.py schedule.json || fail=1
+                save
+                sleep 60
+              done
+              # start the next run before this one ends (the backup timer also does this)
+              curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/publish.yml/dispatches" \
+                -d '{"ref":"main","inputs":{"mode":"normal"}}'
+              exit $fail ;;
           esac
       - name: Save the posting record
         if: always()
         run: |
-          git config user.name "maeen-publisher"
-          git config user.email "actions@users.noreply.github.com"
-          git add state/ && git commit -m "posting record" && git push || true
+          git add state/ && git commit -qm "posting record" && { git pull -q --rebase && git push -q || true; } || true

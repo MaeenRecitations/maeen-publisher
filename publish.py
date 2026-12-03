@@ -179,7 +179,7 @@ def test_post(tok, page, ig, th):
             elif plat == "facebook": pid = fb_post(it, tok, page, hidden=True)  # welcome is already on the Page
             elif plat == "ig-check":   # quiet: process Reel containers for each file in CHECK_FILES, never publish
                 res = []
-                for f in [f.strip() for f in os.environ.get("CHECK_FILES", "").split("|") if f.strip()]:
+                for f in [f.strip() for f in os.environ.get("CHECK_FILES") or "".split("|") if f.strip()]:
                     cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(f), access_token=tok)["id"]
                     try: ig_wait(cid, tok, "check"); res.append(f"{f}: OK")
                     except Exception as e: res.append(f"{f}: {e}")
@@ -222,6 +222,8 @@ def main():
         for plat, at in jobs:
             key = f"{it['id']}:{plat}"
             if key in state["done"] or now < at: continue
+            last = state.setdefault("tried", {}).get(key)   # after an error, wait 5 minutes before retrying
+            if last and (now - datetime.fromisoformat(last)).total_seconds() < 300: continue
             if plat == "threads" and not th:   # Threads is off until its token is added
                 state["done"][key] = "threads-off"; continue
             if now > at + WINDOW:
@@ -244,6 +246,7 @@ def main():
                 if plat == "instagram": state["keys"][it["content_key"]] = it["id"]
                 log(item=it["id"], platform=plat, result="posted", post_id=pid)
             except Exception as e:  # leave it undone so the next run retries inside the window
+                state.setdefault("tried", {})[key] = now.isoformat()
                 log(item=it["id"], platform=plat, result="error", why=str(e)[:500]); problems += 1
             save_state(state)
     save_state(state)
