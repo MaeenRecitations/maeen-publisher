@@ -12,3 +12,4 @@
 {"item": "v003_139b", "platform": "facebook-reel", "result": "posted", "post_id": "1669366274842481", "at": "2026-12-03T15:52:40+00:00"}
 {"item": "v003_139b", "platform": "instagram-reel", "result": "error", "why": "Instagram reel processing: {'id': '18119128853609690', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}", "at": "2026-12-03T15:55:43+00:00"}
 {"item": "welcome", "platform": "ig-check", "result": "posted", "post_id": "test/v003_139_old.mp4: OK | test/v003_139b.mp4: OK | test/reel-201-check.mp4: OK", "at": "2026-12-03T16:00:44+00:00"}
+{"item": "v003_139b", "platform": "instagram-reel", "result": "posted", "post_id": "18124091962749278", "at": "2026-12-03T16:02:12+00:00"}
