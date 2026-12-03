@@ -13,9 +13,10 @@ HEAD = re.compile(r"^===== (\d\d):(\d\d) (AM|PM) · ([^·]+?) · (.+?) =====$", 
 TAG = re.compile(r"#\S+")
 
 KIND = {"Reel": "reel", "For you (Reel)": "reel", "Name of Allah (post)": "image",
+        "Name of Allah (carousel)": "carousel",
         "For you (post)": "image", "Carousel": "carousel"}
 # Threads: 3 a day (decided 2 Dec): the Name, carousel first slide, the "for you" post
-THREADS = {"Name of Allah (post)", "Carousel", "For you (post)"}
+THREADS = {"Name of Allah (post)", "Name of Allah (carousel)", "Carousel", "For you (post)"}
 # Daily Story: share the 9 AM Reel to Stories 2 hours later (extra feature 2)
 STORY_SLOT = "09:00 AM"
 
