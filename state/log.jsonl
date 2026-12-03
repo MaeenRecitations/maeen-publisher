@@ -4,3 +4,7 @@
 {"item": "welcome", "platform": "facebook", "result": "posted", "post_id": "122106928227560793", "at": "2026-12-03T14:20:00+00:00"}
 {"item": "v003_139", "platform": "instagram-reel", "result": "posted", "post_id": "18100422908124426", "at": "2026-12-03T15:39:10+00:00"}
 {"item": "v003_139", "platform": "facebook-reel", "result": "posted", "post_id": "2079340466103881", "at": "2026-12-03T15:39:16+00:00"}
+{"item": "delete", "post_id": "18100422908124426", "result": "error", "why": "https://graph.facebook.com/v26.0/18100422908124426 -> 400 {'message': '(#10) Insufficient permissions to access this data', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'ACAkotUGF-62gHhBRAkGP89'}", "at": "2026-12-03T15:45:12+00:00"}
+{"item": "delete", "post_id": "2079340466103881", "result": "deleted", "at": "2026-12-03T15:45:16+00:00"}
+{"item": "v003_139b", "platform": "instagram-reel", "result": "error", "why": "Instagram reel processing: {'id': '18119128325609690', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}", "at": "2026-12-03T15:45:33+00:00"}
+{"item": "v003_139b", "platform": "facebook-reel", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 404 Not Found\"}}", "at": "2026-12-03T15:45:34+00:00"}
