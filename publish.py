@@ -218,7 +218,7 @@ def main():
     for it in sched["items"]:
         when = datetime.fromisoformat(it["when"])
         jobs = [(p, when) for p in it["platforms"]]
-        if it.get("story_after_minutes"): jobs.append(("instagram-story", when + timedelta(minutes=it["story_after_minutes"])))
+        if it.get("story_after_minutes") is not None: jobs.append(("instagram-story", when + timedelta(minutes=it["story_after_minutes"])))
         for plat, at in jobs:
             key = f"{it['id']}:{plat}"
             if key in state["done"] or now < at: continue
