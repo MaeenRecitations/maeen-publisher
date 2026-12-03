@@ -54,7 +54,7 @@ def url(path):
 def call(method, u, **params):
     for attempt in range(3):
         r = requests.request(method, u, data=params if method == "POST" else None,
-                             params=params if method == "GET" else None, timeout=120)
+                             params=params if method in ("GET", "DELETE") else None, timeout=120)
         if r.status_code < 500: break
         time.sleep(10 * (attempt + 1))
     j = r.json() if r.content else {}
@@ -197,6 +197,11 @@ def main():
         page, ig, th = accounts(tok)
     if "--status" in sys.argv:
         print("Accounts OK:", EXPECT, "| Instagram quota used/total:", ig_quota(tok, ig)); return
+    if "--delete" in sys.argv:   # delete our own test posts by id (e.g. a test Reel to replace)
+        for pid in os.environ.get("DELETE_IDS", "").split():
+            try: call("DELETE", f"{G}/{pid}", access_token=tok); log(item="delete", post_id=pid, result="deleted")
+            except Exception as e: log(item="delete", post_id=pid, result="error", why=str(e)[:400])
+        if "--test" not in sys.argv: return
     if "--test" in sys.argv:
         test_post(tok, page, ig, th); return
     state = load_state()
