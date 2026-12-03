@@ -11,7 +11,7 @@ on:
         type: choice
         options: [normal, status, test, quiettest, versetest, versefix, verseig, igcheck]
       files:
-        description: "igcheck only: media paths to test-process on Instagram (space separated), nothing is published"
+        description: "igcheck only: media paths to test-process on Instagram (separated by |), nothing is published"
         default: ""
         type: string
 concurrency: publisher

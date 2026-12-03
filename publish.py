@@ -179,7 +179,7 @@ def test_post(tok, page, ig, th):
             elif plat == "facebook": pid = fb_post(it, tok, page, hidden=True)  # welcome is already on the Page
             elif plat == "ig-check":   # quiet: process Reel containers for each file in CHECK_FILES, never publish
                 res = []
-                for f in os.environ.get("CHECK_FILES", "").split():
+                for f in [f.strip() for f in os.environ.get("CHECK_FILES", "").split("|") if f.strip()]:
                     cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(f), access_token=tok)["id"]
                     try: ig_wait(cid, tok, "check"); res.append(f"{f}: OK")
                     except Exception as e: res.append(f"{f}: {e}")
