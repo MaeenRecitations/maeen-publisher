@@ -115,8 +115,11 @@ def ig_post(it, tok, ig, story=False):
     return call("POST", f"{G}/{ig}/media_publish", creation_id=cid, access_token=tok)["id"]
 
 # ---------- Facebook Page ----------
-def fb_post(it, tok, page):
+def fb_post(it, tok, page, hidden=False):
     msg = it["caption_fb"]
+    if hidden:   # test only: an unpublished photo proves the key works without a public post
+        return call("POST", f"{G}/{page}/photos", url=url(it["files"][0]), message=msg,
+                    published="false", access_token=tok)["id"]
     if it["kind"] == "reel":
         st = call("POST", f"{G}/{page}/video_reels", upload_phase="start", access_token=tok)
         vid = st["video_id"]
@@ -161,7 +164,7 @@ def accounts(tok):
     return page, ig, th
 
 def test_post(tok, page, ig, th):
-    """One welcome post on each platform: Instagram Story, Facebook photo, Threads image."""
+    """Welcome test: Instagram Story, a hidden (unpublished) Facebook photo, Threads image."""
     t = json.load(open(os.path.join(HERE, "test", "welcome.json"), encoding="utf-8"))
     it = {"id": "welcome", "kind": "image", "files": [t["file"]], "caption": t["caption"],
           "caption_fb": t["caption"], "threads_file": t["file"], "threads_text": t["threads_text"],
@@ -170,7 +173,7 @@ def test_post(tok, page, ig, th):
     for plat in sys.argv[sys.argv.index("--test") + 1:] or default:
         try:
             if plat == "instagram-story": pid = ig_post(it, tok, ig, story=True)
-            elif plat == "facebook": pid = fb_post(it, tok, page)
+            elif plat == "facebook": pid = fb_post(it, tok, page, hidden=True)  # welcome is already on the Page
             elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
             else: continue
             log(item="welcome", platform=plat, result="posted", post_id=pid)
