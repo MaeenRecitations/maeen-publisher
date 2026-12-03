@@ -8,3 +8,5 @@
 {"item": "delete", "post_id": "2079340466103881", "result": "deleted", "at": "2026-12-03T15:45:16+00:00"}
 {"item": "v003_139b", "platform": "instagram-reel", "result": "error", "why": "Instagram reel processing: {'id': '18119128325609690', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}", "at": "2026-12-03T15:45:33+00:00"}
 {"item": "v003_139b", "platform": "facebook-reel", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 404 Not Found\"}}", "at": "2026-12-03T15:45:34+00:00"}
+{"item": "v003_139b", "platform": "instagram-reel", "result": "error", "why": "Instagram reel processing: {'id': '18119128739609690', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}", "at": "2026-12-03T15:52:27+00:00"}
+{"item": "v003_139b", "platform": "facebook-reel", "result": "posted", "post_id": "1669366274842481", "at": "2026-12-03T15:52:40+00:00"}
