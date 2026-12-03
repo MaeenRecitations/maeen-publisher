@@ -165,8 +165,9 @@ def accounts(tok):
 
 def test_post(tok, page, ig, th):
     """Welcome test: Instagram Story, a hidden (unpublished) Facebook photo, Threads image."""
-    t = json.load(open(os.path.join(HERE, "test", "welcome.json"), encoding="utf-8"))
-    it = {"id": "welcome", "kind": "image", "files": [t["file"]], "caption": t["caption"],
+    t = json.load(open(os.path.join(HERE, os.environ.get("TEST_FILE") or "test/welcome.json"), encoding="utf-8"))
+    name = os.path.splitext(os.path.basename(t["file"]))[0] if os.environ.get("TEST_FILE") else "welcome"
+    it = {"id": name, "kind": "reel" if t["file"].endswith(".mp4") else "image", "files": [t["file"]], "caption": t["caption"],
           "caption_fb": t["caption"], "threads_file": t["file"], "threads_text": t["threads_text"],
           "threads_topic": "Quran"}
     default = ["instagram-story", "facebook"] + (["threads"] if th else [])
@@ -176,11 +177,13 @@ def test_post(tok, page, ig, th):
             elif plat == "instagram-container":  # quiet: container only, never published
                 pid = call("POST", f"{G}/{ig}/media", media_type="STORIES", image_url=url(t["file"]), access_token=tok)["id"]
             elif plat == "facebook": pid = fb_post(it, tok, page, hidden=True)  # welcome is already on the Page
+            elif plat == "instagram-reel": pid = ig_post(it, tok, ig)        # public test Reel
+            elif plat == "facebook-reel": pid = fb_post(it, tok, page)       # public test Reel
             elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
             else: continue
-            log(item="welcome", platform=plat, result="posted" if plat != "instagram-container" else "container-only", post_id=pid)
+            log(item=it["id"], platform=plat, result="posted" if plat != "instagram-container" else "container-only", post_id=pid)
         except Exception as e:
-            log(item="welcome", platform=plat, result="error", why=str(e)[:500])
+            log(item=it["id"], platform=plat, result="error", why=str(e)[:500])
 
 def main():
     sched = json.load(open(sys.argv[1], encoding="utf-8"))

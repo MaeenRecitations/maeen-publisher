@@ -9,7 +9,7 @@ on:
         description: "normal = post what is due; status = check accounts only; test = one welcome post on each platform; quiettest = permission calls with nothing public"
         default: normal
         type: choice
-        options: [normal, status, test, quiettest]
+        options: [normal, status, test, quiettest, versetest]
 concurrency: publisher
 permissions:
   contents: write
@@ -31,6 +31,7 @@ jobs:
           case "${{ github.event.inputs.mode }}" in
             status) python3 publish.py schedule.json --status ;;
             test)   python3 publish.py schedule.json --test ;;
+            versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
             quiettest) python3 publish.py schedule.json --test instagram-container facebook ;;
             *)      python3 publish.py schedule.json ;;
           esac
