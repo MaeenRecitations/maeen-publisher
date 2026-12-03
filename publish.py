@@ -166,7 +166,8 @@ def test_post(tok, page, ig, th):
     it = {"id": "welcome", "kind": "image", "files": [t["file"]], "caption": t["caption"],
           "caption_fb": t["caption"], "threads_file": t["file"], "threads_text": t["threads_text"],
           "threads_topic": "Quran"}
-    for plat in sys.argv[sys.argv.index("--test") + 1:] or ["instagram-story", "facebook", "threads"]:
+    default = ["instagram-story", "facebook"] + (["threads"] if th else [])
+    for plat in sys.argv[sys.argv.index("--test") + 1:] or default:
         try:
             if plat == "instagram-story": pid = ig_post(it, tok, ig, story=True)
             elif plat == "facebook": pid = fb_post(it, tok, page)
@@ -201,6 +202,8 @@ def main():
         for plat, at in jobs:
             key = f"{it['id']}:{plat}"
             if key in state["done"] or now < at: continue
+            if plat == "threads" and not th:   # Threads is off until its token is added
+                state["done"][key] = "threads-off"; continue
             if now > at + WINDOW:
                 state["done"][key] = "missed"; log(item=it["id"], platform=plat, result="missed"); problems += 1; continue
             errs = checks(it, state, month_root)
@@ -216,7 +219,6 @@ def main():
                 elif plat == "instagram-story": pid = ig_post(it, tok, ig, story=True)
                 elif plat == "facebook": pid = fb_post(it, tok, page)
                 elif plat == "threads":
-                    if not th: raise RuntimeError("no THREADS_TOKEN secret yet")
                     pid = th_post(it, os.environ["THREADS_TOKEN"], th)
                 state["done"][key] = pid
                 if plat == "instagram": state["keys"][it["content_key"]] = it["id"]
