@@ -84,8 +84,8 @@ def main(month_dir, out):
                 it["threads_text"] = threads_text(body, None)
                 it["threads_topic"] = topic_for(label, body)
                 it["threads_file"] = fl[0]
-            # every post also goes to the Instagram Story 10 minutes later (person, 3 Dec)
-            it["story_after_minutes"] = 10
+            # every post also goes to the Instagram Story 10 minutes (same time as the post; person, 3 Dec)
+            it["story_after_minutes"] = 0
             items.append(it)
     json.dump({"timezone": "Asia/Bahrain", "items": items}, open(out, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
