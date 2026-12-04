@@ -179,8 +179,11 @@ def test_post(tok, page, ig, th):
             elif plat == "facebook": pid = fb_post(it, tok, page, hidden=True)  # welcome is already on the Page
             elif plat == "ig-check":   # quiet: process Reel containers for each file in CHECK_FILES, never publish
                 res = []
-                for f in [f.strip() for f in os.environ.get("CHECK_FILES") or "".split("|") if f.strip()]:
-                    cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(f), access_token=tok)["id"]
+                for f in [f.strip() for f in (os.environ.get("CHECK_FILES") or "").split("|") if f.strip()]:
+                    if f.lower().endswith((".jpg", ".jpeg", ".png")):
+                        cid = call("POST", f"{G}/{ig}/media", image_url=url(f), is_carousel_item="true", access_token=tok)["id"]
+                    else:
+                        cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(f), access_token=tok)["id"]
                     try: ig_wait(cid, tok, "check"); res.append(f"{f}: OK")
                     except Exception as e: res.append(f"{f}: {e}")
                 pid = " | ".join(res)
