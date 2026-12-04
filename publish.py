@@ -213,6 +213,18 @@ def main():
         test_post(tok, page, ig, th); return
     state = load_state()
     now = datetime.now(timezone.utc)
+    if "--prune" in sys.argv:   # weekly: delete media no future item needs (copies stay in the content bank)
+        keep = set()
+        for it in sched["items"]:
+            last = datetime.fromisoformat(it["when"]) + timedelta(minutes=it.get("story_after_minutes") or 0)
+            if now < last + timedelta(days=1): keep.update(it["files"])
+        gone = 0
+        for root, _, files in os.walk("media"):
+            for f in files:
+                rel = os.path.relpath(os.path.join(root, f), "media")
+                if rel.startswith("test/") or rel in keep: continue
+                os.remove(os.path.join(root, f)); gone += 1
+        print(f"pruned {gone} media files"); return
     if "--now" in sys.argv: now = datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1])
     problems = 0
     for it in sched["items"]:

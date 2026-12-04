@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install requests
       - name: Post what is due
@@ -51,6 +51,9 @@ jobs:
             versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
             verseig)   TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
             *)
+              if [ "$(date -u +%u)" = 7 ] && [ "$(date -u +%H)" -lt 6 ]; then   # Sunday early: weekly prune
+                python3 publish.py schedule.json --prune && git add -A media && git commit -qm "weekly prune of posted media" && { git pull -q --rebase && git push -q || true; } || true
+              fi
               fail=0; end=$((SECONDS + 20400))      # about 5 h 40 min
               while [ $SECONDS -lt $end ]; do
                 git pull -q --rebase || true        # pick up schedule changes
