@@ -12,9 +12,9 @@ on:
         description: "normal = post what is due (keeps running); status = check accounts only; test = welcome Story + hidden FB photo; quiettest = permission calls with nothing public; igcheck = process files on Instagram without publishing"
         default: normal
         type: choice
-        options: [normal, status, test, quiettest, igcheck, versetest, verseig]
+        options: [normal, status, test, quiettest, igcheck, versetest, verseig, fbdelete]
       files:
-        description: "igcheck only: media paths separated by |"
+        description: "igcheck: media paths separated by | ; fbdelete: Facebook post ids separated by spaces"
         default: ""
         type: string
 concurrency: publisher-${{ github.event.inputs.mode || 'normal' }}
@@ -48,6 +48,7 @@ jobs:
             test)      python3 publish.py schedule.json --test ;;
             quiettest) python3 publish.py schedule.json --test instagram-container facebook ;;
             igcheck)   python3 publish.py schedule.json --test ig-check ;;
+            fbdelete)  DELETE_IDS="$CHECK_FILES" python3 publish.py schedule.json --delete; save ;;
             versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
             verseig)   TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
             *)
