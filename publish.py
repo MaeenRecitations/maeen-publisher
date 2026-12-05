@@ -94,10 +94,23 @@ def ig_quota(tok, ig):
 def ig_post(it, tok, ig, story=False):
     cap = it["caption"]
     if story:
-        f = it["files"][0]
-        media = {"video_url": url(f)} if f.endswith(".mp4") else {"image_url": url(f)}
-        cid = call("POST", f"{G}/{ig}/media", media_type="STORIES", access_token=tok, **media)["id"]
-        ig_wait(cid, tok, "story")
+        files = it["files"]
+        if it["kind"] == "carousel" and len(files) > 1:
+            files = files[:-1]          # every slide in order, but not the end card (last slide)
+        else:
+            files = files[:1]
+        done = []
+        for f in files:
+            media = {"video_url": url(f)} if f.endswith(".mp4") else {"image_url": url(f)}
+            try:
+                cid = call("POST", f"{G}/{ig}/media", media_type="STORIES", access_token=tok, **media)["id"]
+                ig_wait(cid, tok, "story")
+                done.append(call("POST", f"{G}/{ig}/media_publish", creation_id=cid, access_token=tok)["id"])
+            except Exception as e:
+                if not done: raise      # nothing posted yet: safe to retry the whole story later
+                done.append(f"stopped at {f}: {str(e)[:200]}")   # don't retry, or earlier slides would repeat
+                break
+        return ",".join(done)
     elif it["kind"] == "reel":
         cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(it["files"][0]),
                    caption=cap, share_to_feed="true", access_token=tok)["id"]
