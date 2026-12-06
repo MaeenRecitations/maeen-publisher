@@ -154,7 +154,11 @@ kpis = [("Instagram followers", fmt(ig_acc.get("followers_count"))), ("Instagram
         ("YouTube Shorts views (all)", f"{sum(v['views'] or 0 for v in shorts):,}"), ("YouTube surah video views (all)", f"{sum(v['views'] or 0 for v in surahs):,}")]
 
 notes = open(a.notes, encoding="utf-8").read() if a.notes else ""
-missing = D.get("missing", {})
+missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_")}
+if not D["yt"].get("videos"): missing["YouTube likes, comments and watch time (needs the one-time YouTube read-only sign-in)"] = 1
+if D.get("key", {}).get("data_access_expires_at"):
+    exp = datetime.fromtimestamp(D["key"]["data_access_expires_at"], BH)
+    if exp - NOW < timedelta(days=21): missing[f"Facebook/Instagram key data access ends {exp:%d %b %Y}: renew the key before then"] = 1
 miss_txt = "".join(f"<li>{E(k)}</li>" for k in missing) or "<li>Nothing missing.</li>"
 
 page = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
@@ -165,7 +169,7 @@ page = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=vie
 main{{max-width:1000px;margin:0 auto;padding:28px 18px 60px}}h1{{font-size:26px;margin:0 0 4px}}h2{{font-size:19px;margin:34px 0 10px;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:6px}}
 h3{{font-size:15px;margin:20px 0 8px}}.sub{{color:var(--mute);margin:0 0 18px}}a{{color:var(--teal)}}small{{color:var(--mute);font-weight:400}}
 .k{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}}.k div{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}}
-.k b{{display:block;font-size:22px;font-variant-numeric:tabular-nums}}.k span{{font-size:12.5px;color:var(--mute)}}
+.k b{{display:block;font-size:22px;font-variant-numeric:tabular-nums}}.k b small{{display:block;font-size:12.5px;font-weight:500}}.k span{{font-size:12.5px;color:var(--mute)}}
 .tw{{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}}table{{border-collapse:collapse;width:100%;font-size:13.5px}}
 th,td{{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}th{{font-weight:600;color:var(--mute);font-size:12.5px;white-space:nowrap}}
 td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last-child td{{border-bottom:0}}
@@ -174,7 +178,7 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 <h1>Ma'een weekly performance report</h1>
 <p class=sub>Week to {NOW.strftime('%A %d %B %Y, %H:%M')} Bahrain time · covers posts from {START.strftime('%d %b')} · posts under {a.mature_hours} hours old are left out (their numbers are still growing).</p>
 <div class=k>{''.join(f'<div><b>{v}</b><span>{E(k)}</span></div>' for k, v in kpis)}</div>
-{('<h2>What to do</h2><div class=notes>' + notes + '</div>') if notes else ''}
+{('<h2>Findings and what to do</h2><div class=notes>' + notes + '</div>') if notes else ''}
 <h2>Instagram</h2>
 <h3>Top 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[:5]])}
 <h3>Bottom 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[-5:][::-1]])}
@@ -188,7 +192,7 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 <h2>YouTube</h2>
 <h3>Shorts (all public, by views)</h3>{table(["Short", "Views", "Likes", "Comments"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('comments'))] for v in shorts])}
 <h3>Surah videos (by views)</h3>{table(["Video", "Views", "Likes", "Watch minutes (90 days)", "Avg % watched"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('minutes')), fmt(v.get('pct'), 1)] for v in surahs])}
-<p class=foot>Numbers not available yet (need the new key): <ul>{miss_txt}</ul>"Reached" = accounts that saw the post. "Sends" = shares by direct message or to stories. Made automatically from the official Instagram, Facebook and YouTube data.</p>
+<p class=foot>Not available yet: <ul>{miss_txt}</ul>"Reached" = accounts that saw the post. "Sends" = shares by direct message or to stories. Made automatically from the official Instagram, Facebook and YouTube data.</p>
 </main></body></html>"""
 open(a.out, "w", encoding="utf-8").write(page)
 
