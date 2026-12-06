@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Turns report-data.json (from collect.py) into the weekly Ma'een performance report.
   python3 analyze.py report-data.json schedule.json posted.json out.html [--days 7] [--notes notes.html] [--summary summary.json]
-Posts younger than 36 hours are listed but left out of rankings and averages (their numbers are still growing)."""
+Posts younger than --mature-hours (default 36) are listed but left out of rankings and averages (their numbers are still growing)."""
 import json, re, sys, html, argparse
 from datetime import datetime, timedelta, timezone
 from statistics import mean
 
 ap = argparse.ArgumentParser()
 ap.add_argument("data"); ap.add_argument("schedule"); ap.add_argument("posted"); ap.add_argument("out")
-ap.add_argument("--days", type=int, default=7); ap.add_argument("--notes"); ap.add_argument("--summary")
+ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary")
 a = ap.parse_args()
 
 D = json.load(open(a.data, encoding="utf-8"))
@@ -17,7 +17,7 @@ POSTED = json.load(open(a.posted, encoding="utf-8"))["done"]
 BH = timezone(timedelta(hours=3))
 NOW = datetime.fromisoformat(D["made"]).astimezone(BH)
 START = NOW - timedelta(days=a.days)
-MATURE = NOW - timedelta(hours=36)
+MATURE = NOW - timedelta(hours=a.mature_hours)
 
 # post id -> schedule item
 by_post = {}
@@ -144,7 +144,7 @@ fb_views7 = sum(v["value"] for v in fbd.get("page_media_view", [])[-7:] if isins
 shorts = sorted([v for v in yt if v["type"] == "Short"], key=lambda v: -(v["views"] or 0))
 surahs = sorted([v for v in yt if v["type"] == "Surah video"], key=lambda v: -(v["views"] or 0))
 
-top_ig = sorted(mat_ig, key=lambda p: -(p["reach"] or 0))
+top_ig = sorted([p for p in mat_ig if p["reach"] is not None], key=lambda p: -(p["reach"] or 0))
 by_ss = sorted([p for p in mat_ig if p["ss"] is not None], key=lambda p: -p["ss"])
 IGH = ["Post", "Type", "Posted", "Reached", "Likes", "Sends", "Saves"]
 def igrow(p): return [lk(p), E(p["type"]), when_s(p), fmt(p["reach"]), fmt(p["likes"]), fmt(p["shares"]), fmt(p["saves"])]
@@ -172,7 +172,7 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 .notes{{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:6px 18px}}.foot{{color:var(--mute);font-size:12.5px;margin-top:30px}}
 </style></head><body><main>
 <h1>Ma'een weekly performance report</h1>
-<p class=sub>Week to {NOW.strftime('%A %d %B %Y, %H:%M')} Bahrain time · covers posts from {START.strftime('%d %b')} · posts under 36 hours old are shown but not ranked.</p>
+<p class=sub>Week to {NOW.strftime('%A %d %B %Y, %H:%M')} Bahrain time · covers posts from {START.strftime('%d %b')} · posts under {a.mature_hours} hours old are left out (their numbers are still growing).</p>
 <div class=k>{''.join(f'<div><b>{v}</b><span>{E(k)}</span></div>' for k, v in kpis)}</div>
 {('<h2>What to do</h2><div class=notes>' + notes + '</div>') if notes else ''}
 <h2>Instagram</h2>

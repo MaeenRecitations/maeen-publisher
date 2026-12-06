@@ -31,6 +31,13 @@ def pages(path, **p):
         r = requests.get(nxt, timeout=60); j = r.json()
         if "error" in j: return items
 
+# ---------- which permissions the key has ----------
+if TOK:
+    try:
+        j = get("debug_token", input_token=TOK)["data"]
+        out["key"] = {"scopes": j.get("scopes", []), "expires_at": j.get("expires_at"), "data_access_expires_at": j.get("data_access_expires_at"), "app": j.get("application")}
+    except Exception as e: miss("key_check", e)
+
 # ---------- Instagram ----------
 if TOK:
     try: out["ig"]["account"] = get(IG, fields="username,followers_count,follows_count,media_count")
