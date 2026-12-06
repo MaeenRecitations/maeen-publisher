@@ -119,7 +119,7 @@ def yt_public():
                         elif isinstance(q, list):
                             for y in q: txt(y)
                     txt(v.get("metadata", {}))
-                    vids[v.get("contentId", "")] = {"id": v.get("contentId", ""), "tab": tab, "title": texts[0] if texts else "", "views_text": next((t for t in texts if t.endswith("views") or t.endswith("view")), ""), "age": next((t for t in texts if t.endswith("ago")), "")}
+                    vids[v.get("contentId", "")] = {"id": v.get("contentId", ""), "tab": tab, "title": texts[0] if texts else "", "views_text": next((t for t in texts if "view" in t.lower() or "watching" in t.lower()), ""), "texts": texts[:8], "age": next((t for t in texts if t.endswith("ago")), "")}
                 for x in o.values(): walk(x)
             elif isinstance(o, list):
                 for x in o: walk(x)
