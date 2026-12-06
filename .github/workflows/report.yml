@@ -1,0 +1,26 @@
+# Weekly performance numbers (read only). Runs early Sunday (Bahrain) and on demand.
+# The data file is kept as a private run download for 35 days, not in the repository.
+name: Ma'een weekly report data
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: { sparse-checkout: report }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests google-auth
+      - name: Collect numbers
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+        run: python3 report/collect.py report-data.json
+      - uses: actions/upload-artifact@v4
+        with: { name: report-data, path: report-data.json, retention-days: 35 }
