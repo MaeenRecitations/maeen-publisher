@@ -110,6 +110,16 @@ def yt_public():
                     v = o["shortsLockupViewModel"]; vid = v.get("onTap", {}).get("innertubeCommand", {}).get("reelWatchEndpoint", {}).get("videoId") or v.get("entityId", "")
                     om = v.get("overlayMetadata", {})
                     vids[vid] = {"id": vid, "tab": tab, "title": om.get("primaryText", {}).get("content", ""), "views_text": om.get("secondaryText", {}).get("content", "")}
+                elif "lockupViewModel" in o:
+                    v = o["lockupViewModel"]; texts = []
+                    def txt(q):
+                        if isinstance(q, dict):
+                            if isinstance(q.get("content"), str): texts.append(q["content"])
+                            for y in q.values(): txt(y)
+                        elif isinstance(q, list):
+                            for y in q: txt(y)
+                    txt(v.get("metadata", {}))
+                    vids[v.get("contentId", "")] = {"id": v.get("contentId", ""), "tab": tab, "title": texts[0] if texts else "", "views_text": next((t for t in texts if t.endswith("views") or t.endswith("view")), ""), "age": next((t for t in texts if t.endswith("ago")), "")}
                 for x in o.values(): walk(x)
             elif isinstance(o, list):
                 for x in o: walk(x)
