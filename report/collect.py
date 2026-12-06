@@ -57,6 +57,7 @@ if TOK:
     except Exception as e: miss("ig_account_insights", e)
 
 # ---------- Facebook Page ----------
+FB_POST_METRICS = ["post_impressions_unique", "post_media_view", "post_total_media_view_unique", "post_clicks", "post_reactions_by_type_total"]
 if TOK:
     try: out["fb"]["page"] = get(PAGE, fields="name,followers_count,fan_count")
     except Exception as e: miss("fb_page", e)
@@ -64,9 +65,14 @@ if TOK:
         out["fb"]["posts"] = pages(f"{PAGE}/published_posts", fields="id,message,created_time,status_type,permalink_url,shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)", limit=100)
     except Exception as e: miss("fb_posts", e)
     for p in out["fb"].get("posts", [])[:400]:
+        if not FB_POST_METRICS: break
         try:
-            j = get(f"{p['id']}/insights", metric="post_impressions_unique,post_clicks")
-            p["insights"] = {d["name"]: d["values"][0]["value"] for d in j.get("data", [])}
+            p["insights"] = {}
+            for met in FB_POST_METRICS:
+                try:
+                    j = get(f"{p['id']}/insights", metric=met)
+                    p["insights"].update({d["name"]: d["values"][0]["value"] for d in j.get("data", [])})
+                except Exception as e: miss(f"fb_post_insights_{met}", e); FB_POST_METRICS.remove(met)
         except Exception as e: miss("fb_post_insights", e); break
     try:
         reels = pages(f"{PAGE}/video_reels", fields="id,description,created_time,permalink_url,length", limit=100)

@@ -1,5 +1,6 @@
 # Weekly performance numbers (read only). Runs early Sunday (Bahrain) and on demand.
-# The data file is kept as a private run download for 35 days, not in the repository.
+# The numbers are printed in the run log ENCRYPTED (public key report/report-public-key.pem);
+# only the private key kept in the Claude project files can read them.
 name: Ma'een weekly report data
 on:
   schedule:
@@ -25,5 +26,9 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
         run: python3 report/collect.py report-data.json
-      - uses: actions/upload-artifact@v4
-        with: { name: report-data, path: report-data.json, retention-days: 35 }
+      - name: Print encrypted data
+        run: |
+          openssl rand -out k.bin 32
+          gzip -9c report-data.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.bin -out d.enc
+          echo "REPORTKEY $(openssl pkeyutl -encrypt -pubin -inkey report/report-public-key.pem -in k.bin | base64 -w0)"
+          base64 -w 4000 d.enc | sed 's/^/REPORTDATA /'
