@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Weekly report data: collects numbers from Instagram, the Facebook Page and YouTube into report-data.json.
+Uses META_PAGE_TOKEN (read only calls). Optional YT_TOKEN_JSON (token.json from the PC, with
+yt-analytics.readonly) for YouTube likes/comments/watch time; without it, public view counts are read
+from the channel pages. Every call that is refused is recorded under "missing" instead of failing."""
+import json, os, re, sys, time
+from datetime import datetime, timedelta, timezone
+import requests
+
+V = os.environ.get("GRAPH_VERSION", "v26.0"); G = f"https://graph.facebook.com/{V}"
+TOK = os.environ.get("META_PAGE_TOKEN", "")
+PAGE = os.environ.get("FB_PAGE_ID", "1401148983091646"); IG = os.environ.get("IG_USER_ID", "17841448290695901")
+out = {"made": datetime.now(timezone.utc).isoformat(timespec="seconds"), "missing": {}, "ig": {}, "fb": {}, "yt": {}}
+
+def miss(key, err):
+    out["missing"].setdefault(key, str(err)[:300])
+
+def get(path, **p):
+    p["access_token"] = TOK
+    r = requests.get(path if path.startswith("http") else f"{G}/{path}", params=p if not path.startswith("http") else None, timeout=60)
+    j = r.json() if r.content else {}
+    if r.status_code >= 400 or "error" in j: raise RuntimeError(j.get("error", {}).get("message", r.text[:200]))
+    return j
+
+def pages(path, **p):
+    items, j = [], get(path, **p)
+    while True:
+        items += j.get("data", [])
+        nxt = j.get("paging", {}).get("next")
+        if not nxt or len(items) > 2000: return items
+        r = requests.get(nxt, timeout=60); j = r.json()
+        if "error" in j: return items
+
+# ---------- which permissions the key has ----------
+if TOK:
+    try:
+        j = get("debug_token", input_token=TOK)["data"]
+        out["key"] = {"scopes": j.get("scopes", []), "expires_at": j.get("expires_at"), "data_access_expires_at": j.get("data_access_expires_at"), "app": j.get("application")}
+    except Exception as e: miss("key_check", e)
+
+# ---------- Instagram ----------
+if TOK:
+    try: out["ig"]["account"] = get(IG, fields="username,followers_count,follows_count,media_count")
+    except Exception as e: miss("ig_account", e)
+    try:
+        media = pages(f"{IG}/media", fields="id,caption,media_type,media_product_type,timestamp,like_count,comments_count,permalink", limit=100)
+    except Exception as e: media = []; miss("ig_media", e)
+    ins_ok = True
+    for m in media:
+        if not ins_ok: break
+        metrics = "reach,saved,shares,views,total_interactions" + (",ig_reels_avg_watch_time" if m.get("media_product_type") == "REELS" else "")
+        try:
+            j = get(f"{m['id']}/insights", metric=metrics)
+            m["insights"] = {d["name"]: d["values"][0]["value"] for d in j.get("data", [])}
+        except Exception as e:
+            if "permission" in str(e).lower() or "(#10)" in str(e) or "(#200)" in str(e):
+                ins_ok = False; miss("ig_media_insights", e)
+            else: m["insights_error"] = str(e)[:150]
+    out["ig"]["media"] = media
+    try:
+        since = int((datetime.now(timezone.utc) - timedelta(days=28)).timestamp())
+        j = get(f"{IG}/insights", metric="reach,follower_count", period="day", since=since)
+        out["ig"]["daily"] = j.get("data", [])
+    except Exception as e: miss("ig_account_insights", e)
+
+# ---------- Facebook Page ----------
+FB_POST_METRICS = ["post_impressions_unique", "post_media_view", "post_total_media_view_unique", "post_clicks", "post_reactions_by_type_total"]
+if TOK:
+    try: out["fb"]["page"] = get(PAGE, fields="name,followers_count,fan_count")
+    except Exception as e: miss("fb_page", e)
+    try:
+        out["fb"]["posts"] = pages(f"{PAGE}/published_posts", fields="id,message,created_time,status_type,permalink_url,shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)", limit=100)
+    except Exception as e: miss("fb_posts", e)
+    for p in out["fb"].get("posts", [])[:400]:
+        if not FB_POST_METRICS: break
+        try:
+            p["insights"] = {}
+            for met in FB_POST_METRICS:
+                try:
+                    j = get(f"{p['id']}/insights", metric=met)
+                    p["insights"].update({d["name"]: d["values"][0]["value"] for d in j.get("data", [])})
+                except Exception as e: miss(f"fb_post_insights_{met}", e); FB_POST_METRICS.remove(met)
+        except Exception as e: miss("fb_post_insights", e); break
+    try:
+        reels = pages(f"{PAGE}/video_reels", fields="id,description,created_time,permalink_url,length", limit=100)
+        for r in reels[:400]:
+            try:
+                j = get(f"{r['id']}/video_insights")
+                r["insights"] = {d["name"]: d["values"][0]["value"] for d in j.get("data", []) if d.get("values")}
+            except Exception as e: miss("fb_reel_insights", e)
+            try:
+                j = get(r["id"], fields="likes.summary(true).limit(0),comments.summary(true).limit(0)")
+                r["likes"] = j.get("likes", {}).get("summary", {}).get("total_count"); r["comments"] = j.get("comments", {}).get("summary", {}).get("total_count")
+            except Exception as e: miss("fb_reel_counts", e)
+        out["fb"]["reels"] = reels
+    except Exception as e: miss("fb_reels", e)
+    try:
+        since = int((datetime.now(timezone.utc) - timedelta(days=28)).timestamp())
+        j = get(f"{PAGE}/insights", metric="page_follows,page_media_view,page_post_engagements,page_video_views", period="day", since=since)
+        out["fb"]["daily"] = j.get("data", [])
+    except Exception as e: miss("fb_page_insights", e)
+
+# ---------- YouTube ----------
+def yt_public():
+    s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"}); s.cookies.set("CONSENT", "YES+1", domain=".youtube.com")
+    vids = {}
+    for tab in ("videos", "shorts"):
+        html = s.get(f"https://www.youtube.com/@MaeenRecitations/{tab}", timeout=60).text
+        m = re.search(r"var ytInitialData = (\{.*?\});</script>", html)
+        if not m: miss(f"yt_public_{tab}", "page not readable"); continue
+        data = json.loads(m.group(1))
+        def walk(o):
+            if isinstance(o, dict):
+                if "videoRenderer" in o:
+                    v = o["videoRenderer"]; vids[v["videoId"]] = {"id": v["videoId"], "tab": tab, "title": "".join(r.get("text", "") for r in v.get("title", {}).get("runs", [])), "views_text": v.get("viewCountText", {}).get("simpleText", ""), "age": v.get("publishedTimeText", {}).get("simpleText", "")}
+                elif "shortsLockupViewModel" in o:
+                    v = o["shortsLockupViewModel"]; vid = v.get("onTap", {}).get("innertubeCommand", {}).get("reelWatchEndpoint", {}).get("videoId") or v.get("entityId", "")
+                    om = v.get("overlayMetadata", {})
+                    vids[vid] = {"id": vid, "tab": tab, "title": om.get("primaryText", {}).get("content", ""), "views_text": om.get("secondaryText", {}).get("content", "")}
+                elif "lockupViewModel" in o:
+                    v = o["lockupViewModel"]; texts = []
+                    def txt(q):
+                        if isinstance(q, dict):
+                            if isinstance(q.get("content"), str): texts.append(q["content"])
+                            for y in q.values(): txt(y)
+                        elif isinstance(q, list):
+                            for y in q: txt(y)
+                    txt(v.get("metadata", {}))
+                    vids[v.get("contentId", "")] = {"id": v.get("contentId", ""), "tab": tab, "title": texts[0] if texts else "", "views_text": next((t for t in texts if "view" in t.lower()), texts[1] if len(texts) > 1 and re.fullmatch(r"[\d.,]+[KM]?", texts[1]) else ""), "age": next((t for t in texts if t.endswith("ago")), "")}
+                for x in o.values(): walk(x)
+            elif isinstance(o, list):
+                for x in o: walk(x)
+        walk(data)
+    return list(vids.values())
+
+def yt_api(tok):
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    c = Credentials.from_authorized_user_info(json.loads(tok)); c.refresh(Request())
+    h = {"Authorization": f"Bearer {c.token}"}; Y = "https://www.googleapis.com/youtube/v3"
+    ch = requests.get(f"{Y}/channels", params={"part": "contentDetails,statistics", "mine": "true"}, headers=h, timeout=60).json()
+    out["yt"]["channel"] = ch["items"][0]["statistics"]; up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, tok2 = [], None
+    while True:
+        j = requests.get(f"{Y}/playlistItems", params={"part": "contentDetails", "playlistId": up, "maxResults": 50, **({"pageToken": tok2} if tok2 else {})}, headers=h, timeout=60).json()
+        ids += [i["contentDetails"]["videoId"] for i in j.get("items", [])]; tok2 = j.get("nextPageToken")
+        if not tok2: break
+    vids = []
+    for i in range(0, len(ids), 50):
+        j = requests.get(f"{Y}/videos", params={"part": "snippet,statistics,contentDetails,status", "id": ",".join(ids[i:i+50])}, headers=h, timeout=60).json()
+        for v in j.get("items", []):
+            vids.append({"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"], "duration": v["contentDetails"]["duration"], "privacy": v["status"]["privacyStatus"], **{k: int(x) for k, x in v["statistics"].items()}})
+    out["yt"]["videos"] = vids
+    try:
+        end = datetime.now(timezone.utc).date(); start = end - timedelta(days=90)
+        j = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "dimensions": "video", "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained", "sort": "-views", "maxResults": 200}).json()
+        if "error" in j: raise RuntimeError(j["error"].get("message"))
+        out["yt"]["analytics"] = j
+    except Exception as e: miss("yt_analytics", e)
+
+yt_tok = os.environ.get("YT_TOKEN_JSON")
+if yt_tok:
+    try: yt_api(yt_tok)
+    except Exception as e: miss("yt_api", e)
+if not out["yt"].get("videos"):
+    try: out["yt"]["public"] = yt_public()
+    except Exception as e: miss("yt_public", e)
+
+json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "report-data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(json.dumps({"ig_media": len(out["ig"].get("media", [])), "fb_posts": len(out["fb"].get("posts", [])), "fb_reels": len(out["fb"].get("reels", [])), "yt": len(out["yt"].get("videos", out["yt"].get("public", []))), "missing": out["missing"]}, indent=1))

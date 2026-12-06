@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Turns report-data.json (from collect.py) into the weekly Ma'een performance report.
+  python3 analyze.py report-data.json schedule.json posted.json out.html [--days 7] [--notes notes.html] [--summary summary.json]
+Posts younger than --mature-hours (default 36) are listed but left out of rankings and averages (their numbers are still growing)."""
+import json, re, sys, html, argparse
+from datetime import datetime, timedelta, timezone
+from statistics import mean
+
+ap = argparse.ArgumentParser()
+ap.add_argument("data"); ap.add_argument("schedule"); ap.add_argument("posted"); ap.add_argument("out")
+ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary")
+a = ap.parse_args()
+
+D = json.load(open(a.data, encoding="utf-8"))
+SCHED = {i["id"]: i for i in json.load(open(a.schedule, encoding="utf-8"))["items"]}
+POSTED = json.load(open(a.posted, encoding="utf-8"))["done"]
+BH = timezone(timedelta(hours=3))
+NOW = datetime.fromisoformat(D["made"]).astimezone(BH)
+START = NOW - timedelta(days=a.days)
+MATURE = NOW - timedelta(hours=a.mature_hours)
+
+# post id -> schedule item
+by_post = {}
+for key, pid in POSTED.items():
+    item, plat = key.rsplit(":", 1)
+    for x in str(pid).split(","):
+        by_post[x.strip()] = SCHED.get(item, {"id": item, "slot": "?"})
+        if "_" in x: by_post[x.split("_", 1)[1]] = by_post[x.strip()]
+
+TYPES = [("Name of Allah", "Names of Allah carousel"), ("For you", "\"For you\" Reel"), ("Tawassul morning", "Tawassul carousel (6:30 AM)"),
+         ("Tawassul late", "Tawassul carousel (11:30 PM)"), ("Book quote", "Book quote carousel"), ("Friday (carousel)", "Friday carousel"),
+         ("Friday (Reel)", "Friday Reel"), ("December", "Duaa / dhikr Reel"), ("Reel", "Duaa / dhikr Reel"), ("Carousel", "Duaa carousel"),
+         ("Facebook catch-up", "Duaa / dhikr Reel")]
+
+def kind_of(pid, caption, product, mtype):
+    it = by_post.get(pid)
+    if it:
+        slot = it.get("slot", "")
+        for k, name in TYPES:
+            if slot.startswith(k): return name, it["id"]
+    cap = caption or ""
+    if "Beautiful Names of Allah" in cap: return "Names of Allah carousel", None
+    if "جمعة" in cap or "Jumu'ah" in cap: return ("Friday Reel" if product == "REELS" else "Friday carousel"), None
+    if product == "REELS" or mtype == "VIDEO": return "Duaa / dhikr Reel", None
+    if mtype == "CAROUSEL_ALBUM": return "Duaa carousel", None
+    return "Single image (duaa)", None
+
+def when(s): return datetime.fromisoformat(s.replace("+0000", "+00:00")).astimezone(BH)
+def slot_of(t):
+    m = (t.hour * 60 + t.minute + 7) // 15 * 15   # round to quarter hour
+    return f"{(m // 60) % 24:02d}:{m % 60:02d}"
+def short(c, n=70):
+    c = re.sub(r"\s+", " ", (c or "").split("\n\n")[0]).strip()
+    return c[:n] + ("…" if len(c) > n else "")
+
+# ---------- Instagram ----------
+ig = []
+for m in D["ig"].get("media", []):
+    t = when(m["timestamp"]); ins = m.get("insights") or {}
+    k, sid = kind_of(m["id"], m.get("caption"), m.get("media_product_type"), m.get("media_type"))
+    ig.append(dict(id=m["id"], t=t, slot=slot_of(t), type=k, title=short(m.get("caption")), link=m.get("permalink", ""),
+                   reach=ins.get("reach"), views=ins.get("views"), likes=m.get("like_count", 0), comments=m.get("comments_count", 0),
+                   shares=ins.get("shares"), saves=ins.get("saved"), watch=(ins.get("ig_reels_avg_watch_time") or 0) / 1000 or None,
+                   mature=t <= MATURE, api=bool(sid)))
+# ---------- Facebook ----------
+fb = []
+for p in D["fb"].get("posts", []):
+    t = when(p["created_time"]); ins = p.get("insights") or {}
+    if p.get("status_type") == "added_video": continue      # reels counted below
+    k, _ = kind_of(p["id"].split("_")[-1], p.get("message"), None, "CAROUSEL_ALBUM" if "carousel" in str(by_post.get(p["id"].split("_")[-1], {}).get("kind", "")) else "IMAGE")
+    fb.append(dict(t=t, slot=slot_of(t), type=k, title=short(p.get("message")), link=p.get("permalink_url", ""), reach=ins.get("post_total_media_view_unique"),
+                   likes=p.get("reactions", {}).get("summary", {}).get("total_count", 0), comments=p.get("comments", {}).get("summary", {}).get("total_count", 0),
+                   shares=(p.get("shares") or {}).get("count", 0), mature=t <= MATURE, fmt="post"))
+for r in D["fb"].get("reels", []):
+    t = when(r["created_time"]); ins = r.get("insights") or {}
+    k, _ = kind_of(r["id"], r.get("description"), "REELS", "VIDEO")
+    link = r.get("permalink_url", ""); link = ("https://www.facebook.com" + link) if link.startswith("/") else link
+    fb.append(dict(t=t, slot=slot_of(t), type=k, title=short(r.get("description")), link=link, reach=ins.get("fb_reels_total_plays"),
+                   likes=r.get("likes") or 0, comments=r.get("comments") or 0, shares=None,
+                   watch=(ins.get("post_video_avg_time_watched") or 0) / 1000 or None, mature=t <= MATURE, fmt="reel"))
+# ---------- YouTube ----------
+def num(s):
+    s = (s or "").replace(",", "").split(" ")[0]
+    if not s or s.lower() == "no": return 0
+    mult = 1000 if s.endswith("K") else 1_000_000 if s.endswith("M") else 1
+    try: return int(float(s.rstrip("KM")) * mult)
+    except ValueError: return None
+yt = []
+if D["yt"].get("videos"):
+    an = {row[0]: row for row in D["yt"].get("analytics", {}).get("rows", [])}
+    for v in D["yt"]["videos"]:
+        if v.get("privacy") != "public": continue
+        short_ = bool(re.match(r"PT(\d+S|[0-5]?\dS?)$", v["duration"])) or "M" not in v["duration"] and "H" not in v["duration"]
+        yt.append(dict(type="Short" if short_ else "Surah video", title=v["title"], link=f"https://youtu.be/{v['id']}", views=v.get("viewCount", 0),
+                       likes=v.get("likeCount"), comments=v.get("commentCount"), t=when(v["published"].replace("Z", "+00:00")),
+                       minutes=(an.get(v["id"]) or [None, None, None])[2], pct=(an.get(v["id"]) or [None] * 5)[4]))
+else:
+    for v in D["yt"].get("public", []):
+        yt.append(dict(type="Short" if v["tab"] == "shorts" else "Surah video", title=v["title"], link=f"https://youtu.be/{v['id']}", views=num(v.get("views_text"))))
+
+# ---------- helpers ----------
+def avg(xs):
+    xs = [x for x in xs if isinstance(x, (int, float))]
+    return round(mean(xs), 1) if xs else None
+def fmt(x, d=0):
+    if x is None: return "–"
+    if isinstance(x, float) and d: return f"{x:,.{d}f}"
+    return f"{round(x):,}"
+def rate(p):   # sends + saves per 100 reached
+    if not p.get("reach"): return None
+    return round(100 * ((p.get("shares") or 0) + (p.get("saves") or 0)) / p["reach"], 2)
+for p in ig: p["ss"] = rate(p)
+
+win_ig = [p for p in ig if p["t"] >= START]; mat_ig = [p for p in win_ig if p["mature"]]
+win_fb = [p for p in fb if p["t"] >= START]; mat_fb = [p for p in win_fb if p["mature"]]
+
+def group(rows, key, fields):
+    g = {}
+    for r in rows: g.setdefault(r[key], []).append(r)
+    out = []
+    for k, rs in g.items():
+        out.append(dict(name=k, n=len(rs), **{f: avg([r.get(f) for r in rs]) for f in fields}))
+    return sorted(out, key=lambda x: -(x.get(fields[0]) or 0))
+
+IGF = ["reach", "likes", "shares", "saves", "ss", "watch"]
+ig_types = group(mat_ig, "type", IGF); ig_slots = group(mat_ig, "slot", IGF)
+fb_types = group(mat_fb, "type", ["reach", "likes", "comments", "watch"]); fb_slots = group(mat_fb, "slot", ["reach", "likes"])
+fb_fmt = group(mat_fb, "fmt", ["reach", "likes", "watch"])
+
+# ---------- page ----------
+E = html.escape
+def table(head, rows):
+    h = "".join(f"<th>{E(x)}</th>" for x in head)
+    b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f"<div class=tw><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>"
+def lk(p): return f"<a href='{E(p['link'])}' target=_blank rel=noopener>{E(p['title'])}</a>" if p.get("link") else E(p["title"])
+def when_s(p): return p["t"].strftime("%a %d %b, %H:%M")
+
+ig_acc = D["ig"].get("account", {}); fb_pg = D["fb"].get("page", {})
+reach_daily = next((s["values"] for s in D["ig"].get("daily", []) if s["name"] == "reach"), [])
+wk_reach = sum(v["value"] for v in reach_daily[-7:]); prev_reach = sum(v["value"] for v in reach_daily[-14:-7])
+fbd = {s["name"]: s["values"] for s in D["fb"].get("daily", [])}
+fb_views7 = sum(v["value"] for v in fbd.get("page_media_view", [])[-7:] if isinstance(v["value"], int))
+shorts = sorted([v for v in yt if v["type"] == "Short"], key=lambda v: -(v["views"] or 0))
+surahs = sorted([v for v in yt if v["type"] == "Surah video"], key=lambda v: -(v["views"] or 0))
+
+top_ig = sorted([p for p in mat_ig if p["reach"] is not None], key=lambda p: -(p["reach"] or 0))
+by_ss = sorted([p for p in mat_ig if p["ss"] is not None], key=lambda p: -p["ss"])
+IGH = ["Post", "Type", "Posted", "Reached", "Likes", "Sends", "Saves"]
+def igrow(p): return [lk(p), E(p["type"]), when_s(p), fmt(p["reach"]), fmt(p["likes"]), fmt(p["shares"]), fmt(p["saves"])]
+
+kpis = [("Instagram followers", fmt(ig_acc.get("followers_count"))), ("Instagram accounts reached, last 7 days", f"{wk_reach:,}" + (f" <small>({'+' if wk_reach >= prev_reach else ''}{wk_reach - prev_reach:,} vs week before)</small>" if prev_reach else "")),
+        ("Facebook Page followers", fmt(fb_pg.get("followers_count"))), ("Facebook views, last 7 days", f"{fb_views7:,}"),
+        ("YouTube Shorts views (all)", f"{sum(v['views'] or 0 for v in shorts):,}"), ("YouTube surah video views (all)", f"{sum(v['views'] or 0 for v in surahs):,}")]
+
+notes = open(a.notes, encoding="utf-8").read() if a.notes else ""
+missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_")}
+if not D["yt"].get("videos"): missing["YouTube likes, comments and watch time (needs the one-time YouTube read-only sign-in)"] = 1
+if D.get("key", {}).get("data_access_expires_at"):
+    exp = datetime.fromtimestamp(D["key"]["data_access_expires_at"], BH)
+    if exp - NOW < timedelta(days=21): missing[f"Facebook/Instagram key data access ends {exp:%d %b %Y}: renew the key before then"] = 1
+miss_txt = "".join(f"<li>{E(k)}</li>" for k in missing) or "<li>Nothing missing.</li>"
+
+page = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Ma'een weekly performance report</title><style>
+:root{{--bg:#f7f3ea;--ink:#16302b;--mute:#5d6b66;--line:#e2dccd;--gold:#b8892f;--teal:#1f5c55;--card:#fffdf8}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0f1c1a;--ink:#ece6d8;--mute:#9fb0aa;--line:#26403b;--card:#142624;--teal:#6fb3a8;--gold:#d8ae5c}}}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}}
+main{{max-width:1000px;margin:0 auto;padding:28px 18px 60px}}h1{{font-size:26px;margin:0 0 4px}}h2{{font-size:19px;margin:34px 0 10px;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:6px}}
+h3{{font-size:15px;margin:20px 0 8px}}.sub{{color:var(--mute);margin:0 0 18px}}a{{color:var(--teal)}}small{{color:var(--mute);font-weight:400}}
+.k{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}}.k div{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}}
+.k b{{display:block;font-size:22px;font-variant-numeric:tabular-nums}}.k b small{{display:block;font-size:12.5px;font-weight:500}}.k span{{font-size:12.5px;color:var(--mute)}}
+.tw{{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}}table{{border-collapse:collapse;width:100%;font-size:13.5px}}
+th,td{{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}th{{font-weight:600;color:var(--mute);font-size:12.5px;white-space:nowrap}}
+td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last-child td{{border-bottom:0}}
+.notes{{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:6px 18px}}.foot{{color:var(--mute);font-size:12.5px;margin-top:30px}}
+</style></head><body><main>
+<h1>Ma'een weekly performance report</h1>
+<p class=sub>Week to {NOW.strftime('%A %d %B %Y, %H:%M')} Bahrain time · covers posts from {START.strftime('%d %b')} · posts under {a.mature_hours} hours old are left out (their numbers are still growing).</p>
+<div class=k>{''.join(f'<div><b>{v}</b><span>{E(k)}</span></div>' for k, v in kpis)}</div>
+{('<h2>Findings and what to do</h2><div class=notes>' + notes + '</div>') if notes else ''}
+<h2>Instagram</h2>
+<h3>Top 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[:5]])}
+<h3>Bottom 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[-5:][::-1]])}
+<h3>Most sent and saved (per 100 people reached)</h3>{table(IGH + ["Per 100"], [igrow(p) + [fmt(p['ss'], 1)] for p in by_ss[:5]])}
+<h3>Average by post type</h3>{table(["Type", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in ig_types])}
+<h3>Average by time slot (Bahrain)</h3>{table(["Slot", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[g['name'], g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in sorted(ig_slots, key=lambda g: g['name'])])}
+<h2>Facebook Page</h2>
+<h3>Reels vs picture posts</h3>{table(["Format", "Posts", "Views / plays", "Likes", "Reel watch (s)"], [["Reels" if g['name'] == 'reel' else "Picture posts", g['n'], fmt(g['reach'], 1), fmt(g['likes'], 1), fmt(g['watch'], 1)] for g in fb_fmt])}
+<h3>Top 5</h3>{table(["Post", "Type", "Posted", "Views / plays", "Likes", "Comments"], [[lk(p), E(p['type']), when_s(p), fmt(p['reach']), fmt(p['likes']), fmt(p['comments'])] for p in sorted(mat_fb, key=lambda p: -(p['reach'] or 0))[:5]])}
+<h3>Average by post type</h3>{table(["Type", "Posts", "Views / plays", "Likes", "Comments", "Reel watch (s)"], [[E(g['name']), g['n'], fmt(g['reach'], 1), fmt(g['likes'], 1), fmt(g['comments'], 1), fmt(g['watch'], 1)] for g in fb_types])}
+<h2>YouTube</h2>
+<h3>Shorts (all public, by views)</h3>{table(["Short", "Views", "Likes", "Comments"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('comments'))] for v in shorts])}
+<h3>Surah videos (by views)</h3>{table(["Video", "Views", "Likes", "Watch minutes (90 days)", "Avg % watched"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('minutes')), fmt(v.get('pct'), 1)] for v in surahs])}
+<p class=foot>Not available yet: <ul>{miss_txt}</ul>"Reached" = accounts that saw the post. "Sends" = shares by direct message or to stories. Made automatically from the official Instagram, Facebook and YouTube data.</p>
+</main></body></html>"""
+open(a.out, "w", encoding="utf-8").write(page)
+
+if a.summary:
+    json.dump(dict(made=D["made"], ig_followers=ig_acc.get("followers_count"), fb_followers=fb_pg.get("followers_count"), ig_reach_7d=wk_reach, ig_reach_prev_7d=prev_reach,
+                   fb_views_7d=fb_views7, shorts_views=sum(v['views'] or 0 for v in shorts), surah_views=sum(v['views'] or 0 for v in surahs),
+                   ig_types=ig_types, ig_slots=ig_slots, fb_types=fb_types, fb_formats=fb_fmt,
+                   ig_top=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], likes=p['likes'], shares=p['shares'], saves=p['saves']) for p in top_ig[:5]],
+                   ig_bottom=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach']) for p in top_ig[-5:]],
+                   shorts=[dict(title=v['title'], views=v['views']) for v in shorts], surahs=[dict(title=v['title'], views=v['views']) for v in surahs], missing=list(missing)),
+              open(a.summary, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+print("ok", a.out)
