@@ -1222,8 +1222,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "bookquote-2026-12-11",
@@ -1282,8 +1281,7 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ],
-   "gate": "hold"
+   ]
   },
   {
    "id": "20261211-1830",
@@ -1300,8 +1298,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "dec-duaa-112",
@@ -1371,7 +1368,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "dec-reel-178",
@@ -1387,7 +1385,8 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261212-1200-v2",
@@ -1447,7 +1446,8 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261212-1830",
@@ -1464,7 +1464,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "20261212-2030",
@@ -1481,7 +1482,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "20261212-2230",
@@ -1498,7 +1500,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "tawassul-2026-12-12-N01",
@@ -1516,7 +1519,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "tawassul-2026-12-13-M02",
