@@ -1829,8 +1829,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "20261214-2230",
@@ -1961,8 +1960,7 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ],
-   "gate": "hold"
+   ]
   },
   {
    "id": "20261215-1830",
@@ -2152,7 +2150,8 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261216-1830",
@@ -2203,8 +2202,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "tawassul-2026-12-16-N05",
@@ -2257,8 +2255,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "20261217-1200-v2",
@@ -2318,8 +2315,7 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ],
-   "gate": "hold"
+   ]
   },
   {
    "id": "20261217-1830",
@@ -2353,8 +2349,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "20261217-2230",
@@ -2424,7 +2419,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "fri-2026-12-18-car",
@@ -2564,7 +2560,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "20261218-2030",
@@ -2581,7 +2578,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "20261218-2230",
@@ -2598,7 +2596,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "tawassul-2026-12-18-N07",
@@ -2916,7 +2915,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "20261220-2030",
@@ -2950,7 +2950,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "tawassul-2026-12-20-N09",
