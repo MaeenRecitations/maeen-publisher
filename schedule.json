@@ -1385,8 +1385,7 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ],
-   "gate": "hold"
+   ]
   },
   {
    "id": "20261212-1200-v2",
@@ -1429,7 +1428,8 @@
     "instagram",
     "facebook"
    ],
-   "caption_fb": "Four things every Muslim must learn:\nknowledge, acting on it, calling to it, and patience in it. 🤍\n\nKnowledge comes first: knowing Allah, His Prophet and Islam with its proofs. But it does not stop there. It must be lived, shared, and carried with patience.\n\nSend this to a friend you learn with.\n\n📖 Source: Muhammad ibn 'Abd al-Wahhab, al-Usul ath-Thalatha, p. 6.\n\nFollow @maeenrecitations for a daily quote from the books of the scholars.\n\nIslamic quotes · seeking knowledge · Usul ath-Thalatha · Islamic books"
+   "caption_fb": "Four things every Muslim must learn:\nknowledge, acting on it, calling to it, and patience in it. 🤍\n\nKnowledge comes first: knowing Allah, His Prophet and Islam with its proofs. But it does not stop there. It must be lived, shared, and carried with patience.\n\nSend this to a friend you learn with.\n\n📖 Source: Muhammad ibn 'Abd al-Wahhab, al-Usul ath-Thalatha, p. 6.\n\nFollow @maeenrecitations for a daily quote from the books of the scholars.\n\nIslamic quotes · seeking knowledge · Usul ath-Thalatha · Islamic books",
+   "gate": "hold"
   },
   {
    "id": "dec-duaa-186",
@@ -1446,8 +1446,7 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ],
-   "gate": "hold"
+   ]
   },
   {
    "id": "20261212-1830",
@@ -1482,8 +1481,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "20261212-2230",
@@ -1500,8 +1498,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "tawassul-2026-12-12-N01",
@@ -1519,8 +1516,7 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0,
-   "gate": "hold"
+   "story_after_minutes": 0
   },
   {
    "id": "tawassul-2026-12-13-M02",
@@ -1538,7 +1534,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "dec-reel-179",
@@ -1554,7 +1551,8 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261213-1200-v2",
@@ -1597,7 +1595,8 @@
     "instagram",
     "facebook"
    ],
-   "caption_fb": "«العِلمُ نورٌ يَقذِفُهُ اللهُ في القَلبِ، والمَعصِيَةُ تُطفِئُ ذلِكَ النّورَ»\nKnowledge is a light Allah places in the heart, and sin puts it out. 🤍\n\nIbn al-Qayyim counts this among the first effects of sin. Imam Malik told the young ash-Shafi'i: Allah has put a light in your heart, so do not put it out with the darkness of sin.\n\nSend this to a student of knowledge.\n\n📖 Source: Ibn al-Qayyim, al-Jawab al-Kafi (ad-Da' wad-Dawa'), p. 132, Dar 'Ata'at al-'Ilm edition. Malik's words are reported on the same page.\n\nFollow @maeenrecitations for a daily quote from the books of the scholars.\n\nIslamic quotes · Ibn al-Qayyim · seeking knowledge · Islamic books"
+   "caption_fb": "«العِلمُ نورٌ يَقذِفُهُ اللهُ في القَلبِ، والمَعصِيَةُ تُطفِئُ ذلِكَ النّورَ»\nKnowledge is a light Allah places in the heart, and sin puts it out. 🤍\n\nIbn al-Qayyim counts this among the first effects of sin. Imam Malik told the young ash-Shafi'i: Allah has put a light in your heart, so do not put it out with the darkness of sin.\n\nSend this to a student of knowledge.\n\n📖 Source: Ibn al-Qayyim, al-Jawab al-Kafi (ad-Da' wad-Dawa'), p. 132, Dar 'Ata'at al-'Ilm edition. Malik's words are reported on the same page.\n\nFollow @maeenrecitations for a daily quote from the books of the scholars.\n\nIslamic quotes · Ibn al-Qayyim · seeking knowledge · Islamic books",
+   "gate": "hold"
   },
   {
    "id": "20261213-1500-v2",
@@ -1621,7 +1620,8 @@
    "threads_text": "الْخَالِقُ\nAl-Khaliq · The Creator\n\nالذي أوجد الأشياء كلها من العدم بتقدير وحكمة\nHe brought all things into being from nothing, by precise measure and wisdom.\n\n﴿هُوَ ٱللَّهُ ٱلۡخَٰلِقُ ٱلۡبَارِئُ ٱلۡمُصَوِّرُۖ﴾ · الحشر ٢٤\nAl-Hashr 59:24\n\n🌙 سلسلة أسماء الله الحسنى، اليوم 12 من ٩٢\nThe Beautiful Names of Allah, day 12 of 92\n\nاحفظها لتكمل السلسلة معنا 🤍\nSave it and follow the whole series with us",
    "threads_topic": "Asma ul Husna",
    "threads_file": "names-v2/name-12-1-v2.jpg",
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "dec-reel-180",
@@ -1637,7 +1637,8 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261213-1830",
@@ -1671,7 +1672,8 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261213-2230",
@@ -1706,7 +1708,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "tawassul-2026-12-14-M03",
