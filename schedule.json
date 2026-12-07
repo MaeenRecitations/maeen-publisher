@@ -809,7 +809,8 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261209-1200-v2",
@@ -876,7 +877,8 @@
    "threads_text": "السَّلَامُ\nAs-Salam · The Source of Peace\n\nالسالم من كل عيب، ومنه السلام والأمان لعباده\nFree of every defect; from Him comes all peace and safety for His servants.\n\n﴿ٱلۡمَلِكُ ٱلۡقُدُّوسُ ٱلسَّلَٰمُ ٱلۡمُؤۡمِنُ﴾ · الحشر ٢٣\nAl-Hashr 59:23\n\n🌙 سلسلة أسماء الله الحسنى، اليوم 6 من ٩٢\nThe Beautiful Names of Allah, day 6 of 92\n\nشاركها في قصتك 🤍\nShare it to your story",
    "threads_topic": "Asma ul Husna",
    "threads_file": "06 Thu 10 Dec 2026/name-06-1.jpg",
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "dec-reel-174",
@@ -892,7 +894,8 @@
    "platforms": [
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261209-1830",
@@ -909,7 +912,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "dec-duaa-110",
@@ -961,7 +965,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "tawassul-2026-12-10-M6",
