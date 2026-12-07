@@ -245,6 +245,10 @@ def main():
     if "--now" in sys.argv: now = datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1])
     problems = 0
     for it in sched["items"]:
+        if it.get("gate") == "hold":   # quality gate: failed review, wait for a fixed version
+            if not state.setdefault("held", {}).get(it["id"]):
+                state["held"][it["id"]] = datetime.now(timezone.utc).isoformat(); log(item=it["id"], result="held-by-gate")
+            continue
         when = datetime.fromisoformat(it["when"])
         jobs = [(p, when) for p in it["platforms"]]
         if it.get("story_after_minutes") is not None: jobs.append(("instagram-story", when + timedelta(minutes=it["story_after_minutes"])))
