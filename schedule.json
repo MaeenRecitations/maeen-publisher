@@ -1372,16 +1372,17 @@
   },
   {
    "id": "dec-reel-178",
-   "when": "2026-12-12T09:00:00+03:00",
-   "slot": "December (hand-scheduled on Instagram)",
+   "when": "2026-12-12T09:01:00+03:00",
+   "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
    "kind": "reel",
    "files": [
     "fb-dec/reel-178.mp4"
    ],
    "caption": "أذهب الباس رب الناس، اشف وأنت الشافي، لا شفاء إلا شفاؤك، شفاء لا يغادر سقما\n\nRemove the harm, Lord of mankind, and heal, for You are the Healer. There is no healing but Your healing, a healing that leaves no illness behind.\n\n📜 Sahih al-Bukhari 5675 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
    "caption_fb": "أذهب الباس رب الناس، اشف وأنت الشافي، لا شفاء إلا شفاؤك، شفاء لا يغادر سقما\n\nRemove the harm, Lord of mankind, and heal, for You are the Healer. There is no healing but Your healing, a healing that leaves no illness behind.\n\n📜 Sahih al-Bukhari 5675 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
-   "content_key": "dec-a799bbc159a4",
+   "content_key": "fix-178-dec12",
    "platforms": [
+    "instagram",
     "facebook",
     "instagram-story"
    ]
@@ -1945,15 +1946,15 @@
   },
   {
    "id": "dec-duaa-155",
-   "when": "2026-12-15T16:00:00+03:00",
-   "slot": "December: hand-scheduled image on Instagram + this Reel version on IG, FB and Story",
+   "when": "2026-12-15T16:01:00+03:00",
+   "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
    "kind": "reel",
    "files": [
-    "dec-reels/reel-duaa-155.mp4"
+    "dec-fix/reel-fix-155.mp4"
    ],
-   "caption": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ، اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي\n\nO Allah, to You I submit, in You I believe, upon You I rely, to You I turn, and by You I argue. O Allah, I seek refuge in Your might, there is no god but You, from being led astray.\n\n📜 Sahih Muslim 2717 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
-   "caption_fb": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ، اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي\n\nO Allah, to You I submit, in You I believe, upon You I rely, to You I turn, and by You I argue. O Allah, I seek refuge in Your might, there is no god but You, from being led astray.\n\n📜 Sahih Muslim 2717 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
-   "content_key": "dec-b0d2f15990c4",
+   "caption": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ، اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ، وَالْجِنُّ وَالْإِنْسُ يَمُوتُونَ\n\nO Allah, to You I submit, in You I believe, upon You I rely, to You I turn, and by You I argue. O Allah, I seek refuge in Your might, there is no god but You, from being led astray. You are the Ever-Living who does not die, while jinn and mankind die.\n\n📜 Sahih Muslim 2717 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
+   "caption_fb": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ، اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ، وَالْجِنُّ وَالْإِنْسُ يَمُوتُونَ\n\nO Allah, to You I submit, in You I believe, upon You I rely, to You I turn, and by You I argue. O Allah, I seek refuge in Your might, there is no god but You, from being led astray. You are the Ever-Living who does not die, while jinn and mankind die.\n\n📜 Sahih Muslim 2717 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
+   "content_key": "fix-155-dec15",
    "platforms": [
     "instagram",
     "facebook",
@@ -4227,16 +4228,17 @@
   },
   {
    "id": "dec-reel-152",
-   "when": "2026-12-28T09:00:00+03:00",
-   "slot": "December (hand-scheduled on Instagram)",
+   "when": "2026-12-28T09:01:00+03:00",
+   "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
    "kind": "reel",
    "files": [
-    "fb-dec/reel-152.mp4"
+    "dec-fix/reel-fix-152.mp4"
    ],
-   "caption": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ\n\nO Allah, put a distance between me and my sins as You have put a distance between the East and the West.\n\n📜 Sahih al-Bukhari 744 · Sahih Muslim 598 · Authentic duaa from the Sunnah | دعاء من السنة\n\nأرسلها لمن تحب، والدال على الخير كفاعله 🤍\nSend it to someone you love; the one who guides to good is like the one who does it\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
-   "caption_fb": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ\n\nO Allah, put a distance between me and my sins as You have put a distance between the East and the West.\n\n📜 Sahih al-Bukhari 744 · Sahih Muslim 598 · Authentic duaa from the Sunnah | دعاء من السنة\n\nأرسلها لمن تحب، والدال على الخير كفاعله 🤍\nSend it to someone you love; the one who guides to good is like the one who does it\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
-   "content_key": "dec-9015c89979af",
+   "caption": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ …\n\nO Allah, put a distance between me and my sins as You have put a distance between the East and the West …\n\n📜 Sahih al-Bukhari 744 · Sahih Muslim 598 · Authentic duaa from the Sunnah | دعاء من السنة\n\nأرسلها لمن تحب، والدال على الخير كفاعله 🤍\nSend it to someone you love; the one who guides to good is like the one who does it\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
+   "caption_fb": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ …\n\nO Allah, put a distance between me and my sins as You have put a distance between the East and the West …\n\n📜 Sahih al-Bukhari 744 · Sahih Muslim 598 · Authentic duaa from the Sunnah | دعاء من السنة\n\nأرسلها لمن تحب، والدال على الخير كفاعله 🤍\nSend it to someone you love; the one who guides to good is like the one who does it\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
+   "content_key": "fix-152-dec28",
    "platforms": [
+    "instagram",
     "facebook",
     "instagram-story"
    ]
@@ -6981,6 +6983,57 @@
     "facebook"
    ],
    "story_after_minutes": 0
+  },
+  {
+   "id": "fix-113-dec12",
+   "when": "2026-12-12T20:31:00+03:00",
+   "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
+   "kind": "reel",
+   "files": [
+    "dec-fix/reel-fix-113.mp4"
+   ],
+   "caption": "«… اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا …»\n\n… O Allah, grant my soul its piety and purify it, for You are the best to purify it. You are its Guardian and its Master …\n\n📜 Sahih Muslim 2722 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
+   "caption_fb": "«… اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا …»\n\n… O Allah, grant my soul its piety and purify it, for You are the best to purify it. You are its Guardian and its Master …\n\n📜 Sahih Muslim 2722 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
+   "content_key": "fix-113-dec12",
+   "platforms": [
+    "instagram",
+    "facebook",
+    "instagram-story"
+   ]
+  },
+  {
+   "id": "fix-140-dec20",
+   "when": "2026-12-20T09:01:00+03:00",
+   "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
+   "kind": "reel",
+   "files": [
+    "dec-fix/reel-fix-140.mp4"
+   ],
+   "caption": "«اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي …»\n\nO Allah, forgive me my mistakes, my ignorance, my excess in my affairs, and what You know better than I do …\n\n📜 Sahih al-Bukhari 6398 · Sahih Muslim 2719 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#دعاء #السنة_النبوية #duaa #hadith #islamicreminders",
+   "caption_fb": "«اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي …»\n\nO Allah, forgive me my mistakes, my ignorance, my excess in my affairs, and what You know better than I do …\n\n📜 Sahih al-Bukhari 6398 · Sahih Muslim 2719 · Authentic duaa from the Sunnah | دعاء من السنة\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
+   "content_key": "fix-140-dec20",
+   "platforms": [
+    "instagram",
+    "facebook",
+    "instagram-story"
+   ]
+  },
+  {
+   "id": "fix-164-dec9",
+   "when": "2026-12-09T11:00:00+03:00",
+   "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
+   "kind": "reel",
+   "files": [
+    "dec-fix/reel-fix-164.mp4"
+   ],
+   "caption": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي …»\n\nO Allah, I ask You for well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family and my wealth …\n\nلم يكن النبي ﷺ يدع هذه الدعوات حين يصبح وحين يمسي\nThe Prophet ﷺ never left these words, morning and evening.\n\n📜 Sunan Abi Dawud 5074 · graded sahih by al-Albani · Athkaar | أذكار\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)\n\n#أذكار #ذكر #dhikr #athkar #islamicreminders",
+   "caption_fb": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي …»\n\nO Allah, I ask You for well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family and my wealth …\n\nلم يكن النبي ﷺ يدع هذه الدعوات حين يصبح وحين يمسي\nThe Prophet ﷺ never left these words, morning and evening.\n\n📜 Sunan Abi Dawud 5074 · graded sahih by al-Albani · Athkaar | أذكار\n\nاحفظها وشاركها في قصتك 🤍\nSave it and share it to your story\n\n➕ تابع @maeenrecitations لدعاء وذكر كل يوم\nFollow @maeenrecitations for a daily duaa and dhikr\n\n🎧 Full recitations on YouTube (link in bio)",
+   "content_key": "fix-164-dec9",
+   "platforms": [
+    "instagram",
+    "facebook",
+    "instagram-story"
+   ]
   }
  ]
 }
