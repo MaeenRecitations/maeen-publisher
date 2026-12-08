@@ -220,3 +220,6 @@
 {"item": "moment-ayah-20261208", "platform": "instagram", "result": "posted", "post_id": "18133679219301959", "at": "2026-12-08T18:31:33+00:00"}
 {"item": "moment-ayah-20261208", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122110451805560793", "at": "2026-12-08T18:31:39+00:00"}
 {"item": "moment-ayah-20261208", "platform": "instagram-story", "result": "posted", "post_id": "17918153952591394,18038241593912588", "at": "2026-12-08T18:32:08+00:00"}
+{"item": "tasbeeh-2026-12-08", "platform": "instagram", "result": "posted", "post_id": "18342832642276406", "at": "2026-12-08T19:01:39+00:00"}
+{"item": "tasbeeh-2026-12-08", "platform": "facebook", "result": "posted", "post_id": "2242480693815223", "at": "2026-12-08T19:01:48+00:00"}
+{"item": "tasbeeh-2026-12-08", "platform": "instagram-story", "result": "error", "why": "https://graph.facebook.com/v26.0/17841448290695901/media_publish -> 400 {'message': 'Fatal', 'code': -1, 'type': 'OAuthException', 'error_subcode': 2207032, 'is_transient': False, 'error_user_msg': 'Create media fail, please try to re-create media', 'error_user_title': 'Cannot Create Media', 'fbtrace_id': 'AeT80qgkIOdDK7fA1__OamG'}", "at": "2026-12-08T19:03:08+00:00"}
