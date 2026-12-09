@@ -275,3 +275,7 @@
 {"item": "dec-duaa-110", "platform": "instagram-story", "result": "posted", "post_id": "17931168657433223", "at": "2026-12-09T17:31:58+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:33:05+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:34:11+00:00"}
+{"item": "moment-ayah-20261209", "platform": "instagram", "result": "posted", "post_id": "18090524780316418", "at": "2026-12-09T18:31:31+00:00"}
+{"item": "moment-ayah-20261209", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122110882035560793", "at": "2026-12-09T18:31:40+00:00"}
+{"item": "moment-ayah-20261209", "platform": "telegram", "result": "posted", "post_id": "6,7,8", "at": "2026-12-09T18:31:42+00:00"}
+{"item": "moment-ayah-20261209", "platform": "instagram-story", "result": "posted", "post_id": "17916156840665996,18290398990289844", "at": "2026-12-09T18:32:29+00:00"}
