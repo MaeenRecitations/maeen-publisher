@@ -1462,7 +1462,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "20261212-2030",
@@ -1795,7 +1796,8 @@
     "instagram",
     "facebook",
     "instagram-story"
-   ]
+   ],
+   "gate": "hold"
   },
   {
    "id": "20261214-1830",
@@ -2478,7 +2480,8 @@
     "instagram",
     "facebook"
    ],
-   "story_after_minutes": 0
+   "story_after_minutes": 0,
+   "gate": "hold"
   },
   {
    "id": "bookquote-2026-12-18",
