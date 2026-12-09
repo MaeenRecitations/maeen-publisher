@@ -8,7 +8,7 @@ from statistics import mean
 
 ap = argparse.ArgumentParser()
 ap.add_argument("data"); ap.add_argument("schedule"); ap.add_argument("posted"); ap.add_argument("out")
-ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary"); ap.add_argument("--looks"); ap.add_argument("--titles-cache")
+ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary"); ap.add_argument("--looks"); ap.add_argument("--titles-cache"); ap.add_argument("--history")
 a = ap.parse_args()
 
 D = json.load(open(a.data, encoding="utf-8"))
@@ -63,6 +63,33 @@ def topic_of(cap, typ):
     if "📜" in cap or re.search(r"Bukhari|Muslim|Tirmidhi|Dawud|Majah|Nasa|Ahmad", cap): return "Prophetic duaa / dhikr"
     return "Other"
 
+PRAY = D.get("prayer", {})
+PRAYERS = ("Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha")
+def prayer_tag(t):
+    """'0-30 min after Maghrib' style label from that day's Bahrain prayer times."""
+    day = PRAY.get(t.strftime("%Y-%m-%d"))
+    if not day: return "–"
+    mins = t.hour * 60 + t.minute; best = None
+    for p in PRAYERS:
+        hh, mm = map(int, day[p].split(":")); d = mins - (hh * 60 + mm)
+        if d >= 0 and (best is None or d < best[1]): best = (p, d)
+    if best is None:   # before Fajr: after the previous night's Isha
+        return "Late night (after Isha)"
+    p, d = best
+    if p == "Isha" and d > 150: return "Late night (after Isha)"
+    if p == "Sunrise": return "Morning (after sunrise)"
+    b = "0-30 min" if d <= 30 else "30-90 min" if d <= 90 else "1.5 h+"
+    return f"{b} after {p}"
+def day_tags(t):
+    day = PRAY.get(t.strftime("%Y-%m-%d"), {}); tags = []
+    if t.weekday() == 4: tags.append("Friday")
+    if t.weekday() in (0, 3): tags.append("Monday/Thursday (Sunnah fast)")
+    if day.get("hijri_day") in (13, 14, 15): tags.append("White Days (13-15)")
+    for hname in day.get("holidays", []):
+        if not hname.lower().startswith("urs"): tags.append(hname)
+    if day.get("hijri_month"): tags.append("Month: " + day["hijri_month"])
+    return tags or ["Ordinary day"]
+
 def when(s): return datetime.fromisoformat(s.replace("+0000", "+00:00")).astimezone(BH)
 def slot_of(t):
     m = (t.hour * 60 + t.minute + 7) // 15 * 15   # round to quarter hour
@@ -77,7 +104,7 @@ for m in D["ig"].get("media", []):
     t = when(m["timestamp"]); ins = m.get("insights") or {}
     k, sid = kind_of(m["id"], m.get("caption"), m.get("media_product_type"), m.get("media_type"))
     lk_ = look_of(m["id"])
-    ig.append(dict(id=m["id"], t=t, slot=slot_of(t), type=k, family=lk_.get("family", "Month 1 design (before looks)" if not sid else "Not recorded"), look=lk_.get("look") or "–", sound=lk_.get("sound") or "–", topic=topic_of(m.get("caption"), k), title=short(m.get("caption")), link=m.get("permalink", ""),
+    ig.append(dict(id=m["id"], t=t, slot=slot_of(t), prayer=prayer_tag(t), days=day_tags(t), hijri=(lambda d: f"{d.get('hijri_day')} {d.get('hijri_month')}" if d else "–")(PRAY.get(t.strftime("%Y-%m-%d"), {})), type=k, family=lk_.get("family", "Month 1 design (before looks)" if not sid else "Not recorded"), look=lk_.get("look") or "–", sound=lk_.get("sound") or "–", topic=topic_of(m.get("caption"), k), title=short(m.get("caption")), link=m.get("permalink", ""),
                    reach=ins.get("reach"), views=ins.get("views"), likes=m.get("like_count", 0), comments=m.get("comments_count", 0),
                    shares=ins.get("shares"), saves=ins.get("saved"), watch=(ins.get("ig_reels_avg_watch_time") or 0) / 1000 or None,
                    mature=t <= MATURE, api=bool(sid)))
@@ -156,6 +183,26 @@ def group(rows, key, fields):
 IGF = ["reach", "likes", "shares", "saves", "ss", "watch"]
 ig_types = group(mat_ig, "type", IGF); ig_slots = group(mat_ig, "slot", IGF)
 reels = [p for p in mat_ig if p["watch"] is not None or "Reel" in p["type"]]
+ig_prayer = group(mat_ig, "prayer", IGF)
+_dayrows = [dict(p, dtag=tg) for p in mat_ig for tg in p["days"]]
+ig_days = group(_dayrows, "dtag", IGF)
+# history across weeks (so the slot recommendation builds up over time)
+HIST = []
+if a.history:
+    try: HIST = [json.loads(l) for l in open(a.history, encoding="utf-8") if l.strip()]
+    except FileNotFoundError: HIST = []
+    seen = {h["id"]: i for i, h in enumerate(HIST)}
+    for p in [p for p in ig if p["t"] <= NOW - timedelta(hours=72) and p["reach"] is not None]:
+        row = {k: p[k] for k in ("id", "slot", "prayer", "type", "family", "look", "sound", "topic", "reach", "likes", "shares", "saves", "watch")}
+        row.update(t=p["t"].isoformat(), days=p["days"], is_reel=("Reel" in p["type"]))
+        if p["id"] in seen: HIST[seen[p["id"]]] = row
+        else: HIST.append(row)
+    with open(a.history, "w", encoding="utf-8") as f:
+        for h in sorted(HIST, key=lambda h: h["t"]): f.write(json.dumps(h, ensure_ascii=False) + "\n")
+for h in HIST: h["ss"] = round(100 * ((h.get("shares") or 0) + (h.get("saves") or 0)) / h["reach"], 2) if h.get("reach") else None
+hist_reels = [h for h in HIST if h.get("is_reel")]
+hist_weeks = len({h["t"][:10] for h in HIST}) / 7
+h_slot = group(hist_reels, "slot", IGF); h_prayer = group(hist_reels, "prayer", IGF)
 ig_family = group(reels, "family", IGF); ig_look = group(reels, "look", IGF); ig_topic = group(mat_ig, "topic", IGF); ig_sound = group(reels, "sound", IGF)
 fb_types = group(mat_fb, "type", ["reach", "likes", "comments", "watch"]); fb_slots = group(mat_fb, "slot", ["reach", "likes"])
 fb_fmt = group(mat_fb, "fmt", ["reach", "likes", "watch"])
@@ -238,6 +285,11 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 <h3>Reels by exact background</h3>{table(["Background", "Reels", "Reached", "Likes", "Sends", "Saves", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['watch'], 1)] for g in ig_look])}
 <h3>By topic</h3>{table(["Topic", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1)] for g in ig_topic])}
 <h3>Reels by sound</h3>{table(["Sound", "Reels", "Reached", "Likes", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['watch'], 1)] for g in ig_sound])}
+<h3>By time after prayer (Bahrain prayer times)</h3>{table(["When", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in ig_prayer])}
+<h3>By kind of day (Hijri calendar, Friday, fasting days)</h3>{table(["Day", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1)] for g in ig_days])}
+<h3>All weeks so far: Reels by slot ({len(hist_reels)} Reels, about {hist_weeks:.1f} weeks)</h3>{table(["Slot", "Reels", "Reached", "Likes", "Sends+saves per 100", "Watch (s)"], [[g['name'], g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in sorted(h_slot, key=lambda g: g['name'])])}
+<h3>All weeks so far: Reels by time after prayer</h3>{table(["When", "Reels", "Reached", "Likes", "Sends+saves per 100", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in h_prayer])}
+<p class=foot>Slot changes wait until there are at least 4 weeks and 8+ Reels per slot; then the report will recommend a new spread.</p>
 <h3>Average by time slot (Bahrain)</h3>{table(["Slot", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[g['name'], g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in sorted(ig_slots, key=lambda g: g['name'])])}
 <h2>Facebook Page</h2>
 <h3>Reels vs picture posts</h3>{table(["Format", "Posts", "Views / plays", "Likes", "Reel watch (s)"], [["Reels" if g['name'] == 'reel' else "Picture posts", g['n'], fmt(g['reach'], 1), fmt(g['likes'], 1), fmt(g['watch'], 1)] for g in fb_fmt])}
@@ -255,8 +307,9 @@ open(a.out, "w", encoding="utf-8").write(page)
 if a.summary:
     json.dump(dict(made=D["made"], ig_followers=ig_acc.get("followers_count"), fb_followers=fb_pg.get("followers_count"), ig_reach_7d=wk_reach, ig_reach_prev_7d=prev_reach,
                    fb_views_7d=fb_views7, shorts_views=sum(v['views'] or 0 for v in shorts), surah_views=sum(v['views'] or 0 for v in surahs),
+                   ig_prayer=ig_prayer, ig_days=ig_days, history_weeks=round(hist_weeks, 1), history_reels=len(hist_reels), history_slot=h_slot, history_prayer=h_prayer,
                    ig_types=ig_types, ig_slots=ig_slots, ig_look_family=ig_family, ig_look=ig_look, ig_topic=ig_topic, ig_sound=ig_sound,
-                   ig_reels_ranked=[dict(title=p['title'], type=p['type'], look=p['look'], family=p['family'], sound=p['sound'], topic=p['topic'], when=when_s(p), reach=p['reach'], views=p['views'], likes=p['likes'], comments=p['comments'], shares=p['shares'], saves=p['saves'], watch=p['watch']) for p in sorted(reels, key=lambda p: -(p['reach'] or 0))], fb_types=fb_types, fb_formats=fb_fmt,
+                   ig_reels_ranked=[dict(title=p['title'], type=p['type'], prayer=p['prayer'], hijri=p['hijri'], look=p['look'], family=p['family'], sound=p['sound'], topic=p['topic'], when=when_s(p), reach=p['reach'], views=p['views'], likes=p['likes'], comments=p['comments'], shares=p['shares'], saves=p['saves'], watch=p['watch']) for p in sorted(reels, key=lambda p: -(p['reach'] or 0))], fb_types=fb_types, fb_formats=fb_fmt,
                    ig_top=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], likes=p['likes'], shares=p['shares'], saves=p['saves']) for p in top_ig[:5]],
                    ig_bottom=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach']) for p in top_ig[-5:]],
                    shorts=[dict(title=v['title'], views=v['views']) for v in shorts], yt_traffic=D["yt"].get("traffic", []), yt_retention_rows=[[re.sub("<[^>]+>", "", r[0])] + r[1:] for r in yt_ret_rows], surahs=[dict(title=v['title'], views=v['views']) for v in surahs], missing=list(missing)),
