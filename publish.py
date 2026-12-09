@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Ma'een publisher: posts due items from schedule.json to Instagram, Facebook Page and Threads.
+"""Ma'een publisher: posts due items from schedule.json to Instagram, Facebook Page, Threads,
+the Telegram channel and Pinterest (the last two live in channels.py).
 
 Run every few minutes (GitHub Actions or any timer). Each run posts what is due and records it.
   python3 publish.py schedule.json            # real run
@@ -17,6 +18,7 @@ Safety: every run checks the accounts are the Ma'een ones (EXPECT_USERNAME) befo
 import json, os, re, sys, time, urllib.parse
 from datetime import datetime, timedelta, timezone
 import requests
+import channels
 
 V = os.environ.get("GRAPH_VERSION", "v26.0")
 G = f"https://graph.facebook.com/{V}"
@@ -158,6 +160,33 @@ def th_post(it, tok, uid):
 
 EXPECT = os.environ.get("EXPECT_USERNAME", "maeenrecitations").lower()
 
+def pin_boards_def():
+    try: return json.load(open(os.path.join(HERE, "pinterest_boards.json"), encoding="utf-8"))
+    except FileNotFoundError: return {}
+
+SECRET = {"telegram": "TELEGRAM_BOT_TOKEN", "pinterest": "PINTEREST_ACCESS_TOKEN"}
+
+class Channels(dict):
+    """Telegram + Pinterest. Each is off until its secret exists, and is checked to be Ma'een's
+    only when something is due (saves Pinterest's daily call limit). A failed check never stops
+    Instagram/Facebook: that platform just waits and the run reports the error."""
+    def ready(self, plat):
+        if plat in self: return self[plat] is not None
+        self[plat] = None
+        try:
+            if DRY: self[plat] = f"<{plat}>"; self["tg_chat"] = "<chat>"; return True
+            t = os.environ[SECRET[plat]]
+            if plat == "telegram":
+                self["tg_chat"], bot = channels.tg_account(t, os.environ.get("EXPECT_TELEGRAM", "MaeenRecitations"))
+                self["tg_name"] = f"@{bot} posts to {channels.tg_chat()}: OK"
+            else:
+                a = channels.pin_account(t, os.environ.get("EXPECT_PINTEREST", "maeenrecitations"))
+                self["pin_name"] = f"{a['username']} ({a.get('account_type')}): OK"
+            self[plat] = t
+        except (Exception, SystemExit) as e:
+            log(item="setup", platform=plat, result="error", why=str(e)[:400])
+        return self[plat] is not None
+
 def accounts(tok):
     """Find and check the Ma'een Page, Instagram and Threads ids. Stops if any is not Ma'een."""
     page = os.environ.get("FB_PAGE_ID") or call("GET", f"{G}/me", fields="id", access_token=tok)["id"]
@@ -176,7 +205,7 @@ def accounts(tok):
         th = os.environ.get("THREADS_USER_ID") or me["id"]
     return page, ig, th
 
-def test_post(tok, page, ig, th):
+def test_post(tok, page, ig, th, ch=None):
     """Welcome test: Instagram Story, a hidden (unpublished) Facebook photo, Threads image."""
     t = json.load(open(os.path.join(HERE, os.environ.get("TEST_FILE") or "test/welcome.json"), encoding="utf-8"))
     name = os.path.splitext(os.path.basename(t["file"]))[0] if os.environ.get("TEST_FILE") else "welcome"
@@ -204,6 +233,10 @@ def test_post(tok, page, ig, th):
             elif plat == "instagram-reel": pid = ig_post(it, tok, ig)        # public test Reel
             elif plat == "facebook-reel": pid = fb_post(it, tok, page)       # public test Reel
             elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
+            elif plat == "telegram":   # the channel's first post: the welcome photo
+                import add_channels
+                if not ch.ready("telegram"): raise RuntimeError("Telegram is not set up (see the setup error above)")
+                pid = channels.tg_post({**it, **add_channels.telegram_fields(it)}, ch["telegram"], ch["tg_chat"])
             else: continue
             log(item=it["id"], platform=plat, result="posted" if plat != "instagram-container" else "container-only", post_id=pid)
         except Exception as e:
@@ -219,15 +252,19 @@ def main():
         page, ig, th = "<page>", "<ig>", "<threads>"
     else:
         page, ig, th = accounts(tok)
+    ch = Channels()
     if "--status" in sys.argv:
-        print("Accounts OK:", EXPECT, "| Instagram quota used/total:", ig_quota(tok, ig)); return
+        for plat in SECRET:
+            if os.environ.get(SECRET[plat]): ch.ready(plat)
+        print("Accounts OK:", EXPECT, "| Instagram quota used/total:", ig_quota(tok, ig),
+              "| Telegram:", ch.get("tg_name", "off"), "| Pinterest:", ch.get("pin_name", "off")); return
     if "--delete" in sys.argv:   # delete our own test posts by id (e.g. a test Reel to replace)
         for pid in os.environ.get("DELETE_IDS", "").split():
             try: call("DELETE", f"{G}/{pid}", access_token=tok); log(item="delete", post_id=pid, result="deleted")
             except Exception as e: log(item="delete", post_id=pid, result="error", why=str(e)[:400])
         if "--test" not in sys.argv: return
     if "--test" in sys.argv:
-        test_post(tok, page, ig, th); return
+        test_post(tok, page, ig, th, ch); return
     state = load_state()
     now = datetime.now(timezone.utc)
     if "--prune" in sys.argv:   # weekly: delete media no future item needs (copies stay in the content bank)
@@ -259,9 +296,16 @@ def main():
             if last and (now - datetime.fromisoformat(last)).total_seconds() < 300: continue
             if plat == "threads" and not th:   # Threads is off until its token is added
                 state["done"][key] = "threads-off"; continue
+            if plat in SECRET and not os.environ.get(SECRET[plat]) and not DRY:   # not set up yet
+                state["done"][key] = f"{plat}-off"; continue
             if now > at + WINDOW:
                 state["done"][key] = "missed"; log(item=it["id"], platform=plat, result="missed"); problems += 1; continue
-            errs = checks(it, state, month_root)
+            if plat in SECRET:
+                if not ch.ready(plat): problems += 1; continue   # check failed: retry next run
+                errs = [e for e in checks(it, state, month_root) if e.startswith(("file missing", "never-repeat"))]
+                errs += channels.check_fields(it, plat)
+            else:
+                errs = checks(it, state, month_root)
             if errs:
                 state["done"][key] = "held"; log(item=it["id"], platform=plat, result="held", why=errs); problems += 1; continue
             if DRY:
@@ -275,6 +319,13 @@ def main():
                 elif plat == "facebook": pid = fb_post(it, tok, page)
                 elif plat == "threads":
                     pid = th_post(it, os.environ["THREADS_TOKEN"], th)
+                elif plat == "telegram":
+                    pid = channels.tg_post(it, ch["telegram"], ch["tg_chat"])
+                elif plat == "pinterest":
+                    link = it.get("pin_link")
+                    ig_id = state["done"].get(f"{it['id']}:instagram")
+                    if not link and ig_id and ig_id.isdigit(): link = channels.ig_permalink(G, tok, ig_id)
+                    pid = channels.pin_post(it, ch["pinterest"], state, url, link or channels.IG_PROFILE, pin_boards_def())
                 state["done"][key] = pid
                 if plat == "instagram": state["keys"][it["content_key"]] = it["id"]
                 log(item=it["id"], platform=plat, result="posted", post_id=pid)
