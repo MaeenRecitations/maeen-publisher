@@ -62,7 +62,13 @@ TG = "https://api.telegram.org/bot{tok}/{m}"
 
 def tg_call(tok, method, data=None, files=None):
     for attempt in range(4):
-        r = requests.post(TG.format(tok=tok, m=method), data=data, files=files, timeout=300)
+        try:
+            r = requests.post(TG.format(tok=tok, m=method), data=data, files=files, timeout=300)
+        except requests.exceptions.ConnectionError:   # Telegram sometimes resets the connection
+            if attempt == 3: raise RuntimeError(f"Telegram {method}: connection reset 4 times")
+            for f in (files or {}).values():
+                if hasattr(f[1], "seek"): f[1].seek(0)
+            time.sleep(5 * (attempt + 1)); continue
         j = r.json() if r.content else {}
         if r.status_code == 429:   # flood control: Telegram says how long to wait
             time.sleep(int((j.get("parameters") or {}).get("retry_after", 30)) + 1); continue
