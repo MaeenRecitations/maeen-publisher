@@ -17,7 +17,7 @@ def clip(s, n):
 REF = re.compile(r'\b\d+:\d+\b|رواه|Sahih|Sunan|Jami|Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa.i|Musnad')
 EMO = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]')
 def tidy(t):
-    t = EMO.sub('', t).strip()
+    t = re.sub(r'\s{2,}', ' ', EMO.sub('', t)).strip()
     t = re.sub(r'^Source:\s*', '', t)
     return re.sub(r'\s*·\s*[^·]*\|[^·]*$', '', t).strip()   # drop series label "· Athkaar | أذكار"
 def source(cap):
@@ -42,6 +42,7 @@ def series(it):
     return it['kind']
 STYLE = {
  'tawassul': "A Ma'een duaa card with a gold Islamic star pattern border",
+ 'friday': "A Ma'een Friday card in Ma'een colours with a gold Islamic pattern",
  'names': "A Ma'een card for the Beautiful Names of Allah, the Name in gold round Thuluth calligraphy on a sand background",
  'book': "A Ma'een \"From the books\" quote card with a gold frame",
  'ayah': "An illuminated parchment page with gold Islamic ornament, part of Ma'een's \"A Moment with an Ayah\" series",
@@ -63,6 +64,9 @@ def make_alt(it):
     pure = [p for p in ps if not AR.search(p) and not SRC.search(p) and not REF.search(p) and not CTA.search(p)]
     en = next((p for p in pure if len(p) > 40), pure[0] if pure else '')
     if s == 'book': en = ' '.join(en_lines(ps[0]))
+    if s == 'friday':   # greeting + ayah translation share paragraphs with the Arabic
+        mixed = [' '.join(en_lines(p)) for p in ps if ar_lines(p) and en_lines(p) and not SRC.search(p) and not CTA.search(p)]
+        en = '. '.join(x.rstrip('.') for x in mixed[:2]) + '.' if mixed else en
     if s == 'names':
         en = next((' '.join(en_lines(p)) for p in ps if ar_lines(p) and en_lines(p)), '') + '. ' + en
     en = clip(EMO.sub('', en).replace('"', "'"), 300)
@@ -71,12 +75,22 @@ def make_alt(it):
     src = source(it['caption'])
     if src:
         segs = [g.strip() for l in src for g in tidy(l).split(' · ') if g.strip() and not AR.search(g)]
-        if segs: bits.append('Source: ' + clip(' · '.join(segs), 160).rstrip('.') + '.')
+        if s == 'tawassul':
+            names, ref = (segs + ['', ''])[:2]
+            bits.append(f"A duaa written by Ma'een, calling on Allah by His Name{'s' if ',' in names else ''} {names}" + (f" ({ref})." if ref else '.'))
+        elif segs:
+            t = clip(' · '.join(segs), 160)
+            bits.append('Source: ' + (t if t.endswith('…') else t.rstrip('.') + '.'))
     return clip(' '.join(bits), 950)
 def make_comment(it):
     src = source(it['caption']); s = series(it)
     line = pick(it, LINES['book'] if s == 'book' else LINES['default'])
     head = '\n'.join('📖 ' + tidy(l) if i == 0 else tidy(l) for i, l in enumerate(src)) if src else ''
+    if s == 'tawassul' and src:
+        g = [x.strip() for x in tidy(src[0]).split(' · ')]
+        names = g[0]; ref = next((x for x in g[1:] if not AR.search(x)), ''); ar = ' · '.join(x for x in g[1:] if AR.search(x))
+        head = (f"📖 The Name{'s' if ',' in names else ''} {names}: {ar} ({ref})" if ar else f"📖 The Names {names} ({ref})") + \
+               "\nدعاء من كتابة مَعِين، وليس حديثًا\nDuaa written by Ma'een, not a hadith"
     return (head + '\n\n' + line).strip()
 def main():
     p, since = sys.argv[1], sys.argv[2]; force = '--force' in sys.argv
