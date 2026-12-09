@@ -169,6 +169,23 @@ def table(head, rows):
 def lk(p): return f"<a href='{E(p['link'])}' target=_blank rel=noopener>{E(p['title'])}</a>" if p.get("link") else E(p["title"])
 def when_s(p): return p["t"].strftime("%a %d %b, %H:%M")
 
+TRAFFIC_NAMES = {"SHORTS": "Shorts feed", "YT_SEARCH": "YouTube search", "RELATED_VIDEO": "Suggested next to other videos", "SUBSCRIBER": "Subscribers' home feed",
+    "YT_CHANNEL": "Channel page", "PLAYLIST": "Playlists", "EXT_URL": "Links outside YouTube", "NO_LINK_OTHER": "Direct or unknown", "YT_OTHER_PAGE": "Other YouTube pages",
+    "NOTIFICATION": "Notifications", "END_SCREEN": "End screens", "HASHTAGS": "Hashtag pages", "YT_PLAYLIST_PAGE": "Playlist page", "SOUND_PAGE": "Sound pages",
+    "SHORTS_CONTENT_LINKS": "Related-video links in Shorts", "VIDEO_REMIXES": "Remixes", "ANNOTATION": "Cards", "CAMPAIGN_CARD": "Campaign cards", "LIVE_REDIRECT": "Live redirects"}
+_tr = D["yt"].get("traffic", []); _tot = sum(r[1] for r in _tr) or 1
+yt_traffic_rows = [[E(TRAFFIC_NAMES.get(r[0], r[0].replace("_", " ").title())), fmt(r[1]), fmt(r[2]), f"{100 * r[1] / _tot:.0f}%"] for r in _tr]
+try: _TT = json.load(open(a.titles_cache)) if a.titles_cache else {}
+except Exception: _TT = {}
+def _at(rows, x):
+    pts = [(float(r[0]), float(r[1])) for r in rows]
+    if not pts: return None
+    return min(pts, key=lambda p: abs(p[0] - x))[1]
+yt_ret_rows = []
+for vid, rows in D["yt"].get("retention", {}).items():
+    if not rows: continue
+    t = _TT.get(vid, {}).get("title", vid)
+    yt_ret_rows.append([f"<a href='https://youtu.be/{E(vid)}' target=_blank rel=noopener>{E(t[:70])}</a>"] + [f"{100 * _at(rows, x):.0f}%" for x in (0.25, 0.5, 0.75, 1.0)])
 ig_acc = D["ig"].get("account", {}); fb_pg = D["fb"].get("page", {})
 reach_daily = next((s["values"] for s in D["ig"].get("daily", []) if s["name"] == "reach"), [])
 wk_reach = sum(v["value"] for v in reach_daily[-7:]); prev_reach = sum(v["value"] for v in reach_daily[-14:-7])
@@ -228,6 +245,8 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 <h3>Average by post type</h3>{table(["Type", "Posts", "Views / plays", "Likes", "Comments", "Reel watch (s)"], [[E(g['name']), g['n'], fmt(g['reach'], 1), fmt(g['likes'], 1), fmt(g['comments'], 1), fmt(g['watch'], 1)] for g in fb_types])}
 <h2>YouTube</h2>
 <h3>Shorts (all public, by views)</h3>{table(["Short", "Views", "Likes", "Comments"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('comments'))] for v in shorts])}
+<h3>Where YouTube viewers came from (last 28 days)</h3>{table(["Source", "Views", "Watch minutes", "Share of views"], yt_traffic_rows)}
+<h3>How long people keep watching (10 most viewed)</h3>{table(["Video", "Still watching at 25%", "at 50%", "at 75%", "at the end"], yt_ret_rows)}
 <h3>Surah videos (by views)</h3>{table(["Video", "Views", "Likes", "Watch minutes (90 days)", "Avg % watched"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('minutes')), fmt(v.get('pct'), 1)] for v in surahs])}
 <p class=foot>Not available yet: <ul>{miss_txt}</ul>"Reached" = accounts that saw the post. "Sends" = shares by direct message or to stories. Made automatically from the official Instagram, Facebook and YouTube data.</p>
 </main></body></html>"""
@@ -240,6 +259,6 @@ if a.summary:
                    ig_reels_ranked=[dict(title=p['title'], type=p['type'], look=p['look'], family=p['family'], sound=p['sound'], topic=p['topic'], when=when_s(p), reach=p['reach'], views=p['views'], likes=p['likes'], comments=p['comments'], shares=p['shares'], saves=p['saves'], watch=p['watch']) for p in sorted(reels, key=lambda p: -(p['reach'] or 0))], fb_types=fb_types, fb_formats=fb_fmt,
                    ig_top=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], likes=p['likes'], shares=p['shares'], saves=p['saves']) for p in top_ig[:5]],
                    ig_bottom=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach']) for p in top_ig[-5:]],
-                   shorts=[dict(title=v['title'], views=v['views']) for v in shorts], surahs=[dict(title=v['title'], views=v['views']) for v in surahs], missing=list(missing)),
+                   shorts=[dict(title=v['title'], views=v['views']) for v in shorts], yt_traffic=D["yt"].get("traffic", []), yt_retention_rows=[[re.sub("<[^>]+>", "", r[0])] + r[1:] for r in yt_ret_rows], surahs=[dict(title=v['title'], views=v['views']) for v in surahs], missing=list(missing)),
               open(a.summary, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
 print("ok", a.out)
