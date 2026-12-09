@@ -78,14 +78,15 @@ def prayer_tag(t):
     p, d = best
     if p == "Isha" and d > 150: return "Late night (after Isha)"
     if p == "Sunrise": return "Morning (after sunrise)"
-    b = "0-30 min" if d <= 30 else "30-90 min" if d <= 90 else "90+ min"
+    b = "0-30 min" if d <= 30 else "30-90 min" if d <= 90 else "1.5 h+"
     return f"{b} after {p}"
 def day_tags(t):
     day = PRAY.get(t.strftime("%Y-%m-%d"), {}); tags = []
     if t.weekday() == 4: tags.append("Friday")
     if t.weekday() in (0, 3): tags.append("Monday/Thursday (Sunnah fast)")
     if day.get("hijri_day") in (13, 14, 15): tags.append("White Days (13-15)")
-    for hname in day.get("holidays", []): tags.append(hname)
+    for hname in day.get("holidays", []):
+        if not hname.lower().startswith("urs"): tags.append(hname)
     if day.get("hijri_month"): tags.append("Month: " + day["hijri_month"])
     return tags or ["Ordinary day"]
 
