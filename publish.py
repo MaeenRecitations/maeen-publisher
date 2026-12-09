@@ -365,6 +365,15 @@ def main():
                 state.setdefault("tried", {})[key] = now.isoformat()
                 log(item=it["id"], platform=plat, result="error", why=str(e)[:500]); problems += 1
             save_state(state)
+    if os.environ.get("TELEGRAM_BOT_TOKEN") and not DRY and ch.ready("telegram"):
+        try:   # new public YouTube surahs + verse Shorts -> Telegram link posts
+            import yt_telegram
+            yt_telegram.run(ch["telegram"], ch["tg_chat"], state, log)
+        except Exception as e:   # at most one log line an hour (e.g. the feed is down)
+            last = state.get("yt_error_at")
+            if not last or (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() > 3600:
+                state["yt_error_at"] = datetime.now(timezone.utc).isoformat()
+                log(item="youtube", platform="telegram", result="error", why=str(e)[:300])
     save_state(state)
     if problems: sys.exit(1)   # a failed run makes GitHub email the account owner (health alert)
 
