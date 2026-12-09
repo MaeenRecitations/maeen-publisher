@@ -100,6 +100,22 @@ if TOK:
         out["fb"]["daily"] = j.get("data", [])
     except Exception as e: miss("fb_page_insights", e)
 
+# ---------- prayer times + Hijri dates (Aladhan, Manama, Bahrain) ----------
+try:
+    out["prayer"] = {}
+    now = datetime.now(timezone.utc)
+    for d in {(now - timedelta(days=40)).strftime("%Y/%m"), (now - timedelta(days=10)).strftime("%Y/%m"), now.strftime("%Y/%m")}:
+        y, m = d.split("/")
+        j = requests.get(f"https://api.aladhan.com/v1/calendarByCity/{y}/{int(m)}", params={"city": "Manama", "country": "Bahrain", "method": 8}, timeout=60).json()
+        for day in j.get("data", []):
+            g = day["date"]["gregorian"]["date"]  # DD-MM-YYYY
+            key = f"{g[6:10]}-{g[3:5]}-{g[0:2]}"
+            h = day["date"]["hijri"]
+            out["prayer"][key] = {**{k: day["timings"][k].split(" ")[0] for k in ("Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha")},
+                                  "hijri_day": int(h["day"]), "hijri_month": h["month"]["en"], "hijri_year": h["year"], "holidays": h.get("holidays", [])}
+    if not out["prayer"]: miss("prayer_times", "no data")
+except Exception as e: miss("prayer_times", e)
+
 # ---------- YouTube ----------
 def yt_public():
     s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"}); s.cookies.set("CONSENT", "YES+1", domain=".youtube.com")
