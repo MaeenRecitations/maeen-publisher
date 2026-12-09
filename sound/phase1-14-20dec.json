@@ -644,5 +644,14 @@
   "video_same": true,
   "out": "p1/m2reel-346.mp4",
   "dropouts_s": []
+ },
+ {
+  "id": "fri-2026-12-18-reel",
+  "when": "2026-12-18T13:30:00+03:00",
+  "repo_path": "media/friday/friday-2026-12-18.mp4",
+  "look": "snow peaks in mist (Friday)",
+  "bed": "23-thalj-snow-hush",
+  "offset": 7,
+  "out": "p1/friday-2026-12-18.mp4"
  }
 ]
