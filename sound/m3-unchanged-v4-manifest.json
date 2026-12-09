@@ -1,0 +1,380 @@
+[
+ {
+  "file": "0900-reel-r210.mp4",
+  "package_path": "media/m3/2027-01-04/0900-reel-r210.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-04/0900-reel-r210.mp4",
+  "when": "2027-01-04T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 0,
+  "out": "p6/2027-01-04_0900-reel-r210.mp4",
+  "check": {
+   "file": "2027-01-04_0900-reel-r210.mp4",
+   "I": -34.1,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.6,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-04/0900-reel-r210.mp4"
+ },
+ {
+  "file": "0900-reel-r258.mp4",
+  "package_path": "media/m3/2027-01-06/0900-reel-r258.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-06/0900-reel-r258.mp4",
+  "when": "2027-01-06T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 7,
+  "out": "p6/2027-01-06_0900-reel-r258.mp4",
+  "check": {
+   "file": "2027-01-06_0900-reel-r258.mp4",
+   "I": -34.2,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 2.8,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-06/0900-reel-r258.mp4"
+ },
+ {
+  "file": "0900-reel-r222.mp4",
+  "package_path": "media/m3/2027-01-12/0900-reel-r222.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-12/0900-reel-r222.mp4",
+  "when": "2027-01-12T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 14,
+  "out": "p6/2027-01-12_0900-reel-r222.mp4",
+  "check": {
+   "file": "2027-01-12_0900-reel-r222.mp4",
+   "I": -34.4,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 3.0,
+   "centroid": 1276
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-12/0900-reel-r222.mp4"
+ },
+ {
+  "file": "0900-reel-r275.mp4",
+  "package_path": "media/m3/2027-01-14/0900-reel-r275.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-14/0900-reel-r275.mp4",
+  "when": "2027-01-14T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 21,
+  "out": "p6/2027-01-14_0900-reel-r275.mp4",
+  "check": {
+   "file": "2027-01-14_0900-reel-r275.mp4",
+   "I": -34.2,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.5,
+   "centroid": 1277
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-14/0900-reel-r275.mp4"
+ },
+ {
+  "file": "1330-friday-reel-v3.mp4",
+  "package_path": "media/m3/2027-01-15/1330-friday-reel-v3.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-15/1330-friday-reel-v3.mp4",
+  "when": "2027-01-15T13:30",
+  "look": "nature:07-clouds",
+  "bed": "13-fawq-above-clouds",
+  "offset": 0,
+  "out": "p6/2027-01-15_1330-friday-reel-v3.mp4",
+  "check": {
+   "file": "2027-01-15_1330-friday-reel-v3.mp4",
+   "I": -34.1,
+   "TP": -23.1,
+   "low_share": 0.0002,
+   "tone_db": 1.4,
+   "centroid": 1029
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-15/1330-friday-reel-v3.mp4"
+ },
+ {
+  "file": "0900-reel-r267.mp4",
+  "package_path": "media/m3/2027-01-16/0900-reel-r267.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-16/0900-reel-r267.mp4",
+  "when": "2027-01-16T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 0,
+  "out": "p6/2027-01-16_0900-reel-r267.mp4",
+  "check": {
+   "file": "2027-01-16_0900-reel-r267.mp4",
+   "I": -34.1,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.6,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-16/0900-reel-r267.mp4"
+ },
+ {
+  "file": "0900-reel-n17.mp4",
+  "package_path": "media/m3/2027-01-18/0900-reel-n17.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-18/0900-reel-n17.mp4",
+  "when": "2027-01-18T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 7,
+  "out": "p6/2027-01-18_0900-reel-n17.mp4",
+  "check": {
+   "file": "2027-01-18_0900-reel-n17.mp4",
+   "I": -34.2,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 2.8,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-18/0900-reel-n17.mp4"
+ },
+ {
+  "file": "0900-reel-n14.mp4",
+  "package_path": "media/m3/2027-01-22/0900-reel-n14.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-22/0900-reel-n14.mp4",
+  "when": "2027-01-22T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 14,
+  "out": "p6/2027-01-22_0900-reel-n14.mp4",
+  "check": {
+   "file": "2027-01-22_0900-reel-n14.mp4",
+   "I": -34.4,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 3.0,
+   "centroid": 1276
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-22/0900-reel-n14.mp4"
+ },
+ {
+  "file": "1330-friday-reel-v4.mp4",
+  "package_path": "media/m3/2027-01-22/1330-friday-reel-v4.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-22/1330-friday-reel-v4.mp4",
+  "when": "2027-01-22T13:30",
+  "look": "nature:04-mountain-mist",
+  "bed": "04-nasim-soft-wind-l34",
+  "offset": 0,
+  "out": "p6/2027-01-22_1330-friday-reel-v4.mp4",
+  "check": {
+   "file": "2027-01-22_1330-friday-reel-v4.mp4",
+   "I": -34.1,
+   "TP": -23.7,
+   "low_share": 0.0,
+   "tone_db": 1.4,
+   "centroid": 2083
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-22/1330-friday-reel-v4.mp4"
+ },
+ {
+  "file": "0900-reel-r215.mp4",
+  "package_path": "media/m3/2027-01-24/0900-reel-r215.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-24/0900-reel-r215.mp4",
+  "when": "2027-01-24T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 21,
+  "out": "p6/2027-01-24_0900-reel-r215.mp4",
+  "check": {
+   "file": "2027-01-24_0900-reel-r215.mp4",
+   "I": -34.2,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.5,
+   "centroid": 1277
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-24/0900-reel-r215.mp4"
+ },
+ {
+  "file": "0900-reel-r272.mp4",
+  "package_path": "media/m3/2027-01-26/0900-reel-r272.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-26/0900-reel-r272.mp4",
+  "when": "2027-01-26T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 0,
+  "out": "p6/2027-01-26_0900-reel-r272.mp4",
+  "check": {
+   "file": "2027-01-26_0900-reel-r272.mp4",
+   "I": -34.1,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.6,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-26/0900-reel-r272.mp4"
+ },
+ {
+  "file": "0900-reel-r137.mp4",
+  "package_path": "media/m3/2027-01-28/0900-reel-r137.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-28/0900-reel-r137.mp4",
+  "when": "2027-01-28T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 7,
+  "out": "p6/2027-01-28_0900-reel-r137.mp4",
+  "check": {
+   "file": "2027-01-28_0900-reel-r137.mp4",
+   "I": -34.2,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 2.8,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-28/0900-reel-r137.mp4"
+ },
+ {
+  "file": "1330-friday-reel-v1.mp4",
+  "package_path": "media/m3/2027-01-29/1330-friday-reel-v1.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-29/1330-friday-reel-v1.mp4",
+  "when": "2027-01-29T13:30",
+  "look": "nature:18-mountain-alps-shadows",
+  "bed": "04-nasim-soft-wind-l34",
+  "offset": 7,
+  "out": "p6/2027-01-29_1330-friday-reel-v1.mp4",
+  "check": {
+   "file": "2027-01-29_1330-friday-reel-v1.mp4",
+   "I": -34.1,
+   "TP": -23.7,
+   "low_share": 0.0,
+   "tone_db": 1.6,
+   "centroid": 1926
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-29/1330-friday-reel-v1.mp4"
+ },
+ {
+  "file": "0900-reel-r219.mp4",
+  "package_path": "media/m3/2027-01-30/0900-reel-r219.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-01-30/0900-reel-r219.mp4",
+  "when": "2027-01-30T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 14,
+  "out": "p6/2027-01-30_0900-reel-r219.mp4",
+  "check": {
+   "file": "2027-01-30_0900-reel-r219.mp4",
+   "I": -34.4,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 3.0,
+   "centroid": 1276
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-01-30/0900-reel-r219.mp4"
+ },
+ {
+  "file": "0900-reel-n06.mp4",
+  "package_path": "media/m3/2027-02-01/0900-reel-n06.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-02-01/0900-reel-n06.mp4",
+  "when": "2027-02-01T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 21,
+  "out": "p6/2027-02-01_0900-reel-n06.mp4",
+  "check": {
+   "file": "2027-02-01_0900-reel-n06.mp4",
+   "I": -34.2,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.5,
+   "centroid": 1277
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-02-01/0900-reel-n06.mp4"
+ },
+ {
+  "file": "0900-reel-r131.mp4",
+  "package_path": "media/m3/2027-02-03/0900-reel-r131.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-02-03/0900-reel-r131.mp4",
+  "when": "2027-02-03T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 0,
+  "out": "p6/2027-02-03_0900-reel-r131.mp4",
+  "check": {
+   "file": "2027-02-03_0900-reel-r131.mp4",
+   "I": -34.1,
+   "TP": -23.0,
+   "low_share": 0.0,
+   "tone_db": 2.6,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-02-03/0900-reel-r131.mp4"
+ },
+ {
+  "file": "0900-reel-r216.mp4",
+  "package_path": "media/m3/2027-02-05/0900-reel-r216.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-02-05/0900-reel-r216.mp4",
+  "when": "2027-02-05T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 7,
+  "out": "p6/2027-02-05_0900-reel-r216.mp4",
+  "check": {
+   "file": "2027-02-05_0900-reel-r216.mp4",
+   "I": -34.2,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 2.8,
+   "centroid": 1275
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-02-05/0900-reel-r216.mp4"
+ },
+ {
+  "file": "0900-reel-r138.mp4",
+  "package_path": "media/m3/2027-02-07/0900-reel-r138.mp4",
+  "src": "/mnt/project-files/instagram/month-3/media/m3/2027-02-07/0900-reel-r138.mp4",
+  "when": "2027-02-07T09:00",
+  "look": "stars-aqua",
+  "bed": "21-nafurah-far-fountain",
+  "offset": 14,
+  "out": "p6/2027-02-07_0900-reel-r138.mp4",
+  "check": {
+   "file": "2027-02-07_0900-reel-r138.mp4",
+   "I": -34.4,
+   "TP": -23.1,
+   "low_share": 0.0,
+   "tone_db": 3.0,
+   "centroid": 1276
+  },
+  "dropouts_s": [],
+  "video_same": true,
+  "branch_path": "sound/m3-unchanged-v4/m3/2027-02-07/0900-reel-r138.mp4"
+ }
+]
