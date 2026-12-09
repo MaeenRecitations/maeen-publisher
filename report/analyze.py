@@ -246,7 +246,7 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 <h2>YouTube</h2>
 <h3>Shorts (all public, by views)</h3>{table(["Short", "Views", "Likes", "Comments"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('comments'))] for v in shorts])}
 <h3>Where YouTube viewers came from (last 28 days)</h3>{table(["Source", "Views", "Watch minutes", "Share of views"], yt_traffic_rows)}
-<h3>How long people keep watching (10 most viewed)</h3>{table(["Video", "Still watching at 25%", "at 50%", "at 75%", "at the end"], yt_ret_rows)}
+<h3>How long people keep watching (10 most viewed)</h3>{table(["Video", "Still watching at 25%", "at 50%", "at 75%", "at the end"], yt_ret_rows)}<p class=foot>Over 100% means people replayed that part (common on Shorts).</p>
 <h3>Surah videos (by views)</h3>{table(["Video", "Views", "Likes", "Watch minutes (90 days)", "Avg % watched"], [[lk(v), fmt(v['views']), fmt(v.get('likes')), fmt(v.get('minutes')), fmt(v.get('pct'), 1)] for v in surahs])}
 <p class=foot>Not available yet: <ul>{miss_txt}</ul>"Reached" = accounts that saw the post. "Sends" = shares by direct message or to stories. Made automatically from the official Instagram, Facebook and YouTube data.</p>
 </main></body></html>"""
