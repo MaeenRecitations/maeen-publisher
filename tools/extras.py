@@ -84,8 +84,8 @@ def make_alt(it):
     return clip(' '.join(bits), 950)
 ROT = [
  "سُبْحَانَ اللهِ وَبِحَمْدِهِ 🤍\nSubhanAllahi wa bihamdihi\nSend it to someone you love · Follow · Like · Share · Save",
- "الْحَمْدُ لِلهِ عَلَى كُلِّ حَالٍ\nAlhamdulillah, always 🤍\nSave it 🔖 for a day you need it\nكن جزءًا من الخير · Be part of something good",
- "أَرْسِلْهَا لِمَنْ يَنْتَظِرُ فَرَجًا مِنَ اللهِ\nSend it to someone waiting on Allah's relief 🤍\nالدال على الخير كفاعله · Guiding to good is like doing it",
+ "الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ\nAlhamdulillah, always 🤍\nSave it 🔖 for a day you need it\nكن جزءًا من الخير · Be part of something good",
+ "أَرْسِلْهَا لِمَنْ يَنْتَظِرُ فَرَجًا مِنَ اللهِ\nSend it to someone waiting on Allah's relief 🤍\n«الدال على الخير كفاعله» (الترمذي ٢٦٧٠) · Guiding to good is like doing it",
  "لَا إِلَٰهَ إِلَّا اللهُ 🤍\nKeep your tongue moist with His remembrance\nFollow · Like · Share · Save",
  "احْفَظْهَا 🔖 وَعُدْ إِلَيْهَا\nSave it and come back to it\nWho will you send it to today? 🤍",
  "أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ\nAstaghfirullah 🤍\nShare it, and be part of something good · Follow @maeenrecitations",
