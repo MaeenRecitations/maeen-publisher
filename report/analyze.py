@@ -187,7 +187,7 @@ kpis = [("Instagram followers", fmt(ig_acc.get("followers_count"))), ("Instagram
         ("YouTube Shorts views (all)", f"{sum(v['views'] or 0 for v in shorts):,}"), ("YouTube surah video views (all)", f"{sum(v['views'] or 0 for v in surahs):,}")]
 
 notes = open(a.notes, encoding="utf-8").read() if a.notes else ""
-missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_")}
+missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_") and not (k in ("yt_api", "yt_public_videos", "yt_public_shorts") and D["yt"].get("analytics"))}
 if not D["yt"].get("videos") and not D["yt"].get("analytics"): missing["YouTube likes, comments and watch time (YouTube sign-in or daily allowance)"] = 1
 if D.get("key", {}).get("data_access_expires_at"):
     exp = datetime.fromtimestamp(D["key"]["data_access_expires_at"], BH)
