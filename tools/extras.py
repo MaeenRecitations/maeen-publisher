@@ -82,23 +82,32 @@ def make_alt(it):
             t = clip(' · '.join(segs), 160)
             bits.append('Source: ' + (t if t.endswith('…') else t.rstrip('.') + '.'))
     return clip(' '.join(bits), 950)
-def make_comment(it):
-    src = source(it['caption']); s = series(it)
-    line = pick(it, LINES['book'] if s == 'book' else LINES['default'])
-    head = '\n'.join('📖 ' + tidy(l) if i == 0 else tidy(l) for i, l in enumerate(src)) if src else ''
-    if s == 'tawassul' and src:
-        g = [x.strip() for x in tidy(src[0]).split(' · ')]
-        names = g[0]; ref = next((x for x in g[1:] if not AR.search(x)), ''); ar = ' · '.join(x for x in g[1:] if AR.search(x))
-        head = (f"📖 The Name{'s' if ',' in names else ''} {names}: {ar} ({ref})" if ar else f"📖 The Names {names} ({ref})") + \
-               "\nدعاء من كتابة مَعِين، وليس حديثًا\nDuaa written by Ma'een, not a hadith"
-    return (head + '\n\n' + line).strip()
+ROT = [
+ "سُبْحَانَ اللهِ وَبِحَمْدِهِ 🤍\nSubhanAllahi wa bihamdihi\nSend it to someone you love · Follow · Like · Share · Save",
+ "الْحَمْدُ لِلهِ عَلَى كُلِّ حَالٍ\nAlhamdulillah, always 🤍\nSave it 🔖 for a day you need it\nكن جزءًا من الخير · Be part of something good",
+ "أَرْسِلْهَا لِمَنْ يَنْتَظِرُ فَرَجًا مِنَ اللهِ\nSend it to someone waiting on Allah's relief 🤍\nالدال على الخير كفاعله · Guiding to good is like doing it",
+ "لَا إِلَٰهَ إِلَّا اللهُ 🤍\nKeep your tongue moist with His remembrance\nFollow · Like · Share · Save",
+ "احْفَظْهَا 🔖 وَعُدْ إِلَيْهَا\nSave it and come back to it\nWho will you send it to today? 🤍",
+ "أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ\nAstaghfirullah 🤍\nShare it, and be part of something good · Follow @maeenrecitations",
+]
+FRI = "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ\nSend salawat, and send this to someone on Jumu'ah 🤍"
+def make_comment(it, k=0):
+    """End-card style first comment (person 9 Dec): dhikr + one send/save action + Follow · Like · Share · Save. Sources stay in the caption."""
+    s = series(it)
+    if s == 'friday': return FRI
+    if s == 'tasbeeh':
+        first = it['caption'].split('\n')[0].split(' · ')[0].strip()
+        return f"{first} 🤍\nFinished your 100? Send it to someone so they can count too"
+    return ROT[k % len(ROT)]
 def main():
     p, since = sys.argv[1], sys.argv[2]; force = '--force' in sys.argv
-    d = json.load(open(p, encoding='utf-8')); n = 0
-    for it in d['items']:
+    d = json.load(open(p, encoding='utf-8')); n = 0; k = 0
+    for it in sorted(d['items'], key=lambda x: x['when']):
         if it['when'][:10] < since or 'instagram' not in it.get('platforms', []): continue
         if it['kind'] in ('carousel', 'image') and (force or not it.get('alt')): it['alt'] = make_alt(it); n += 1
-        if force or not it.get('first_comment'): it['first_comment'] = make_comment(it)
+        if it['id'].endswith('-story'): continue
+        if force or not it.get('first_comment'): it['first_comment'] = make_comment(it, k)
+        k += 1
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'alt added to {n} items')
 if __name__ == '__main__': main()
