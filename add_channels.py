@@ -161,7 +161,9 @@ def pinterest_fields(it):
 
 # ---------------------------------------------------------------- main
 def wanted(it, plat):
-    if "instagram" not in it.get("platforms", []): return False      # feed posts only (no Story-only, FB catch-ups)
+    p = it.get("platforms", [])
+    if "instagram" not in p and not (plat == "telegram" and "facebook" in p):
+        return False   # feed posts only (Instagram, or the Facebook copy of a hand-scheduled Instagram post)
     if re.search(r"test|story|catch-up", it.get("slot", ""), re.I): return False
     if plat == "pinterest" and it["kind"] == "carousel" and not 2 <= len(it["files"]) <= 5: return False
     return True
