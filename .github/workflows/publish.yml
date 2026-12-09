@@ -12,7 +12,7 @@ on:
         description: "normal = post what is due (keeps running); status = check accounts only; test = welcome Story + hidden FB photo; quiettest = permission calls with nothing public; igcheck = process files on Instagram without publishing"
         default: normal
         type: choice
-        options: [normal, status, test, quiettest, igcheck, versetest, verseig, fbdelete]
+        options: [normal, status, test, quiettest, igcheck, versetest, verseig, fbdelete, tgtest]
       files:
         description: "igcheck: media paths separated by | ; fbdelete: Facebook post ids separated by spaces"
         default: ""
@@ -34,6 +34,9 @@ jobs:
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: "@MaeenRecitations"
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
           MONTH_ROOT: media
           EXPECT_USERNAME: maeenrecitations
           GH_TOKEN: ${{ github.token }}
@@ -51,6 +54,7 @@ jobs:
             fbdelete)  DELETE_IDS="$CHECK_FILES" python3 publish.py schedule.json --delete; save ;;
             versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
             verseig)   TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
+            tgtest)    python3 publish.py schedule.json --test telegram ;;
             *)
               if [ "$(date -u +%u)" = 7 ] && [ "$(date -u +%H)" -lt 6 ]; then   # Sunday early: weekly prune
                 python3 publish.py schedule.json --prune && git add -A media && git commit -qm "weekly prune of posted media" && { git pull -q --rebase && git push -q || true; } || true

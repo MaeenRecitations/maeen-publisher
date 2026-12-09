@@ -1,0 +1,47 @@
+# Pinterest keys. "connect" turns the one-time code from pinterest-connect.html into keys and saves
+# them as secrets; every Monday the access key (30 days) is renewed so it never runs out.
+# Needs secrets PINTEREST_APP_ID, PINTEREST_APP_SECRET and GH_PAT (fine-grained, this repo, Secrets: read and write).
+name: Connect Pinterest
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "connect = paste the code below; refresh = renew the key now; sandboxtest = demo board + Pin in the sandbox (Trial access)"
+        default: connect
+        type: choice
+        options: [connect, refresh, sandboxtest]
+      code:
+        description: "connect: the code shown on the Ma'een connect page"
+        default: ""
+        type: string
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Make or renew the keys
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_SANDBOX_TOKEN: ${{ secrets.PINTEREST_SANDBOX_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          MODE: ${{ github.event.inputs.mode || 'refresh' }}
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          if [ -z "$PINTEREST_APP_ID" ]; then echo "Pinterest is not set up yet"; exit 0; fi
+          if [ "$MODE" = sandboxtest ]; then python3 pinterest_token.py sandboxtest; exit 0; fi
+          if [ "$MODE" = refresh ] && [ -z "$PINTEREST_REFRESH_TOKEN" ]; then echo "Not connected yet"; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "GH_PAT secret is missing: keys can't be saved"; exit 1; fi
+          if [ "$MODE" = connect ]; then out=$(python3 pinterest_token.py exchange "$CODE"); else out=$(python3 pinterest_token.py refresh); fi
+          echo "$out" | while IFS='=' read -r k v; do
+            [ -z "$v" ] && continue
+            echo "::add-mask::$v"
+            gh secret set "$k" --body "$v" --repo "$GITHUB_REPOSITORY"
+            echo "saved $k"
+          done
