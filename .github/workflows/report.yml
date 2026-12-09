@@ -1,10 +1,11 @@
-# Weekly performance numbers (read only). Runs early Sunday (Bahrain) and on demand.
+# Weekly performance numbers (read only). Runs Sunday 11:23 AM Bahrain (just after the daily YouTube
+# allowance resets at 11:00) and on demand.
 # The numbers are printed in the run log ENCRYPTED (public key report/report-public-key.pem);
 # only the private key kept in the Claude project files can read them.
 name: Ma'een weekly report data
 on:
   schedule:
-    - cron: "17 3 * * 0"
+    - cron: "23 8 * * 0"
   workflow_dispatch:
 permissions:
   contents: read

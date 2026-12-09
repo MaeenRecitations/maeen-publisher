@@ -2,13 +2,13 @@
 """Turns report-data.json (from collect.py) into the weekly Ma'een performance report.
   python3 analyze.py report-data.json schedule.json posted.json out.html [--days 7] [--notes notes.html] [--summary summary.json]
 Posts younger than --mature-hours (default 36) are listed but left out of rankings and averages (their numbers are still growing)."""
-import json, re, sys, html, argparse
+import json, re, sys, os, html, argparse
 from datetime import datetime, timedelta, timezone
 from statistics import mean
 
 ap = argparse.ArgumentParser()
 ap.add_argument("data"); ap.add_argument("schedule"); ap.add_argument("posted"); ap.add_argument("out")
-ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary")
+ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary"); ap.add_argument("--looks"); ap.add_argument("--titles-cache")
 a = ap.parse_args()
 
 D = json.load(open(a.data, encoding="utf-8"))
@@ -45,6 +45,24 @@ def kind_of(pid, caption, product, mtype):
     if mtype == "CAROUSEL_ALBUM": return "Duaa carousel", None
     return "Single image (duaa)", None
 
+LOOKS = json.load(open(a.looks)) if a.looks else {}
+def look_of(pid):
+    it = by_post.get(pid)
+    if not it: return {}
+    f = os.path.basename((it.get("files") or [""])[0])
+    w = it.get("when", "")[:16]
+    return LOOKS.get(f) or LOOKS.get(w) or {}
+def topic_of(cap, typ):
+    cap = cap or ""
+    first = cap.split("\n\n")[0]
+    if typ.startswith("Names"): return "Names of Allah"
+    if typ.startswith("Tawassul"): return "Tawassul (composed duaa)"
+    if typ.startswith("Book"): return "Book quote"
+    if typ.startswith("Friday"): return "Friday salawat"
+    if "﴿" in first or "Quran" in cap.split("📖")[-1][:40] and "📖" in cap: return "Quran (verse or duaa)"
+    if "📜" in cap or re.search(r"Bukhari|Muslim|Tirmidhi|Dawud|Majah|Nasa|Ahmad", cap): return "Prophetic duaa / dhikr"
+    return "Other"
+
 def when(s): return datetime.fromisoformat(s.replace("+0000", "+00:00")).astimezone(BH)
 def slot_of(t):
     m = (t.hour * 60 + t.minute + 7) // 15 * 15   # round to quarter hour
@@ -58,7 +76,8 @@ ig = []
 for m in D["ig"].get("media", []):
     t = when(m["timestamp"]); ins = m.get("insights") or {}
     k, sid = kind_of(m["id"], m.get("caption"), m.get("media_product_type"), m.get("media_type"))
-    ig.append(dict(id=m["id"], t=t, slot=slot_of(t), type=k, title=short(m.get("caption")), link=m.get("permalink", ""),
+    lk_ = look_of(m["id"])
+    ig.append(dict(id=m["id"], t=t, slot=slot_of(t), type=k, family=lk_.get("family", "Month 1 design (before looks)" if not sid else "Not recorded"), look=lk_.get("look") or "–", sound=lk_.get("sound") or "–", topic=topic_of(m.get("caption"), k), title=short(m.get("caption")), link=m.get("permalink", ""),
                    reach=ins.get("reach"), views=ins.get("views"), likes=m.get("like_count", 0), comments=m.get("comments_count", 0),
                    shares=ins.get("shares"), saves=ins.get("saved"), watch=(ins.get("ig_reels_avg_watch_time") or 0) / 1000 or None,
                    mature=t <= MATURE, api=bool(sid)))
@@ -94,9 +113,21 @@ if D["yt"].get("videos"):
         yt.append(dict(type="Short" if short_ else "Surah video", title=v["title"], link=f"https://youtu.be/{v['id']}", views=v.get("viewCount", 0),
                        likes=v.get("likeCount"), comments=v.get("commentCount"), t=when(v["published"].replace("Z", "+00:00")),
                        minutes=(an.get(v["id"]) or [None, None, None])[2], pct=(an.get(v["id"]) or [None] * 5)[4]))
+elif D["yt"].get("analytics", {}).get("rows"):   # Data API allowance used up: per-video numbers from Analytics
+    try: TITLES = json.load(open(a.titles_cache))
+    except Exception: TITLES = {}
+    for r in D["yt"]["analytics"]["rows"]:
+        t = TITLES.get(r[0], {})
+        yt.append(dict(type=t.get("type", "Short" if (r[3] or 0) < 70 else "Surah video"), title=t.get("title", r[0]), link=f"https://youtu.be/{r[0]}", views=r[1], likes=r[5], comments=None, minutes=r[2], pct=r[4]))
 else:
     for v in D["yt"].get("public", []):
         yt.append(dict(type="Short" if v["tab"] == "shorts" else "Surah video", title=v["title"], link=f"https://youtu.be/{v['id']}", views=num(v.get("views_text"))))
+
+if D["yt"].get("videos") and a.titles_cache:
+    try: cache = json.load(open(a.titles_cache))
+    except Exception: cache = {}
+    cache.update({v["link"].rsplit("/", 1)[1]: {"title": v["title"], "type": v["type"]} for v in yt})
+    json.dump(cache, open(a.titles_cache, "w"), ensure_ascii=False)
 
 # ---------- helpers ----------
 def avg(xs):
@@ -124,6 +155,8 @@ def group(rows, key, fields):
 
 IGF = ["reach", "likes", "shares", "saves", "ss", "watch"]
 ig_types = group(mat_ig, "type", IGF); ig_slots = group(mat_ig, "slot", IGF)
+reels = [p for p in mat_ig if p["watch"] is not None or "Reel" in p["type"]]
+ig_family = group(reels, "family", IGF); ig_look = group(reels, "look", IGF); ig_topic = group(mat_ig, "topic", IGF); ig_sound = group(reels, "sound", IGF)
 fb_types = group(mat_fb, "type", ["reach", "likes", "comments", "watch"]); fb_slots = group(mat_fb, "slot", ["reach", "likes"])
 fb_fmt = group(mat_fb, "fmt", ["reach", "likes", "watch"])
 
@@ -154,8 +187,8 @@ kpis = [("Instagram followers", fmt(ig_acc.get("followers_count"))), ("Instagram
         ("YouTube Shorts views (all)", f"{sum(v['views'] or 0 for v in shorts):,}"), ("YouTube surah video views (all)", f"{sum(v['views'] or 0 for v in surahs):,}")]
 
 notes = open(a.notes, encoding="utf-8").read() if a.notes else ""
-missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_")}
-if not D["yt"].get("videos"): missing["YouTube likes, comments and watch time (needs the one-time YouTube read-only sign-in)"] = 1
+missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_") and not (k in ("yt_api", "yt_public_videos", "yt_public_shorts") and D["yt"].get("analytics"))}
+if not D["yt"].get("videos") and not D["yt"].get("analytics"): missing["YouTube likes, comments and watch time (YouTube sign-in or daily allowance)"] = 1
 if D.get("key", {}).get("data_access_expires_at"):
     exp = datetime.fromtimestamp(D["key"]["data_access_expires_at"], BH)
     if exp - NOW < timedelta(days=21): missing[f"Facebook/Instagram key data access ends {exp:%d %b %Y}: renew the key before then"] = 1
@@ -184,6 +217,10 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 <h3>Bottom 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[-5:][::-1]])}
 <h3>Most sent and saved (per 100 people reached)</h3>{table(IGH + ["Per 100"], [igrow(p) + [fmt(p['ss'], 1)] for p in by_ss[:5]])}
 <h3>Average by post type</h3>{table(["Type", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in ig_types])}
+<h3>Reels by look (background)</h3>{table(["Look family", "Reels", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in ig_family])}
+<h3>Reels by exact background</h3>{table(["Background", "Reels", "Reached", "Likes", "Sends", "Saves", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['watch'], 1)] for g in ig_look])}
+<h3>By topic</h3>{table(["Topic", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1)] for g in ig_topic])}
+<h3>Reels by sound</h3>{table(["Sound", "Reels", "Reached", "Likes", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['watch'], 1)] for g in ig_sound])}
 <h3>Average by time slot (Bahrain)</h3>{table(["Slot", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[g['name'], g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in sorted(ig_slots, key=lambda g: g['name'])])}
 <h2>Facebook Page</h2>
 <h3>Reels vs picture posts</h3>{table(["Format", "Posts", "Views / plays", "Likes", "Reel watch (s)"], [["Reels" if g['name'] == 'reel' else "Picture posts", g['n'], fmt(g['reach'], 1), fmt(g['likes'], 1), fmt(g['watch'], 1)] for g in fb_fmt])}
@@ -199,7 +236,8 @@ open(a.out, "w", encoding="utf-8").write(page)
 if a.summary:
     json.dump(dict(made=D["made"], ig_followers=ig_acc.get("followers_count"), fb_followers=fb_pg.get("followers_count"), ig_reach_7d=wk_reach, ig_reach_prev_7d=prev_reach,
                    fb_views_7d=fb_views7, shorts_views=sum(v['views'] or 0 for v in shorts), surah_views=sum(v['views'] or 0 for v in surahs),
-                   ig_types=ig_types, ig_slots=ig_slots, fb_types=fb_types, fb_formats=fb_fmt,
+                   ig_types=ig_types, ig_slots=ig_slots, ig_look_family=ig_family, ig_look=ig_look, ig_topic=ig_topic, ig_sound=ig_sound,
+                   ig_reels_ranked=[dict(title=p['title'], type=p['type'], look=p['look'], family=p['family'], sound=p['sound'], topic=p['topic'], when=when_s(p), reach=p['reach'], views=p['views'], likes=p['likes'], comments=p['comments'], shares=p['shares'], saves=p['saves'], watch=p['watch']) for p in sorted(reels, key=lambda p: -(p['reach'] or 0))], fb_types=fb_types, fb_formats=fb_fmt,
                    ig_top=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], likes=p['likes'], shares=p['shares'], saves=p['saves']) for p in top_ig[:5]],
                    ig_bottom=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach']) for p in top_ig[-5:]],
                    shorts=[dict(title=v['title'], views=v['views']) for v in shorts], surahs=[dict(title=v['title'], views=v['views']) for v in surahs], missing=list(missing)),
