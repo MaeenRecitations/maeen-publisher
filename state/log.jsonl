@@ -269,3 +269,4 @@
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:04:56+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:17:43+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:25:08+00:00"}
+{"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:27:17+00:00"}
