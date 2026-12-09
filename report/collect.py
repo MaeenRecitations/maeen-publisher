@@ -145,6 +145,22 @@ def yt_api(tok):
         if "error" in j: raise RuntimeError(j["error"].get("message"))
         out["yt"]["analytics"] = j
     except Exception as e: miss("yt_analytics", e)
+    A = "https://youtubeanalytics.googleapis.com/v2/reports"
+    try:   # where viewers came from (Shorts feed, search, suggested, channel page...), last 28 days
+        end = datetime.now(timezone.utc).date(); start = end - timedelta(days=28)
+        j = requests.get(A, headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "dimensions": "insightTrafficSourceType", "metrics": "views,estimatedMinutesWatched", "sort": "-views"}).json()
+        if "error" in j: raise RuntimeError(j["error"].get("message"))
+        out["yt"]["traffic"] = j.get("rows", [])
+    except Exception as e: miss("yt_traffic", e)
+    try:   # retention curve (share still watching at each point) for the 10 most viewed videos
+        end = datetime.now(timezone.utc).date(); start = end - timedelta(days=90)
+        top = [r[0] for r in out["yt"].get("analytics", {}).get("rows", [])[:10]]
+        out["yt"]["retention"] = {}
+        for vid in top:
+            j = requests.get(A, headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "dimensions": "elapsedVideoTimeRatio", "metrics": "audienceWatchRatio", "filters": f"video=={vid}"}).json()
+            if "error" in j: raise RuntimeError(j["error"].get("message"))
+            out["yt"]["retention"][vid] = j.get("rows", [])
+    except Exception as e: miss("yt_retention", e)
     ch = requests.get(f"{Y}/channels", params={"part": "contentDetails,statistics", "mine": "true"}, headers=h, timeout=60).json()
     if "error" in ch: raise RuntimeError("channels: " + str(ch["error"].get("message")))
     out["yt"]["channel"] = ch["items"][0]["statistics"]; up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
