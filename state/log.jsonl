@@ -265,3 +265,4 @@
 {"item": "tasbeeh-2026-12-09-story", "platform": "instagram-story", "result": "posted", "post_id": "18148946263597388,17883287769635226,18171929659417883", "at": "2026-12-09T16:34:49+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "started", "known": 15, "at": "2026-12-09T16:48:05+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T16:56:28+00:00"}
+{"item": "yt-6TQlt8KM9gg", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 5, "at": "2026-12-09T17:01:42+00:00"}
