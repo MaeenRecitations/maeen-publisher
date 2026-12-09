@@ -8,7 +8,7 @@ from statistics import mean
 
 ap = argparse.ArgumentParser()
 ap.add_argument("data"); ap.add_argument("schedule"); ap.add_argument("posted"); ap.add_argument("out")
-ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary"); ap.add_argument("--looks")
+ap.add_argument("--days", type=int, default=7); ap.add_argument("--mature-hours", type=int, default=36); ap.add_argument("--notes"); ap.add_argument("--summary"); ap.add_argument("--looks"); ap.add_argument("--titles-cache")
 a = ap.parse_args()
 
 D = json.load(open(a.data, encoding="utf-8"))
@@ -113,9 +113,21 @@ if D["yt"].get("videos"):
         yt.append(dict(type="Short" if short_ else "Surah video", title=v["title"], link=f"https://youtu.be/{v['id']}", views=v.get("viewCount", 0),
                        likes=v.get("likeCount"), comments=v.get("commentCount"), t=when(v["published"].replace("Z", "+00:00")),
                        minutes=(an.get(v["id"]) or [None, None, None])[2], pct=(an.get(v["id"]) or [None] * 5)[4]))
+elif D["yt"].get("analytics", {}).get("rows"):   # Data API allowance used up: per-video numbers from Analytics
+    try: TITLES = json.load(open(a.titles_cache))
+    except Exception: TITLES = {}
+    for r in D["yt"]["analytics"]["rows"]:
+        t = TITLES.get(r[0], {})
+        yt.append(dict(type=t.get("type", "Short" if (r[3] or 0) < 70 else "Surah video"), title=t.get("title", r[0]), link=f"https://youtu.be/{r[0]}", views=r[1], likes=r[5], comments=None, minutes=r[2], pct=r[4]))
 else:
     for v in D["yt"].get("public", []):
         yt.append(dict(type="Short" if v["tab"] == "shorts" else "Surah video", title=v["title"], link=f"https://youtu.be/{v['id']}", views=num(v.get("views_text"))))
+
+if D["yt"].get("videos") and a.titles_cache:
+    try: cache = json.load(open(a.titles_cache))
+    except Exception: cache = {}
+    cache.update({v["link"].rsplit("/", 1)[1]: {"title": v["title"], "type": v["type"]} for v in yt})
+    json.dump(cache, open(a.titles_cache, "w"), ensure_ascii=False)
 
 # ---------- helpers ----------
 def avg(xs):
@@ -176,7 +188,7 @@ kpis = [("Instagram followers", fmt(ig_acc.get("followers_count"))), ("Instagram
 
 notes = open(a.notes, encoding="utf-8").read() if a.notes else ""
 missing = {k: v for k, v in D.get("missing", {}).items() if not k.startswith("fb_post_insights_")}
-if not D["yt"].get("videos"): missing["YouTube likes, comments and watch time (needs the one-time YouTube read-only sign-in)"] = 1
+if not D["yt"].get("videos") and not D["yt"].get("analytics"): missing["YouTube likes, comments and watch time (YouTube sign-in or daily allowance)"] = 1
 if D.get("key", {}).get("data_access_expires_at"):
     exp = datetime.fromtimestamp(D["key"]["data_access_expires_at"], BH)
     if exp - NOW < timedelta(days=21): missing[f"Facebook/Instagram key data access ends {exp:%d %b %Y}: renew the key before then"] = 1

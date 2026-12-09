@@ -138,6 +138,13 @@ def yt_api(tok):
     from google.auth.transport.requests import Request
     c = Credentials.from_authorized_user_info(json.loads(tok)); c.refresh(Request())
     h = {"Authorization": f"Bearer {c.token}"}; Y = "https://www.googleapis.com/youtube/v3"
+    # Analytics first: it has its own allowance, so it works even when uploads used up the Data API's
+    try:
+        end = datetime.now(timezone.utc).date(); start = end - timedelta(days=90)
+        j = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "dimensions": "video", "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained", "sort": "-views", "maxResults": 200}).json()
+        if "error" in j: raise RuntimeError(j["error"].get("message"))
+        out["yt"]["analytics"] = j
+    except Exception as e: miss("yt_analytics", e)
     ch = requests.get(f"{Y}/channels", params={"part": "contentDetails,statistics", "mine": "true"}, headers=h, timeout=60).json()
     if "error" in ch: raise RuntimeError("channels: " + str(ch["error"].get("message")))
     out["yt"]["channel"] = ch["items"][0]["statistics"]; up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -147,14 +154,6 @@ def yt_api(tok):
         if "error" in j: raise RuntimeError("playlistItems: " + str(j["error"].get("message")))
         ids += [i["contentDetails"]["videoId"] for i in j.get("items", []) if i["contentDetails"]["videoId"] not in ids]; tok2 = j.get("nextPageToken")
         if not tok2: break
-    if not ids:   # uploads list came back empty: ask search for the channel's own videos
-        miss("yt_uploads_list_empty", "used search instead")
-        tok2 = None
-        for _ in range(10):
-            j = requests.get(f"{Y}/search", params={"part": "id", "forMine": "true", "type": "video", "maxResults": 50, **({"pageToken": tok2} if tok2 else {})}, headers=h, timeout=60).json()
-            if "error" in j: raise RuntimeError("search: " + str(j["error"].get("message")))
-            ids += [i["id"]["videoId"] for i in j.get("items", []) if i["id"]["videoId"] not in ids]; tok2 = j.get("nextPageToken")
-            if not tok2: break
     vids = []
     for i in range(0, len(ids), 50):
         j = requests.get(f"{Y}/videos", params={"part": "snippet,statistics,contentDetails,status", "id": ",".join(ids[i:i+50])}, headers=h, timeout=60).json()
@@ -162,12 +161,6 @@ def yt_api(tok):
         for v in j.get("items", []):
             vids.append({"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"], "duration": v["contentDetails"]["duration"], "privacy": v["status"]["privacyStatus"], **{k: int(x) for k, x in v["statistics"].items()}})
     out["yt"]["videos"] = vids
-    try:
-        end = datetime.now(timezone.utc).date(); start = end - timedelta(days=90)
-        j = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "dimensions": "video", "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained", "sort": "-views", "maxResults": 200}).json()
-        if "error" in j: raise RuntimeError(j["error"].get("message"))
-        out["yt"]["analytics"] = j
-    except Exception as e: miss("yt_analytics", e)
 
 yt_tok = os.environ.get("YT_TOKEN_JSON")
 if yt_tok:
