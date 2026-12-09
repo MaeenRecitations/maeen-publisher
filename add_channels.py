@@ -57,6 +57,8 @@ def telegram_fields(it):
     full = "\n\n".join(paras + [TG_FOOTER])
     if tg_len(full) <= 1024:
         return {"caption_tg": full}
+    if tg_len("\n\n".join(paras)) <= 1024:   # whole text fits without the links footer
+        return {"caption_tg": "\n\n".join(paras)}
     cap, rest = [], list(paras)
     while rest and tg_len("\n\n".join(cap + [rest[0], TG_MORE])) <= 1024:
         cap.append(rest.pop(0))
