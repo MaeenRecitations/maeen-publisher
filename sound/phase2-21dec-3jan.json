@@ -20,7 +20,8 @@
    "centroid": 1275
   },
   "video_same": true,
-  "out": "p2/m2reel-249.mp4"
+  "out": "p2/m2reel-249.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-317.mp4",
@@ -43,7 +44,8 @@
    "centroid": 887
   },
   "video_same": true,
-  "out": "p2/m2reel-317.mp4"
+  "out": "p2/m2reel-317.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-251.mp4",
@@ -66,7 +68,8 @@
    "centroid": 1275
   },
   "video_same": true,
-  "out": "p2/m2reel-251.mp4"
+  "out": "p2/m2reel-251.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-347.mp4",
@@ -89,7 +92,8 @@
    "centroid": 1076
   },
   "video_same": true,
-  "out": "p2/m2reel-347.mp4"
+  "out": "p2/m2reel-347.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-143.mp4",
@@ -112,7 +116,8 @@
    "centroid": 2413
   },
   "video_same": true,
-  "out": "p2/fbreel-143.mp4"
+  "out": "p2/fbreel-143.mp4",
+  "dropouts_s": []
  },
  {
   "file": "reel-duaa-159.mp4",
@@ -129,13 +134,14 @@
   "check": {
    "file": "reel-duaa-159.mp4",
    "I": -34.1,
-   "TP": -23.8,
+   "TP": -23.7,
    "low_share": 0.0,
    "tone_db": 1.4,
    "centroid": 2083
   },
   "video_same": true,
-  "out": "p2/reel-duaa-159.mp4"
+  "out": "p2/reel-duaa-159.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-318.mp4",
@@ -158,7 +164,8 @@
    "centroid": 1225
   },
   "video_same": true,
-  "out": "p2/m2reel-318.mp4"
+  "out": "p2/m2reel-318.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-123.mp4",
@@ -181,7 +188,8 @@
    "centroid": 1036
   },
   "video_same": true,
-  "out": "p2/fbreel-123.mp4"
+  "out": "p2/fbreel-123.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-348.mp4",
@@ -204,7 +212,8 @@
    "centroid": 859
   },
   "video_same": true,
-  "out": "p2/m2reel-348.mp4"
+  "out": "p2/m2reel-348.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-144.mp4",
@@ -220,14 +229,15 @@
   "offset": 14,
   "check": {
    "file": "fbreel-144.mp4",
-   "I": -34.1,
-   "TP": -23.0,
+   "I": -34.4,
+   "TP": -23.1,
    "low_share": 0.0,
-   "tone_db": 2.5,
-   "centroid": 1277
+   "tone_db": 3.0,
+   "centroid": 1276
   },
   "video_same": true,
-  "out": "p2/fbreel-144.mp4"
+  "out": "p2/fbreel-144.mp4",
+  "dropouts_s": []
  },
  {
   "file": "reel-duaa-124.mp4",
@@ -250,7 +260,8 @@
    "centroid": 866
   },
   "video_same": true,
-  "out": "p2/reel-duaa-124.mp4"
+  "out": "p2/reel-duaa-124.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-319.mp4",
@@ -273,7 +284,8 @@
    "centroid": 1455
   },
   "video_same": true,
-  "out": "p2/m2reel-319.mp4"
+  "out": "p2/m2reel-319.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-145.mp4",
@@ -296,7 +308,8 @@
    "centroid": 1283
   },
   "video_same": true,
-  "out": "p2/fbreel-145.mp4"
+  "out": "p2/fbreel-145.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-349.mp4",
@@ -319,7 +332,8 @@
    "centroid": 1926
   },
   "video_same": true,
-  "out": "p2/m2reel-349.mp4"
+  "out": "p2/m2reel-349.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-146.mp4",
@@ -335,14 +349,15 @@
   "offset": 14,
   "check": {
    "file": "fbreel-146.mp4",
-   "I": -34.3,
-   "TP": -23.7,
+   "I": -34.9,
+   "TP": -23.9,
    "low_share": 0.0,
-   "tone_db": 1.3,
-   "centroid": 1897
+   "tone_db": 1.6,
+   "centroid": 1721
   },
   "video_same": true,
-  "out": "p2/fbreel-146.mp4"
+  "out": "p2/fbreel-146.mp4",
+  "dropouts_s": []
  },
  {
   "file": "reel-duaa-160.mp4",
@@ -365,7 +380,8 @@
    "centroid": 2864
   },
   "video_same": true,
-  "out": "p2/reel-duaa-160.mp4"
+  "out": "p2/reel-duaa-160.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-320.mp4",
@@ -381,14 +397,15 @@
   "offset": 21,
   "check": {
    "file": "m2reel-320.mp4",
-   "I": -34.1,
+   "I": -34.2,
    "TP": -23.0,
    "low_share": 0.0,
-   "tone_db": 2.4,
+   "tone_db": 2.5,
    "centroid": 1277
   },
   "video_same": true,
-  "out": "p2/m2reel-320.mp4"
+  "out": "p2/m2reel-320.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-125.mp4",
@@ -407,11 +424,12 @@
    "I": -34.1,
    "TP": -23.1,
    "low_share": 0.0002,
-   "tone_db": 1.3,
+   "tone_db": 1.4,
    "centroid": 1029
   },
   "video_same": true,
-  "out": "p2/fbreel-125.mp4"
+  "out": "p2/fbreel-125.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-350.mp4",
@@ -427,14 +445,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-350.mp4",
-   "I": -33.7,
-   "TP": -21.7,
+   "I": -33.3,
+   "TP": -21.6,
    "low_share": 0.0,
-   "tone_db": 1.3,
-   "centroid": 1270
+   "tone_db": 1.6,
+   "centroid": 1299
   },
   "video_same": true,
-  "out": "p2/m2reel-350.mp4"
+  "out": "p2/m2reel-350.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-147.mp4",
@@ -450,14 +469,15 @@
   "offset": 14,
   "check": {
    "file": "fbreel-147.mp4",
-   "I": -34.2,
-   "TP": -21.0,
+   "I": -34.6,
+   "TP": -22.6,
    "low_share": 0.0,
-   "tone_db": 1.2,
-   "centroid": 872
+   "tone_db": 1.4,
+   "centroid": 886
   },
   "video_same": true,
-  "out": "p2/fbreel-147.mp4"
+  "out": "p2/fbreel-147.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-321.mp4",
@@ -480,7 +500,8 @@
    "centroid": 1055
   },
   "video_same": true,
-  "out": "p2/m2reel-321.mp4"
+  "out": "p2/m2reel-321.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-148.mp4",
@@ -496,14 +517,15 @@
   "offset": 21,
   "check": {
    "file": "fbreel-148.mp4",
-   "I": -33.3,
+   "I": -34.1,
    "TP": -21.6,
    "low_share": 0.0,
-   "tone_db": 1.4,
-   "centroid": 1281
+   "tone_db": 1.8,
+   "centroid": 1248
   },
   "video_same": true,
-  "out": "p2/fbreel-148.mp4"
+  "out": "p2/fbreel-148.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-351.mp4",
@@ -519,14 +541,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-351.mp4",
-   "I": -33.8,
-   "TP": -23.4,
+   "I": -34.1,
+   "TP": -25.4,
    "low_share": 0.0,
-   "tone_db": 1.5,
-   "centroid": 2748
+   "tone_db": 2.1,
+   "centroid": 3050
   },
   "video_same": true,
-  "out": "p2/m2reel-351.mp4"
+  "out": "p2/m2reel-351.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-149.mp4",
@@ -543,13 +566,14 @@
   "check": {
    "file": "fbreel-149.mp4",
    "I": -34.7,
-   "TP": -22.0,
+   "TP": -24.3,
    "low_share": 0.0,
-   "tone_db": 1.5,
-   "centroid": 1758
+   "tone_db": 2.0,
+   "centroid": 1886
   },
   "video_same": true,
-  "out": "p2/fbreel-149.mp4"
+  "out": "p2/fbreel-149.mp4",
+  "dropouts_s": []
  },
  {
   "file": "reel-duaa-161.mp4",
@@ -565,14 +589,15 @@
   "offset": 14,
   "check": {
    "file": "reel-duaa-161.mp4",
-   "I": -33.9,
+   "I": -34.0,
    "TP": -23.0,
    "low_share": 0.0002,
-   "tone_db": 1.2,
-   "centroid": 1050
+   "tone_db": 1.7,
+   "centroid": 1064
   },
   "video_same": true,
-  "out": "p2/reel-duaa-161.mp4"
+  "out": "p2/reel-duaa-161.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-322.mp4",
@@ -595,7 +620,8 @@
    "centroid": 1225
   },
   "video_same": true,
-  "out": "p2/m2reel-322.mp4"
+  "out": "p2/m2reel-322.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-127.mp4",
@@ -612,13 +638,14 @@
   "check": {
    "file": "fbreel-127.mp4",
    "I": -34.1,
-   "TP": -23.8,
+   "TP": -23.7,
    "low_share": 0.0,
    "tone_db": 1.4,
    "centroid": 2083
   },
   "video_same": true,
-  "out": "p2/fbreel-127.mp4"
+  "out": "p2/fbreel-127.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-352.mp4",
@@ -641,7 +668,8 @@
    "centroid": 1275
   },
   "video_same": true,
-  "out": "p2/m2reel-352.mp4"
+  "out": "p2/m2reel-352.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-150.mp4",
@@ -657,14 +685,15 @@
   "offset": 21,
   "check": {
    "file": "fbreel-150.mp4",
-   "I": -34.3,
+   "I": -34.2,
    "TP": -21.0,
    "low_share": 0.0,
-   "tone_db": 1.2,
-   "centroid": 883
+   "tone_db": 1.6,
+   "centroid": 872
   },
   "video_same": true,
-  "out": "p2/fbreel-150.mp4"
+  "out": "p2/fbreel-150.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-323.mp4",
@@ -681,13 +710,14 @@
   "check": {
    "file": "m2reel-323.mp4",
    "I": -34.5,
-   "TP": -22.2,
+   "TP": -22.1,
    "low_share": 0.0,
    "tone_db": 1.7,
    "centroid": 1705
   },
   "video_same": true,
-  "out": "p2/m2reel-323.mp4"
+  "out": "p2/m2reel-323.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-151.mp4",
@@ -710,7 +740,8 @@
    "centroid": 1283
   },
   "video_same": true,
-  "out": "p2/fbreel-151.mp4"
+  "out": "p2/fbreel-151.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-353.mp4",
@@ -726,14 +757,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-353.mp4",
-   "I": -34.3,
-   "TP": -22.6,
+   "I": -35.1,
+   "TP": -23.2,
    "low_share": 0.0,
    "tone_db": 1.4,
-   "centroid": 1076
+   "centroid": 1094
   },
   "video_same": true,
-  "out": "p2/m2reel-353.mp4"
+  "out": "p2/m2reel-353.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-152.mp4",
@@ -756,7 +788,8 @@
    "centroid": 859
   },
   "video_same": true,
-  "out": "p2/fbreel-152.mp4"
+  "out": "p2/fbreel-152.mp4",
+  "dropouts_s": []
  },
  {
   "file": "reel-duaa-162.mp4",
@@ -772,14 +805,15 @@
   "offset": 21,
   "check": {
    "file": "reel-duaa-162.mp4",
-   "I": -33.8,
+   "I": -34.0,
    "TP": -22.9,
    "low_share": 0.0002,
-   "tone_db": 1.5,
-   "centroid": 1060
+   "tone_db": 1.6,
+   "centroid": 1033
   },
   "video_same": true,
-  "out": "p2/reel-duaa-162.mp4"
+  "out": "p2/reel-duaa-162.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-324.mp4",
@@ -795,14 +829,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-324.mp4",
-   "I": -33.7,
-   "TP": -21.7,
+   "I": -33.3,
+   "TP": -21.6,
    "low_share": 0.0,
-   "tone_db": 1.3,
-   "centroid": 1270
+   "tone_db": 1.6,
+   "centroid": 1299
   },
   "video_same": true,
-  "out": "p2/m2reel-324.mp4"
+  "out": "p2/m2reel-324.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-129.mp4",
@@ -825,7 +860,8 @@
    "centroid": 1442
   },
   "video_same": true,
-  "out": "p2/fbreel-129.mp4"
+  "out": "p2/fbreel-129.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-354.mp4",
@@ -848,7 +884,8 @@
    "centroid": 866
   },
   "video_same": true,
-  "out": "p2/m2reel-354.mp4"
+  "out": "p2/m2reel-354.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-153.mp4",
@@ -871,7 +908,8 @@
    "centroid": 1275
   },
   "video_same": true,
-  "out": "p2/fbreel-153.mp4"
+  "out": "p2/fbreel-153.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-325.mp4",
@@ -894,7 +932,8 @@
    "centroid": 1926
   },
   "video_same": true,
-  "out": "p2/m2reel-325.mp4"
+  "out": "p2/m2reel-325.mp4",
+  "dropouts_s": []
  },
  {
   "file": "fbreel-154.mp4",
@@ -910,14 +949,15 @@
   "offset": 14,
   "check": {
    "file": "fbreel-154.mp4",
-   "I": -34.1,
-   "TP": -23.0,
+   "I": -34.4,
+   "TP": -23.1,
    "low_share": 0.0,
-   "tone_db": 2.5,
-   "centroid": 1277
+   "tone_db": 3.0,
+   "centroid": 1276
   },
   "video_same": true,
-  "out": "p2/fbreel-154.mp4"
+  "out": "p2/fbreel-154.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-355.mp4",
@@ -933,14 +973,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-355.mp4",
-   "I": -34.3,
-   "TP": -23.7,
+   "I": -34.9,
+   "TP": -23.9,
    "low_share": 0.0,
-   "tone_db": 1.3,
-   "centroid": 1897
+   "tone_db": 1.6,
+   "centroid": 1721
   },
   "video_same": true,
-  "out": "p2/m2reel-355.mp4"
+  "out": "p2/m2reel-355.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-276.mp4",
@@ -963,7 +1004,8 @@
    "centroid": 1029
   },
   "video_same": true,
-  "out": "p2/m2reel-276.mp4"
+  "out": "p2/m2reel-276.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-326.mp4",
@@ -979,14 +1021,15 @@
   "offset": 21,
   "check": {
    "file": "m2reel-326.mp4",
-   "I": -33.3,
+   "I": -34.1,
    "TP": -21.6,
    "low_share": 0.0,
-   "tone_db": 1.4,
-   "centroid": 1281
+   "tone_db": 1.8,
+   "centroid": 1248
   },
   "video_same": true,
-  "out": "p2/m2reel-326.mp4"
+  "out": "p2/m2reel-326.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-278.mp4",
@@ -1003,13 +1046,14 @@
   "check": {
    "file": "m2reel-278.mp4",
    "I": -34.7,
-   "TP": -22.0,
+   "TP": -24.3,
    "low_share": 0.0,
-   "tone_db": 1.5,
-   "centroid": 1758
+   "tone_db": 2.0,
+   "centroid": 1886
   },
   "video_same": true,
-  "out": "p2/m2reel-278.mp4"
+  "out": "p2/m2reel-278.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-356.mp4",
@@ -1025,14 +1069,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-356.mp4",
-   "I": -34.2,
-   "TP": -21.0,
+   "I": -34.6,
+   "TP": -22.6,
    "low_share": 0.0,
-   "tone_db": 1.2,
-   "centroid": 872
+   "tone_db": 1.4,
+   "centroid": 886
   },
   "video_same": true,
-  "out": "p2/m2reel-356.mp4"
+  "out": "p2/m2reel-356.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-279.mp4",
@@ -1048,14 +1093,15 @@
   "offset": 21,
   "check": {
    "file": "m2reel-279.mp4",
-   "I": -34.1,
+   "I": -34.2,
    "TP": -23.0,
    "low_share": 0.0,
-   "tone_db": 2.4,
+   "tone_db": 2.5,
    "centroid": 1277
   },
   "video_same": true,
-  "out": "p2/m2reel-279.mp4"
+  "out": "p2/m2reel-279.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-327.mp4",
@@ -1078,7 +1124,8 @@
    "centroid": 1055
   },
   "video_same": true,
-  "out": "p2/m2reel-327.mp4"
+  "out": "p2/m2reel-327.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-281.mp4",
@@ -1094,14 +1141,15 @@
   "offset": 21,
   "check": {
    "file": "m2reel-281.mp4",
-   "I": -34.3,
+   "I": -34.2,
    "TP": -21.0,
    "low_share": 0.0,
-   "tone_db": 1.2,
-   "centroid": 883
+   "tone_db": 1.6,
+   "centroid": 872
   },
   "video_same": true,
-  "out": "p2/m2reel-281.mp4"
+  "out": "p2/m2reel-281.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-357.mp4",
@@ -1124,7 +1172,8 @@
    "centroid": 949
   },
   "video_same": true,
-  "out": "p2/m2reel-357.mp4"
+  "out": "p2/m2reel-357.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-282.mp4",
@@ -1140,14 +1189,15 @@
   "offset": 21,
   "check": {
    "file": "m2reel-282.mp4",
-   "I": -34.6,
+   "I": -34.2,
    "TP": -22.4,
    "low_share": 0.0,
-   "tone_db": 1.5,
-   "centroid": 1104
+   "tone_db": 1.6,
+   "centroid": 1113
   },
   "video_same": true,
-  "out": "p2/m2reel-282.mp4"
+  "out": "p2/m2reel-282.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-328.mp4",
@@ -1170,7 +1220,8 @@
    "centroid": 859
   },
   "video_same": true,
-  "out": "p2/m2reel-328.mp4"
+  "out": "p2/m2reel-328.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-284.mp4",
@@ -1186,14 +1237,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-284.mp4",
-   "I": -33.8,
-   "TP": -17.6,
+   "I": -33.9,
+   "TP": -19.2,
    "low_share": 0.0002,
-   "tone_db": 3.1,
-   "centroid": 961
+   "tone_db": 3.4,
+   "centroid": 1029
   },
   "video_same": true,
-  "out": "p2/m2reel-284.mp4"
+  "out": "p2/m2reel-284.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-358.mp4",
@@ -1216,7 +1268,8 @@
    "centroid": 1275
   },
   "video_same": true,
-  "out": "p2/m2reel-358.mp4"
+  "out": "p2/m2reel-358.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-285.mp4",
@@ -1239,7 +1292,8 @@
    "centroid": 1275
   },
   "video_same": true,
-  "out": "p2/m2reel-285.mp4"
+  "out": "p2/m2reel-285.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-329.mp4",
@@ -1255,14 +1309,15 @@
   "offset": 21,
   "check": {
    "file": "m2reel-329.mp4",
-   "I": -33.9,
-   "TP": -23.5,
+   "I": -34.1,
+   "TP": -23.4,
    "low_share": 0.0,
-   "tone_db": 2.0,
-   "centroid": 2883
+   "tone_db": 2.2,
+   "centroid": 2565
   },
   "video_same": true,
-  "out": "p2/m2reel-329.mp4"
+  "out": "p2/m2reel-329.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-287.mp4",
@@ -1285,7 +1340,8 @@
    "centroid": 866
   },
   "video_same": true,
-  "out": "p2/m2reel-287.mp4"
+  "out": "p2/m2reel-287.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-359.mp4",
@@ -1308,7 +1364,8 @@
    "centroid": 1076
   },
   "video_same": true,
-  "out": "p2/m2reel-359.mp4"
+  "out": "p2/m2reel-359.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-288.mp4",
@@ -1325,13 +1382,14 @@
   "check": {
    "file": "m2reel-288.mp4",
    "I": -34.1,
-   "TP": -23.8,
+   "TP": -23.7,
    "low_share": 0.0,
    "tone_db": 1.4,
    "centroid": 2083
   },
   "video_same": true,
-  "out": "p2/m2reel-288.mp4"
+  "out": "p2/m2reel-288.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-330.mp4",
@@ -1347,14 +1405,15 @@
   "offset": 14,
   "check": {
    "file": "m2reel-330.mp4",
-   "I": -34.1,
-   "TP": -23.0,
+   "I": -34.4,
+   "TP": -23.1,
    "low_share": 0.0,
-   "tone_db": 2.5,
-   "centroid": 1277
+   "tone_db": 3.0,
+   "centroid": 1276
   },
   "video_same": true,
-  "out": "p2/m2reel-330.mp4"
+  "out": "p2/m2reel-330.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-290.mp4",
@@ -1377,7 +1436,8 @@
    "centroid": 1036
   },
   "video_same": true,
-  "out": "p2/m2reel-290.mp4"
+  "out": "p2/m2reel-290.mp4",
+  "dropouts_s": []
  },
  {
   "file": "m2reel-360.mp4",
@@ -1393,13 +1453,14 @@
   "offset": 14,
   "check": {
    "file": "m2reel-360.mp4",
-   "I": -34.2,
-   "TP": -21.0,
+   "I": -34.6,
+   "TP": -22.6,
    "low_share": 0.0,
-   "tone_db": 1.2,
-   "centroid": 872
+   "tone_db": 1.4,
+   "centroid": 886
   },
   "video_same": true,
-  "out": "p2/m2reel-360.mp4"
+  "out": "p2/m2reel-360.mp4",
+  "dropouts_s": []
  }
 ]
