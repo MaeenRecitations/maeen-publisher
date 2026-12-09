@@ -1,0 +1,842 @@
+[
+ {
+  "file": "20261214-subhan-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261214-subhan-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15855923,
+  "size": 15863313
+ },
+ {
+  "file": "20261215-istighfar-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261215-istighfar-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16658411,
+  "size": 16665801
+ },
+ {
+  "file": "20261216-hawqala-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261216-hawqala-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15838436,
+  "size": 15845826
+ },
+ {
+  "file": "20261217-tahlil-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261217-tahlil-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15947020,
+  "size": 15954410
+ },
+ {
+  "file": "20261218-subhan-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261218-subhan-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16015073,
+  "size": 16022463
+ },
+ {
+  "file": "20261219-istighfar-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261219-istighfar-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15923464,
+  "size": 15930854
+ },
+ {
+  "file": "20261220-hawqala-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261220-hawqala-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16576441,
+  "size": 16583831
+ },
+ {
+  "file": "20261221-tahlil-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261221-tahlil-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15789832,
+  "size": 15797222
+ },
+ {
+  "file": "20261222-subhan-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261222-subhan-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15937905,
+  "size": 15945295
+ },
+ {
+  "file": "20261223-istighfar-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261223-istighfar-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16141642,
+  "size": 16149032
+ },
+ {
+  "file": "20261224-hawqala-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261224-hawqala-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15877037,
+  "size": 15884427
+ },
+ {
+  "file": "20261225-tahlil-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261225-tahlil-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16558399,
+  "size": 16565789
+ },
+ {
+  "file": "20261226-subhan-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261226-subhan-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15788034,
+  "size": 15795424
+ },
+ {
+  "file": "20261227-istighfar-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261227-istighfar-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16004581,
+  "size": 16011971
+ },
+ {
+  "file": "20261228-hawqala-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261228-hawqala-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16060203,
+  "size": 16067593
+ },
+ {
+  "file": "20261229-tahlil-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261229-tahlil-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15809250,
+  "size": 15816640
+ },
+ {
+  "file": "20261230-subhan-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261230-subhan-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16545813,
+  "size": 16553203
+ },
+ {
+  "file": "20261231-istighfar-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20261231-istighfar-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13328511,
+  "size": 13344787
+ },
+ {
+  "file": "20270101-hawqala-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270101-hawqala-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15948549,
+  "size": 15955939
+ },
+ {
+  "file": "20270102-tahlil-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270102-tahlil-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16046874,
+  "size": 16054264
+ },
+ {
+  "file": "20270103-subhan-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270103-subhan-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13013904,
+  "size": 13030180
+ },
+ {
+  "file": "20270104-istighfar-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270104-istighfar-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16626290,
+  "size": 16633680
+ },
+ {
+  "file": "20270105-hawqala-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270105-hawqala-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15828924,
+  "size": 15836314
+ },
+ {
+  "file": "20270106-tahlil-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270106-tahlil-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15886393,
+  "size": 15893783
+ },
+ {
+  "file": "20270107-subhan-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270107-subhan-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13423641,
+  "size": 13439917
+ },
+ {
+  "file": "20270108-istighfar-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270108-istighfar-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13137226,
+  "size": 13153502
+ },
+ {
+  "file": "20270109-hawqala-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270109-hawqala-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16561684,
+  "size": 16569074
+ },
+ {
+  "file": "20270110-tahlil-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270110-tahlil-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15831451,
+  "size": 15838841
+ },
+ {
+  "file": "20270111-subhan-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270111-subhan-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13168848,
+  "size": 13185124
+ },
+ {
+  "file": "20270112-istighfar-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270112-istighfar-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13448798,
+  "size": 13465074
+ },
+ {
+  "file": "20270113-hawqala-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270113-hawqala-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15875637,
+  "size": 15883027
+ },
+ {
+  "file": "20270114-tahlil-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270114-tahlil-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16510031,
+  "size": 16517421
+ },
+ {
+  "file": "20270115-subhan-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270115-subhan-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13266278,
+  "size": 13282554
+ },
+ {
+  "file": "20270116-istighfar-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270116-istighfar-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13305256,
+  "size": 13321532
+ },
+ {
+  "file": "20270117-hawqala-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270117-hawqala-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16065851,
+  "size": 16073241
+ },
+ {
+  "file": "20270118-tahlil-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270118-tahlil-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15864776,
+  "size": 15872166
+ },
+ {
+  "file": "20270119-subhan-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270119-subhan-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13852551,
+  "size": 13868827
+ },
+ {
+  "file": "20270120-istighfar-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270120-istighfar-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13301211,
+  "size": 13317487
+ },
+ {
+  "file": "20270121-hawqala-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270121-hawqala-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15947961,
+  "size": 15955351
+ },
+ {
+  "file": "20270122-tahlil-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270122-tahlil-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16002071,
+  "size": 16009461
+ },
+ {
+  "file": "20270123-subhan-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270123-subhan-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13045301,
+  "size": 13061577
+ },
+ {
+  "file": "20270124-istighfar-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270124-istighfar-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 14007714,
+  "size": 14023990
+ },
+ {
+  "file": "20270125-hawqala-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270125-hawqala-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15838436,
+  "size": 15845826
+ },
+ {
+  "file": "20270126-tahlil-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270126-tahlil-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15947020,
+  "size": 15954410
+ },
+ {
+  "file": "20270127-subhan-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270127-subhan-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13377517,
+  "size": 13393793
+ },
+ {
+  "file": "20270128-istighfar-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270128-istighfar-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13105173,
+  "size": 13121449
+ },
+ {
+  "file": "20270129-hawqala-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270129-hawqala-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16576441,
+  "size": 16583831
+ },
+ {
+  "file": "20270130-tahlil-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270130-tahlil-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15789832,
+  "size": 15797222
+ },
+ {
+  "file": "20270131-subhan-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270131-subhan-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13211237,
+  "size": 13227513
+ },
+ {
+  "file": "20270201-istighfar-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270201-istighfar-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13492604,
+  "size": 13508880
+ },
+ {
+  "file": "20270202-hawqala-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270202-hawqala-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15877037,
+  "size": 15884427
+ },
+ {
+  "file": "20270203-tahlil-teal-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270203-tahlil-teal-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16558399,
+  "size": 16565789
+ },
+ {
+  "file": "20270204-subhan-aqua-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270204-subhan-aqua-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13227097,
+  "size": 13243373
+ },
+ {
+  "file": "20270205-istighfar-sand-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270205-istighfar-sand-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 13265273,
+  "size": 13281549
+ },
+ {
+  "file": "20270206-hawqala-aqua-teal.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270206-hawqala-aqua-teal.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 16060203,
+  "size": 16067593
+ },
+ {
+  "file": "20270207-tahlil-sand-jade.mp4",
+  "bed": "24-sukun-quiet-room (+ clicks)",
+  "check": {
+   "file": "20270207-tahlil-sand-jade.mp4",
+   "I": -26.6,
+   "TP": -6.6,
+   "low_share": 0.0104,
+   "tone_db": 10.2,
+   "centroid": 924
+  },
+  "video_same": true,
+  "src_size": 15809250,
+  "size": 15816640
+ }
+]
