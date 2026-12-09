@@ -139,6 +139,7 @@ def yt_api(tok):
     c = Credentials.from_authorized_user_info(json.loads(tok)); c.refresh(Request())
     h = {"Authorization": f"Bearer {c.token}"}; Y = "https://www.googleapis.com/youtube/v3"
     ch = requests.get(f"{Y}/channels", params={"part": "contentDetails,statistics", "mine": "true"}, headers=h, timeout=60).json()
+    if "error" in ch: raise RuntimeError("channels: " + str(ch["error"].get("message")))
     out["yt"]["channel"] = ch["items"][0]["statistics"]; up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     ids, tok2 = [], None
     for _ in range(40):
