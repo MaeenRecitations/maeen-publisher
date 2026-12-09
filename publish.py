@@ -116,16 +116,48 @@ def ig_post(it, tok, ig, story=False):
                    caption=cap, share_to_feed="true", access_token=tok)["id"]
         ig_wait(cid, tok, "reel")
     elif it["kind"] == "image":
-        cid = call("POST", f"{G}/{ig}/media", image_url=url(it["files"][0]), caption=cap, access_token=tok)["id"]
+        cid = with_alt(lambda **a: call("POST", f"{G}/{ig}/media", image_url=url(it["files"][0]), caption=cap, access_token=tok, **a)["id"],
+                       alt_for(it, 0))
         ig_wait(cid, tok, "image")
     else:
-        kids = [call("POST", f"{G}/{ig}/media", image_url=url(f), is_carousel_item="true", access_token=tok)["id"]
-                for f in it["files"]]
+        kids = [with_alt(lambda f=f, **a: call("POST", f"{G}/{ig}/media", image_url=url(f), is_carousel_item="true", access_token=tok, **a)["id"],
+                         alt_for(it, i))
+                for i, f in enumerate(it["files"])]
         for k in kids: ig_wait(k, tok, "carousel item")
         cid = call("POST", f"{G}/{ig}/media", media_type="CAROUSEL", children=",".join(kids),
                    caption=cap, access_token=tok)["id"]
         ig_wait(cid, tok, "carousel")
-    return call("POST", f"{G}/{ig}/media_publish", creation_id=cid, access_token=tok)["id"]
+    pid = call("POST", f"{G}/{ig}/media_publish", creation_id=cid, access_token=tok)["id"]
+    first_comment(it, tok, pid)
+    return pid
+
+# ---------- alt text + first comment (Instagram feed posts) ----------
+def alt_for(it, i):
+    """Alt text for slide i: item "alts" list (one per file) wins, else "alt" for every slide but the end card."""
+    alts = it.get("alts")
+    if alts: return alts[i] if i < len(alts) else ""
+    if not it.get("alt"): return ""
+    if it["kind"] == "carousel" and i == len(it["files"]) - 1 and len(it["files"]) > 1:
+        return it.get("alt_end", "Ma'een end card in Ma'een colours: Follow, Like, Share, Save.")
+    return it["alt"]
+
+def with_alt(make, alt):
+    """Create a container with alt_text; if Instagram refuses the field, create it again without (never lose a post)."""
+    if not alt: return make()
+    try: return make(alt_text=alt[:1000])
+    except Exception as e:
+        log(item="alt-text", result="refused, posted without", why=str(e)[:300])
+        return make()
+
+def first_comment(it, tok, pid):
+    """Post the item's first comment under the new post. Never fails the post itself."""
+    msg = it.get("first_comment")
+    if not msg or DRY: return
+    try:
+        cid = call("POST", f"{G}/{pid}/comments", message=msg, access_token=tok)["id"]
+        log(item=it["id"], platform="instagram", result="first-comment", comment_id=cid)
+    except Exception as e:
+        log(item=it["id"], platform="instagram", result="first-comment-error", why=str(e)[:300])
 
 # ---------- Facebook Page ----------
 def fb_post(it, tok, page, hidden=False):
