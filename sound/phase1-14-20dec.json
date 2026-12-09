@@ -653,5 +653,14 @@
   "bed": "23-thalj-snow-hush",
   "offset": 7,
   "out": "p1/friday-2026-12-18.mp4"
+ },
+ {
+  "id": "dec-duaa-155",
+  "when": "2026-12-15T16:01:00+03:00",
+  "repo_path": "media/dec-fix/reel-fix-155.mp4",
+  "look": "stars-teal",
+  "bed": "19-sahn-courtyard-air",
+  "offset": 14,
+  "out": "p1/reel-fix-155.mp4"
  }
 ]
