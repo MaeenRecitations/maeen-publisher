@@ -273,3 +273,4 @@
 {"item": "dec-duaa-110", "platform": "instagram", "result": "posted", "post_id": "18168682225494240", "at": "2026-12-09T17:31:09+00:00"}
 {"item": "dec-duaa-110", "platform": "facebook", "result": "posted", "post_id": "1927556478426422", "at": "2026-12-09T17:31:20+00:00"}
 {"item": "dec-duaa-110", "platform": "instagram-story", "result": "posted", "post_id": "17931168657433223", "at": "2026-12-09T17:31:58+00:00"}
+{"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:33:05+00:00"}
