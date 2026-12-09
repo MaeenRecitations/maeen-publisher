@@ -268,3 +268,4 @@
 {"item": "yt-6TQlt8KM9gg", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 5, "at": "2026-12-09T17:01:42+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:04:56+00:00"}
 {"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:17:43+00:00"}
+{"item": "setup", "platform": "telegram", "result": "error", "why": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))", "at": "2026-12-09T17:25:08+00:00"}
