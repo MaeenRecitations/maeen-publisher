@@ -406,3 +406,5 @@
 {"item": "20261210-1830", "platform": "telegram", "result": "missed", "at": "2026-12-10T17:04:06+00:00"}
 {"item": "tasbeeh-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/tasbeeh/20261210-subhan-teal-jade.mp4'", "at": "2026-12-10T17:04:07+00:00"}
 {"item": "m3-20261210-1930", "platform": "telegram", "result": "posted", "post_id": "31,32,33,34", "at": "2026-12-10T17:07:21+00:00"}
+{"item": "tasbeeh-2026-12-10", "platform": "telegram", "result": "posted", "post_id": "35", "at": "2026-12-10T17:13:35+00:00"}
+{"item": "bookquote2-2026-12-10-tg", "platform": "telegram", "result": "posted", "post_id": "36,37,38", "at": "2026-12-10T17:13:43+00:00"}
