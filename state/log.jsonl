@@ -405,3 +405,4 @@
 {"item": "m3-20261210-1930", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/m3/2026-12-10/1930-special-rajab-1.jpg'", "at": "2026-12-10T17:01:59+00:00"}
 {"item": "20261210-1830", "platform": "telegram", "result": "missed", "at": "2026-12-10T17:04:06+00:00"}
 {"item": "tasbeeh-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/tasbeeh/20261210-subhan-teal-jade.mp4'", "at": "2026-12-10T17:04:07+00:00"}
+{"item": "m3-20261210-1930", "platform": "telegram", "result": "posted", "post_id": "31,32,33,34", "at": "2026-12-10T17:07:21+00:00"}
