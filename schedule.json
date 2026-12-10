@@ -9804,7 +9804,7 @@
   },
   {
    "id": "telegram-announce-car",
-   "when": "2026-12-10T13:00:00+03:00",
+   "when": "2026-12-10T11:06:00+03:00",
    "slot": "One-off: Now on Telegram (carousel)",
    "kind": "carousel",
    "files": [
@@ -9822,7 +9822,7 @@
   },
   {
    "id": "telegram-announce-story",
-   "when": "2026-12-10T13:00:00+03:00",
+   "when": "2026-12-10T11:06:00+03:00",
    "slot": "One-off: Now on Telegram (Story)",
    "kind": "image",
    "files": [
