@@ -10,8 +10,14 @@ Media source priority for month-3 files (all gated):
 import json, os, sys, shutil, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I = '/mnt/project-files/instagram'
-MEDIA = os.environ.get('MEDIA_ROOT', os.path.join(R, 'media'))
+MR = os.environ.get('MEDIA_REPO', '/home/user/maeen-media')   # public repo served by Pages (poster reads it since PR 45)
+MEDIA = os.path.join(MR, 'media')
 a, b = sys.argv[1], sys.argv[2]; DRY = '--dry' in sys.argv
+def mgit(*x, **k): return subprocess.run(['git', '-C', MR, *x], **k)
+if not os.path.isdir(MR + '/.git'):
+    subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://github.com/MaeenRecitations/maeen-media', MR], check=True)
+else:   # history is reset every Sunday: always start from the current tip
+    mgit('fetch', '-q', '--depth', '1', 'origin', 'main', check=True); mgit('reset', '-q', '--hard', 'origin/main', check=True)
 B3 = ('claude/b3-v4-1796817958', 'sound/b3-v4/')
 UNCH = ('claude/sound-m3-unchanged-1796816648', 'sound/m3-unchanged-v4/')
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
@@ -154,5 +160,13 @@ for it in sched['items']:
     errs = ([] if it['id'].endswith('-story') else pub.checks(it, {'done': {}, 'keys': {}}, MEDIA)) + [f'missing {m}' for m in miss]
     if errs: bad.append((it['id'], errs))
 print(f'loaded {len(added)} items, {copied} files; problems: {len(bad)}')
+if not bad and '--no-push' not in sys.argv:
+    mgit('add', '-A', 'media', check=True)
+    if mgit('diff', '--cached', '--quiet').returncode:
+        mgit('commit', '-qm', f'load {a}..{b}: {len(added)} items', check=True)
+        for t in range(4):
+            if mgit('-c', 'push.negotiate=true', 'push', '-q', 'origin', 'HEAD:main').returncode == 0: print('media pushed'); break
+            mgit('pull', '-q', '--rebase', '--depth', '1', 'origin', 'main')
+        else: sys.exit('media push failed')
 for x in bad[:20]: print(' ', x)
 sys.exit(1 if bad else 0)
