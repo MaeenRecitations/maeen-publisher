@@ -12,7 +12,7 @@ on:
         description: "normal = post what is due (keeps running); status = check accounts only; test = welcome Story + hidden FB photo; quiettest = permission calls with nothing public; igcheck = process files on Instagram without publishing"
         default: normal
         type: choice
-        options: [normal, status, test, quiettest, igcheck, versetest, verseig, fbdelete, tgtest]
+        options: [normal, status, test, quiettest, igcheck, versetest, verseig, fbdelete, tgtest, alertsetup]
       files:
         description: "igcheck: media paths separated by | ; fbdelete: Facebook post ids separated by spaces"
         default: ""
@@ -36,7 +36,8 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: "@MaeenRecitations"
-          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          TELEGRAM_ALERT_CHAT: ${{ secrets.TELEGRAM_ALERT_CHAT }}
+          GH_PAT: ${{ secrets.GH_PAT }}
           MONTH_ROOT: media
           EXPECT_USERNAME: maeenrecitations
           GH_TOKEN: ${{ github.token }}
@@ -55,6 +56,7 @@ jobs:
             versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
             verseig)   TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
             tgtest)    python3 publish.py schedule.json --test telegram ;;
+            alertsetup) python3 alert_setup.py ;;   # after messaging the bot "alerts" from your own Telegram
             *)
               if [ "$(date -u +%u)" = 7 ] && [ "$(date -u +%H)" -lt 6 ]; then   # Sunday early: weekly prune
                 python3 publish.py schedule.json --prune && git add -A media && git commit -qm "weekly prune of posted media" && { git pull -q --rebase && git push -q || true; } || true

@@ -176,7 +176,7 @@ def main():
     items = doc["items"] if isinstance(doc, dict) else doc
     lo = a[a.index("--from") + 1] if "--from" in a else "0000"
     hi = a[a.index("--to") + 1] if "--to" in a else "9999"
-    plats = [a[a.index("--only") + 1]] if "--only" in a else ["telegram", "pinterest"]
+    plats = [a[a.index("--only") + 1]] if "--only" in a else ["telegram"]   # Pinterest cancelled 9 Dec
     changed, report = 0, []
     for it in items:
         if not lo <= it["when"][:10] <= hi: continue

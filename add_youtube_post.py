@@ -23,7 +23,7 @@ it = {"id": "yt-" + url.rstrip("/").split("/")[-1].split("=")[-1], "when": when,
       "files": [thumb] if thumb else [], "caption": text, "caption_fb": text, "caption_tg": text,
       "content_key": "yt-" + url, "platforms": ["telegram"]}
 if thumb:
-    it.update({"platforms": ["telegram", "pinterest"], "pin_board": "Quran Recitation in 4K | تلاوات القرآن",
+    it.update({"platforms": ["telegram"], "pin_board": "Quran Recitation in 4K | تلاوات القرآن",
                "pin_title": f"{surah} · Al-Hussary · Quran Recitation in 4K | {ar}"[:100],
                "pin_description": (f"{surah} ({ar}) complete, recited by Sheikh Mahmoud Khalil Al-Hussary (Murattal), "
                                    f"in 4K with Uthmani Arabic and English, Urdu and Indonesian translations on screen.\n\n"
