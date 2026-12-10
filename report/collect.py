@@ -60,13 +60,14 @@ if TOK:
         except Exception as e:
             if "permission" in str(e).lower() or "(#10)" in str(e) or "(#200)" in str(e):
                 ins_ok = False; miss("ig_media_insights", e); break
-            m["insights"] = {}
-            for x in mets:   # one by one, remember the ones Instagram refuses for this kind of post
+            m["insights"] = {}; refused = []
+            for x in mets:   # one by one; a metric counts as refused for this kind of post only if others worked
                 try:
                     j = get(f"{m['id']}/insights", metric=x)
                     for d in j.get("data", []): m["insights"][d["name"]] = d["values"][0]["value"] if d.get("values") else d.get("total_value", {}).get("value")
-                except Exception as e2:
-                    if "metric" in str(e2).lower() or "parameter" in str(e2).lower(): BAD.setdefault(pt, set()).add(x)
+                except Exception as e2: refused.append(x); m["insights_error"] = str(e2)[:150]
+            if m["insights"]:
+                for x in refused: BAD.setdefault(pt, set()).add(x)
     out["ig"]["refused_metrics"] = {k: sorted(v) for k, v in BAD.items()}
     out["ig"]["media"] = media
     # Stories: their numbers disappear 24 h after posting, so this part runs every 4 hours
@@ -79,7 +80,7 @@ if TOK:
                     j = get(f"{st['id']}/insights", metric=x, **({"breakdown": "story_navigation_action_type"} if x == "navigation" else {}))
                     for d in j.get("data", []):
                         st["insights"][d["name"]] = d["values"][0]["value"] if d.get("values") else (d.get("total_value", {}).get("breakdowns") or d.get("total_value", {}).get("value"))
-                except Exception as e: st.setdefault("refused", []).append(x)
+                except Exception as e: st.setdefault("refused", []).append(x); st["error"] = str(e)[:200]
         out["ig"]["stories"] = stories
     except Exception as e: miss("ig_stories", e)
     if MODE == "full":
@@ -94,6 +95,11 @@ if TOK:
             j = get(f"{IG}/insights", metric="profile_views,accounts_engaged,total_interactions,follows_and_unfollows,website_clicks,profile_links_taps,views,likes,comments,shares,saves",
                     period="day", metric_type="total_value", since=int(y0.timestamp()), until=int((y0 + timedelta(days=1)).timestamp()))
             out["ig"]["yesterday"] = {"date": y0.date().isoformat(), **{d["name"]: d.get("total_value", {}).get("value", d.get("total_value")) for d in j.get("data", [])}}
+            try:
+                j = get(f"{IG}/insights", metric="follows_and_unfollows", period="day", metric_type="total_value", breakdown="follow_type",
+                        since=int(y0.timestamp()), until=int((y0 + timedelta(days=1)).timestamp()))
+                out["ig"]["yesterday"]["follows_and_unfollows"] = j["data"][0].get("total_value") if j.get("data") else None
+            except Exception as e: miss("ig_follows_unfollows", e)
         except Exception as e:
             miss("ig_yesterday_totals", e)
 
