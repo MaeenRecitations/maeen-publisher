@@ -104,7 +104,7 @@ def affirmations():
     P = json.load(open(A + 'plan2.json')) + json.load(open(A + 'plan3.json'))
     LOW = "If the heaviness won't lift, please talk to someone you trust or a doctor. Asking for help is not weak faith."
     def cap(i, fb=False):
-        q = i['kind'] == 'q'; anc = f"﴿{i['anc_ar']}﴾" if q else f"«{i['anc_ar']}»"
+        q = i['kind'] == 'q'; A_ = i.get('cap_anc_ar') or i['anc_ar']; anc = f"﴿{A_}﴾" if q else f"«{A_}»"
         t = [i['aff_ar'], '', f"{anc} ({i['src_ar']})", '', i['aff_en'], '', (i['anc_en'] if '"' in i['anc_en'] else '"' + i['anc_en'] + '"') + f" ({i['src_en']})"]
         if i.get('low_mood'): t += ['', LOW]
         t += ['', "Save it for a heavy day, and send it to someone who needs it today. Follow Ma'een for a note for your heart, every morning and every night."]
