@@ -14,7 +14,7 @@ on:
         type: choice
         options: [normal, status, test, quiettest, igcheck, versetest, verseig, fbdelete, tgtest, alertsetup]
       files:
-        description: "igcheck: media paths separated by | ; fbdelete: Facebook post ids separated by spaces"
+        description: "igcheck/thcheck: media paths separated by | ; fbdelete: Facebook post ids separated by spaces"
         default: ""
         type: string
 concurrency: publisher-${{ github.event.inputs.mode || 'normal' }}
@@ -59,6 +59,7 @@ jobs:
             versetest) TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel facebook-reel ;;
             verseig)   TEST_FILE=test/verse-3-139.json python3 publish.py schedule.json --test instagram-reel ;;
             tgtest)    python3 publish.py schedule.json --test telegram ;;
+            thcheck)   python3 publish.py schedule.json --test th-check ;;
             alertsetup) python3 alert_setup.py ;;   # after messaging the bot "alerts" from your own Telegram
             *)
               if [ "$(date -u +%u)" = 7 ] && [ "$(date -u +%H)" -lt 6 ]; then   # Sunday early: weekly prune
