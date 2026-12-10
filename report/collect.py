@@ -10,7 +10,8 @@ import requests
 V = os.environ.get("GRAPH_VERSION", "v26.0"); G = f"https://graph.facebook.com/{V}"
 TOK = os.environ.get("META_PAGE_TOKEN", "")
 PAGE = os.environ.get("FB_PAGE_ID", "1401148983091646"); IG = os.environ.get("IG_USER_ID", "17841448290695901")
-out = {"made": datetime.now(timezone.utc).isoformat(timespec="seconds"), "missing": {}, "ig": {}, "fb": {}, "yt": {}}
+MODE = os.environ.get("COLLECT_MODE", "full")      # full = everything; stories = only live Instagram Stories (run every 4 h)
+out = {"made": datetime.now(timezone.utc).isoformat(timespec="seconds"), "mode": MODE, "missing": {}, "ig": {}, "fb": {}, "yt": {}, "tg": {}}
 
 def miss(key, err):
     out["missing"].setdefault(key, str(err)[:300])
@@ -46,26 +47,59 @@ if TOK:
         media = pages(f"{IG}/media", fields="id,caption,media_type,media_product_type,timestamp,like_count,comments_count,permalink", limit=100)
     except Exception as e: media = []; miss("ig_media", e)
     ins_ok = True
+    WANT = {"REELS": ["reach", "saved", "shares", "views", "total_interactions", "likes", "comments", "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "follows", "profile_visits"],
+            "FEED": ["reach", "saved", "shares", "views", "total_interactions", "likes", "comments", "follows", "profile_visits", "profile_activity"]}
+    BAD = {}   # metrics refused for a product type: skipped after the first refusal
     for m in media:
-        if not ins_ok: break
-        metrics = "reach,saved,shares,views,total_interactions" + (",ig_reels_avg_watch_time" if m.get("media_product_type") == "REELS" else "")
+        if not ins_ok or MODE != "full": break
+        pt = m.get("media_product_type") if m.get("media_product_type") in WANT else "FEED"
+        mets = [x for x in WANT[pt] if x not in BAD.get(pt, set())]
         try:
-            j = get(f"{m['id']}/insights", metric=metrics)
-            m["insights"] = {d["name"]: d["values"][0]["value"] for d in j.get("data", [])}
+            j = get(f"{m['id']}/insights", metric=",".join(mets))
+            m["insights"] = {d["name"]: (d["values"][0]["value"] if d.get("values") else d.get("total_value", {}).get("value")) for d in j.get("data", [])}
         except Exception as e:
             if "permission" in str(e).lower() or "(#10)" in str(e) or "(#200)" in str(e):
-                ins_ok = False; miss("ig_media_insights", e)
-            else: m["insights_error"] = str(e)[:150]
+                ins_ok = False; miss("ig_media_insights", e); break
+            m["insights"] = {}
+            for x in mets:   # one by one, remember the ones Instagram refuses for this kind of post
+                try:
+                    j = get(f"{m['id']}/insights", metric=x)
+                    for d in j.get("data", []): m["insights"][d["name"]] = d["values"][0]["value"] if d.get("values") else d.get("total_value", {}).get("value")
+                except Exception as e2:
+                    if "metric" in str(e2).lower() or "parameter" in str(e2).lower(): BAD.setdefault(pt, set()).add(x)
+    out["ig"]["refused_metrics"] = {k: sorted(v) for k, v in BAD.items()}
     out["ig"]["media"] = media
+    # Stories: their numbers disappear 24 h after posting, so this part runs every 4 hours
     try:
-        since = int((datetime.now(timezone.utc) - timedelta(days=28)).timestamp())
-        j = get(f"{IG}/insights", metric="reach,follower_count", period="day", since=since)
-        out["ig"]["daily"] = j.get("data", [])
-    except Exception as e: miss("ig_account_insights", e)
+        stories = pages(f"{IG}/stories", fields="id,media_type,media_product_type,timestamp,permalink,caption", limit=100)
+        for st in stories:
+            st["insights"] = {}
+            for x in ("reach", "views", "replies", "shares", "follows", "profile_visits", "total_interactions", "navigation"):
+                try:
+                    j = get(f"{st['id']}/insights", metric=x, **({"breakdown": "story_navigation_action_type"} if x == "navigation" else {}))
+                    for d in j.get("data", []):
+                        st["insights"][d["name"]] = d["values"][0]["value"] if d.get("values") else (d.get("total_value", {}).get("breakdowns") or d.get("total_value", {}).get("value"))
+                except Exception as e: st.setdefault("refused", []).append(x)
+        out["ig"]["stories"] = stories
+    except Exception as e: miss("ig_stories", e)
+    if MODE == "full":
+        try:
+            since = int((datetime.now(timezone.utc) - timedelta(days=29)).timestamp())
+            j = get(f"{IG}/insights", metric="reach,follower_count", period="day", since=since)
+            out["ig"]["daily"] = j.get("data", [])
+        except Exception as e: miss("ig_account_insights", e)
+        # yesterday's account totals (Instagram only gives these as totals, so one day per daily snapshot)
+        try:
+            y0 = (datetime.now(timezone.utc) - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+            j = get(f"{IG}/insights", metric="profile_views,accounts_engaged,total_interactions,follows_and_unfollows,website_clicks,profile_links_taps,views,likes,comments,shares,saves",
+                    period="day", metric_type="total_value", since=int(y0.timestamp()), until=int((y0 + timedelta(days=1)).timestamp()))
+            out["ig"]["yesterday"] = {"date": y0.date().isoformat(), **{d["name"]: d.get("total_value", {}).get("value", d.get("total_value")) for d in j.get("data", [])}}
+        except Exception as e:
+            miss("ig_yesterday_totals", e)
 
 # ---------- Facebook Page ----------
-FB_POST_METRICS = ["post_impressions_unique", "post_media_view", "post_total_media_view_unique", "post_clicks", "post_reactions_by_type_total"]
-if TOK:
+FB_POST_METRICS = ["post_media_view", "post_total_media_view_unique", "post_clicks", "post_reactions_by_type_total"]
+if TOK and MODE == "full":
     try: out["fb"]["page"] = get(PAGE, fields="name,followers_count,fan_count")
     except Exception as e: miss("fb_page", e)
     try:
@@ -95,13 +129,14 @@ if TOK:
         out["fb"]["reels"] = reels
     except Exception as e: miss("fb_reels", e)
     try:
-        since = int((datetime.now(timezone.utc) - timedelta(days=28)).timestamp())
-        j = get(f"{PAGE}/insights", metric="page_follows,page_media_view,page_post_engagements,page_video_views", period="day", since=since)
+        since = int((datetime.now(timezone.utc) - timedelta(days=88)).timestamp())
+        j = get(f"{PAGE}/insights", metric="page_follows,page_daily_follows_unique,page_daily_unfollows_unique,page_media_view,page_post_engagements,page_video_views", period="day", since=since)
         out["fb"]["daily"] = j.get("data", [])
     except Exception as e: miss("fb_page_insights", e)
 
 # ---------- prayer times + Hijri dates (Aladhan, Manama, Bahrain) ----------
 try:
+    if MODE != "full": raise StopIteration
     out["prayer"] = {}
     now = datetime.now(timezone.utc)
     for d in {(now - timedelta(days=40)).strftime("%Y/%m"), (now - timedelta(days=10)).strftime("%Y/%m"), now.strftime("%Y/%m")}:
@@ -114,6 +149,7 @@ try:
             out["prayer"][key] = {**{k: day["timings"][k].split(" ")[0] for k in ("Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha")},
                                   "hijri_day": int(h["day"]), "hijri_month": h["month"]["en"], "hijri_year": h["year"], "holidays": h.get("holidays", [])}
     if not out["prayer"]: miss("prayer_times", "no data")
+except StopIteration: pass
 except Exception as e: miss("prayer_times", e)
 
 # ---------- YouTube ----------
@@ -177,6 +213,19 @@ def yt_api(tok):
             if "error" in j: raise RuntimeError(j["error"].get("message"))
             out["yt"]["retention"][vid] = j.get("rows", [])
     except Exception as e: miss("yt_retention", e)
+    try:   # channel per day since the first upload: views, watch time, subscribers (Shorts and long videos apart)
+        j = requests.get(A, headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": "2026-11-20", "endDate": str(datetime.now(timezone.utc).date()),
+                         "dimensions": "day,creatorContentType", "metrics": "views,estimatedMinutesWatched,averageViewPercentage,subscribersGained,subscribersLost,likes,shares", "sort": "day"}).json()
+        if "error" in j: raise RuntimeError(j["error"].get("message"))
+        out["yt"]["daily"] = {"columns": [c["name"] for c in j.get("columnHeaders", [])], "rows": j.get("rows", [])}
+    except Exception as e: miss("yt_daily", e)
+    try:   # Shorts: engaged views (people who stayed) vs all views (includes swipes)
+        end = datetime.now(timezone.utc).date()
+        j = requests.get(A, headers=h, timeout=60, params={"ids": "channel==MINE", "startDate": "2026-11-20", "endDate": str(end), "dimensions": "video",
+                         "metrics": "views,engagedViews,averageViewPercentage,subscribersGained", "sort": "-views", "maxResults": 200}).json()
+        if "error" in j: raise RuntimeError(j["error"].get("message"))
+        out["yt"]["engaged"] = {"columns": [c["name"] for c in j.get("columnHeaders", [])], "rows": j.get("rows", [])}
+    except Exception as e: miss("yt_engaged_views", e)
     ch = requests.get(f"{Y}/channels", params={"part": "contentDetails,statistics", "mine": "true"}, headers=h, timeout=60).json()
     if "error" in ch: raise RuntimeError("channels: " + str(ch["error"].get("message")))
     out["yt"]["channel"] = ch["items"][0]["statistics"]; up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -194,11 +243,34 @@ def yt_api(tok):
             vids.append({"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"], "duration": v["contentDetails"]["duration"], "privacy": v["status"]["privacyStatus"], **{k: int(x) for k, x in v["statistics"].items()}})
     out["yt"]["videos"] = vids
 
-yt_tok = os.environ.get("YT_TOKEN_JSON")
+# ---------- Telegram channel (public page shows views per post) ----------
+def tg_public(channel="MaeenRecitations"):
+    posts, before = {}, None
+    for _ in range(30):
+        html = requests.get(f"https://t.me/s/{channel}", params={"before": before} if before else None, headers={"User-Agent": "Mozilla/5.0"}, timeout=60).text
+        found = re.findall(r'data-post="[^/"]+/(\d+)"(.*?)(?=data-post="|$)', html, re.S)
+        if not found: break
+        for num, body in found:
+            v = re.search(r'tgme_widget_message_views">([^<]+)<', body); t = re.search(r'<time datetime="([^"]+)"', body)
+            txt = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', body, re.S)
+            posts[int(num)] = {"id": int(num), "views_text": v.group(1) if v else "", "time": t.group(1) if t else "",
+                               "text": re.sub(r"<[^>]+>", " ", txt.group(1))[:200].strip() if txt else "", "video": "tgme_widget_message_video" in body, "photo": "tgme_widget_message_photo" in body}
+        low = min(int(n) for n, _ in found)
+        if before and low >= before: break
+        before = low
+        if low <= 1: break
+    subs = re.search(r'tgme_channel_info_counter"><span class="counter_value">([^<]+)</span> <span class="counter_type">subscribers', html) if posts else None
+    return {"posts": sorted(posts.values(), key=lambda p: p["id"]), "subscribers_text": subs.group(1) if subs else None}
+
+if MODE == "full":
+    try: out["tg"] = tg_public()
+    except Exception as e: miss("telegram_public", e)
+
+yt_tok = os.environ.get("YT_TOKEN_JSON") if MODE == "full" else None
 if yt_tok:
     try: yt_api(yt_tok)
     except Exception as e: miss("yt_api", e)
-if not out["yt"].get("videos"):
+if MODE == "full" and not out["yt"].get("videos"):
     try: out["yt"]["public"] = yt_public()
     except Exception as e: miss("yt_public", e)
 
