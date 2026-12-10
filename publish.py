@@ -34,11 +34,41 @@ def env(k):
     if not v and not DRY: raise SystemExit(f"missing setting {k}")
     return v or f"<{k}>"
 
+ALERT_RESULTS = ("error", "held", "missed", "held-by-gate")
+ALERTS = []   # this run's problems, sent to the person's private Telegram chat at the end
+
 def log(**kw):
     kw["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     print(json.dumps(kw, ensure_ascii=False))
+    if kw.get("result") in ALERT_RESULTS: ALERTS.append(kw)
     if not DRY:
         with open(LOG, "a", encoding="utf-8") as f: f.write(json.dumps(kw, ensure_ascii=False) + "\n")
+
+def send_alerts(state):
+    """Message the person privately on Telegram about new problems (each one once).
+    Needs TELEGRAM_BOT_TOKEN + TELEGRAM_ALERT_CHAT (the person's own chat id with the bot,
+    saved by the workflow's "alertsetup" mode). Never stops posting if it fails."""
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_ALERT_CHAT")
+    if DRY or not tok or not chat or not ALERTS: return
+    sent = state.setdefault("alerted", {})
+    now = datetime.now(timezone.utc)
+    for k in [k for k, v in sent.items() if now - datetime.fromisoformat(v) > timedelta(days=14)]: del sent[k]
+    day = now.strftime("%Y-%m-%d")
+    lines = []
+    for a in ALERTS:
+        key = f"{a.get('item')}:{a.get('platform', '')}:{a['result']}"
+        if a.get("item") in ("setup", "youtube"): key += ":" + day   # repeating checks: once a day
+        if key in sent: continue
+        sent[key] = now.isoformat()
+        why = a.get("why") or ""
+        if isinstance(why, list): why = "; ".join(map(str, why))
+        what = {"error": "failed (will retry)", "held": "held by pre-post check", "missed": "MISSED its slot",
+                "held-by-gate": "held by the quality gate"}[a["result"]]
+        lines.append(f"• {a.get('item')} {a.get('platform', '')}: {what}" + (f"\n  {str(why)[:200]}" if why else ""))
+    if not lines: return
+    text = "Ma'een poster alert\n" + "\n".join(lines[:15]) + (f"\n…and {len(lines) - 15} more" if len(lines) > 15 else "")
+    try: channels.tg_call(tok, "sendMessage", {"chat_id": chat, "text": text[:4000], "disable_web_page_preview": "true"})
+    except Exception as e: print(f"alert not sent: {str(e)[:200]}")
 
 def load_state():
     try: return json.load(open(STATE, encoding="utf-8"))
@@ -374,6 +404,7 @@ def main():
             if not last or (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() > 3600:
                 state["yt_error_at"] = datetime.now(timezone.utc).isoformat()
                 log(item="youtube", platform="telegram", result="error", why=str(e)[:300])
+    send_alerts(state)
     save_state(state)
     if problems: sys.exit(1)   # a failed run makes GitHub email the account owner (health alert)
 
