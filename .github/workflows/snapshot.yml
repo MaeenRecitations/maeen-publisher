@@ -35,6 +35,7 @@ jobs:
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '3' }}
         run: |

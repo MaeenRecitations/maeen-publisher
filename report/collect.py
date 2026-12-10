@@ -270,6 +270,40 @@ def tg_public(channel="MaeenRecitations"):
     subs = re.search(r'tgme_channel_info_counter"><span class="counter_value">([^<]+)</span> <span class="counter_type">subscribers', html) if posts else None
     return {"posts": sorted(posts.values(), key=lambda p: p["id"]), "subscribers_text": subs.group(1) if subs else None}
 
+def threads_data(tok):
+    T = "https://graph.threads.net/v1.0"
+    def tget(path, **p):
+        j = requests.get(f"{T}/{path}", params={**p, "access_token": tok}, timeout=60).json()
+        if "error" in j: raise RuntimeError(j["error"].get("message", str(j["error"]))[:200])
+        return j
+    me = tget("me", fields="id,username"); d = {"user": me, "posts": [], "account": {}}
+    url, params = f"{me['id']}/threads", dict(fields="id,text,timestamp,permalink,media_type,media_product_type,is_quote_post", limit=100)
+    for _ in range(20):
+        j = tget(url, **params); d["posts"] += j.get("data", [])
+        nxt = j.get("paging", {}).get("cursors", {}).get("after")
+        if not nxt or not j.get("data"): break
+        params["after"] = nxt
+    for p in d["posts"]:
+        p["insights"] = {}
+        try:
+            for m in tget(f"{p['id']}/insights", metric="views,likes,replies,reposts,quotes,shares").get("data", []):
+                p["insights"][m["name"]] = m["values"][0]["value"] if m.get("values") else m.get("total_value", {}).get("value")
+        except Exception as e: p["insights_error"] = str(e)[:200]
+    since = int((datetime.now(timezone.utc) - timedelta(days=30)).timestamp())
+    try:
+        for m in tget(f"{me['id']}/threads_insights", metric="views,likes,replies,reposts,quotes", since=since, until=int(datetime.now(timezone.utc).timestamp())).get("data", []):
+            d["account"][m["name"]] = m.get("values") or m.get("total_value", {}).get("value")
+    except Exception as e: miss("threads_account_insights", e)
+    try:
+        for m in tget(f"{me['id']}/threads_insights", metric="followers_count").get("data", []):
+            d["account"]["followers_count"] = m.get("total_value", {}).get("value")
+    except Exception as e: miss("threads_followers", e)
+    return d
+
+if MODE == "full" and os.environ.get("THREADS_TOKEN"):
+    try: out["threads"] = threads_data(os.environ["THREADS_TOKEN"])
+    except Exception as e: miss("threads", e)
+
 if MODE == "full":
     try: out["tg"] = tg_public()
     except Exception as e: miss("telegram_public", e)
