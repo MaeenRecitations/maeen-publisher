@@ -1,0 +1,56 @@
+# Saves the numbers so nothing is lost before the 2 Jan 2027 study (read only on Meta/YouTube/Telegram).
+# Every 4 hours: live Instagram Stories (their numbers vanish after 24 h).
+# Once a day (23:40 Bahrain): everything (every post, followers, Facebook, YouTube per day, Telegram).
+# Each snapshot is ENCRYPTED with report/report-public-key.pem and saved on the branch "report-data"
+# (not main, so the posting site is not touched). Only the private key in the Claude project can read them.
+name: Ma'een data snapshots
+on:
+  schedule:
+    - cron: "40 0,4,8,12,16,20 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full or stories"
+        default: full
+        type: choice
+        options: [full, stories]
+      backfill_days:
+        description: "full only: how many past days of Instagram account totals to fetch (max ~30)"
+        default: "3"
+        type: string
+concurrency: snapshots
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with: { sparse-checkout: report }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests google-auth
+      - name: Collect
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '3' }}
+        run: |
+          if [ -n "$INPUT_MODE" ]; then MODE="$INPUT_MODE"; elif [ "$(date -u +%H)" = "20" ]; then MODE=full; else MODE=stories; fi
+          echo "MODE=$MODE" >> $GITHUB_ENV
+          COLLECT_MODE=$MODE python3 report/collect.py snap.json
+      - name: Encrypt and save on branch report-data
+        run: |
+          STAMP=$(TZ=Asia/Bahrain date +%Y-%m-%d/%H%M)
+          openssl rand -out k.bin 32
+          gzip -9c snap.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.bin -out d.enc
+          { echo "KEY $(openssl pkeyutl -encrypt -pubin -inkey report/report-public-key.pem -in k.bin | base64 -w0)"; base64 -w0 d.enc; echo; } > snap.enc
+          rm -f k.bin d.enc snap.json
+          git config user.name "maeen-publisher"; git config user.email "actions@users.noreply.github.com"
+          git fetch -q --depth=1 origin report-data && git worktree add -q data FETCH_HEAD || { git worktree add -q --detach data && cd data && git checkout -q --orphan tmp && git rm -rqf . ; cd ..; }
+          mkdir -p "data/snapshots/$(dirname $STAMP)"
+          mv snap.enc "data/snapshots/$STAMP-$MODE.enc"
+          cd data && git add -A snapshots && git commit -qm "snapshot $STAMP $MODE" && \
+            for i in 1 2 3; do git push -q origin HEAD:report-data && break; git fetch -q origin report-data && git rebase -q FETCH_HEAD; done
