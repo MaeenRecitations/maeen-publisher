@@ -1,0 +1,24 @@
+# Keeps the Threads token alive: Threads tokens last 60 days, this renews it every Monday.
+# Run it once by hand right after saving a new Threads token, to turn it into a 60-day token.
+name: Refresh Threads token
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Renew and save the token
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$THREADS_TOKEN" ] || [ -z "$GH_TOKEN" ]; then echo "Not set up yet"; exit 0; fi
+          NEW=$(python3 refresh_threads.py)
+          echo "::add-mask::$NEW"
+          gh secret set THREADS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
+          echo "Threads token renewed"
