@@ -197,7 +197,10 @@
   "longduaa-5074:instagram": "18003730374033105",
   "longduaa-5074:facebook": "1143127618329383",
   "longduaa-5074:instagram-story": "18032016413697459",
-  "longduaa-5074:telegram": "17"
+  "longduaa-5074:telegram": "17",
+  "telegram-announce-car:instagram": "18038093882857314",
+  "telegram-announce-car:facebook": "1401148983091646_122111092833560793",
+  "telegram-announce-story:instagram-story": "17987892432067442"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -251,7 +254,8 @@
   "tawassul-1-N6": "tawassul-2026-12-09-N6",
   "tawassul-1-M6": "tawassul-2026-12-10-M6",
   "affirmation-set2-10": "aff-20261210-0730",
-  "longduaa-5074": "longduaa-5074"
+  "longduaa-5074": "longduaa-5074",
+  "telegram-announce": "telegram-announce-car"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
@@ -351,6 +355,9 @@
   "PZzOzukFYsc": "skip-duaa",
   "mHuO70YmfQ0": "skip-other",
   "57yZ4bOn3AE": 14,
-  "KFbrs6cfb3I": "skip-other"
+  "KFbrs6cfb3I": "skip-other",
+  "otqh5Pgyp30": 18,
+  "GGxjAW07imI": 19,
+  "4gM3w4BhxOE": 20
  }
 }
