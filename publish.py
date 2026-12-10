@@ -100,7 +100,7 @@ def checks(it, state, month_root):
     cap = it["caption"]
     n = len(re.findall(r"(?<!\S)#\S+", cap))
     if n != 5: errs.append(f"caption has {n} hashtags, needs exactly 5")
-    if not re.search(r"📖|📜|﴾ ·|رواه|Sahih|Sunan|Jami|Bukhari|Muslim|Tirmidhi|Abu Dawud|Nasa.i|Ibn Majah|Ahmad|البخاري|مسلم|الترمذي", cap): errs.append("no source line in caption")
+    if not re.search(r"📖|📜|﴾ ·|رواه|Sahih|Sunan|Jami|Bukhari|Muslim|Tirmidhi|Abu Dawud|Nasa.i|Ibn Majah|Ahmad|البخاري|مسلم|الترمذي|\(\w[\w' -]+ \d{1,3}:\d{1,3}(?:-\d{1,3})?\)", cap): errs.append("no source line in caption")
     k = it["content_key"]
     if k in state["keys"] and state["keys"][k] != it["id"]:
         errs.append(f"never-repeat: same text already posted as {state['keys'][k]}")
