@@ -243,7 +243,12 @@
   "moment-ayah-20261210:facebook": "1401148983091646_122111309355560793",
   "moment-ayah-20261210:telegram": "41,42,43",
   "moment-ayah-20261210:threads": "18042373364845885",
-  "moment-ayah-20261210:instagram-story": "18001528841888603,18358567996266244"
+  "moment-ayah-20261210:instagram-story": "18001528841888603,18358567996266244",
+  "20261210-2230:instagram": "18139671262577959",
+  "20261210-2230:facebook": "2232053617349417",
+  "20261210-2230:telegram": "44",
+  "20261210-2230:threads": "18429328465156967",
+  "20261210-2230:instagram-story": "17925939951453839"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -308,7 +313,8 @@
   "tasbeeh-subhan-20261210": "tasbeeh-2026-12-10",
   "m3-special-rajab": "m3-20261210-1930",
   "535540a882cea17c": "20261210-2030",
-  "moment-ayah-65-2-3": "moment-ayah-20261210"
+  "moment-ayah-65-2-3": "moment-ayah-20261210",
+  "d2b93c483f3f1ed3": "20261210-2230"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
@@ -421,6 +427,7 @@
   "FT1VynJHMPo": 30,
   "6rBRZ4gB7Wg": "skip-duaa",
   "S2Y90-jX9EQ": "skip-other",
-  "Ct9eSc8tjUE": "skip-duaa"
+  "Ct9eSc8tjUE": "skip-duaa",
+  "gKsEmdDtdm4": "skip-duaa"
  }
 }
