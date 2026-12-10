@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
+      - name: Get the media (MaeenRecitations/maeen-media)
+        run: git clone -q --depth 1 https://github.com/MaeenRecitations/maeen-media mediarepo
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install requests
@@ -38,7 +40,8 @@ jobs:
           TELEGRAM_CHAT_ID: "@MaeenRecitations"
           TELEGRAM_ALERT_CHAT: ${{ secrets.TELEGRAM_ALERT_CHAT }}
           GH_PAT: ${{ secrets.GH_PAT }}
-          MONTH_ROOT: media
+          MONTH_ROOT: mediarepo/media
+          MEDIA_BASE_URL: https://maeenrecitations.github.io/maeen-media/media
           EXPECT_USERNAME: maeenrecitations
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ github.event.inputs.mode || 'normal' }}
@@ -64,6 +67,7 @@ jobs:
               fail=0; end=$((SECONDS + 20400))      # about 5 h 40 min
               while [ $SECONDS -lt $end ]; do
                 git pull -q --rebase || true        # pick up schedule changes
+                git -C mediarepo fetch -q --depth 1 origin main && git -C mediarepo reset -q --hard FETCH_HEAD || true   # new media
                 python3 publish.py schedule.json || fail=1
                 save
                 sleep 60
