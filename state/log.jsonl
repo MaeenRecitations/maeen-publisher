@@ -329,3 +329,8 @@
 {"item": "dec-duaa-185", "platform": "facebook", "result": "posted", "post_id": "2470179263789590", "at": "2026-12-10T13:01:25+00:00"}
 {"item": "dec-duaa-185", "platform": "instagram-story", "result": "posted", "post_id": "18114109901350527", "at": "2026-12-10T13:02:04+00:00"}
 {"item": "yt-FT1VynJHMPo", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 30, "at": "2026-12-10T13:10:31+00:00"}
+{"item": "bookquote2-2026-12-10", "platform": "instagram", "result": "first-comment", "comment_id": "18082123604758516", "at": "2026-12-10T14:00:47+00:00"}
+{"item": "bookquote2-2026-12-10", "platform": "instagram", "result": "posted", "post_id": "18657937372044665", "at": "2026-12-10T14:00:47+00:00"}
+{"item": "bookquote2-2026-12-10", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122111216379560793", "at": "2026-12-10T14:00:53+00:00"}
+{"item": "bookquote2-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/bookquotes2/2026-12-10/1.jpg'", "at": "2026-12-10T14:00:55+00:00"}
+{"item": "bookquote2-2026-12-10", "platform": "instagram-story", "result": "posted", "post_id": "18115471997226380,17997004587074823", "at": "2026-12-10T14:01:10+00:00"}
