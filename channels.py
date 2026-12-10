@@ -21,7 +21,7 @@ import json, mimetypes, os, re, time
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MEDIA = os.path.join(HERE, "media")
+MEDIA = os.path.abspath(os.environ.get("MONTH_ROOT") or os.path.join(HERE, "media"))   # the poster clones maeen-media to MONTH_ROOT
 IG_PROFILE = "https://www.instagram.com/maeenrecitations/"
 
 TG_CAP, TG_TEXT = 1024, 4096
