@@ -110,10 +110,14 @@ def affirmations():
         t += ['', "Save it for a heavy day, and send it to someone who needs it today. Follow Ma'een for a note for your heart, every morning and every night."]
         if not fb: t += ['', '#رسالة_لقلبك #ذكر #إيمان #islamicreminder #maeen']
         return '\n'.join(t)
-    todo = [p for p in P if a <= p['date'] <= b and p['id'] not in have]
+    hold = set(json.load(open(os.path.join(os.path.dirname(__file__), 'aff_hold.json'))))   # ids waiting on a gate re-pass
+    todo = [p for p in P if a <= p['date'] <= b and p['id'] not in have and p['id'] not in hold]
     if not todo: return
     tmp = '/tmp/aff-media'
-    if not os.path.isdir(tmp):
+    if os.path.isdir(tmp):   # always use the branch tip (fixed files are pushed to the same paths)
+        subprocess.run(['git', '-C', tmp, 'fetch', '-q', '--depth', '1', 'origin', AFF[1]], check=True)
+        subprocess.run(['git', '-C', tmp, 'reset', '-q', '--hard', 'FETCH_HEAD'], check=True)
+    else:
         r = subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', AFF[1], AFF[0], tmp], capture_output=True)
         if r.returncode: print('affirmations: staging branch not available yet, skipped'); return
     for p in todo:
