@@ -55,7 +55,7 @@ def m3():
     unch = {x['package_path'][6:]: x.get('file') or UNCH[1] + x['package_path'][6:] for x in um}
     nc = {x['id']: x for x in L(f'{I}/fixes-nocut/m3/manifest.json')}
     def src(rel):
-        for p in (sky.get(rel), f'{I}/fixes-nocut/m3-sound34/{rel}'):
+        for p in (sky.get(rel), f'{I}/branding/end-cards/v2-platforms/carousel-swap/m3pkg/{rel}', f'{I}/fixes-nocut/m3-sound34/{rel}'):   # end card v2 (gate PASS 11 Dec) first
             if p and os.path.exists(p): return p
         if rel in b3: return branch_file(B3[0], b3[rel])
         if rel in unch:
