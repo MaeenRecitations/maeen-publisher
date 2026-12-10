@@ -106,7 +106,10 @@ def checks(it, state, month_root):
         errs.append(f"never-repeat: same text already posted as {state['keys'][k]}")
     for f in it["files"]:
         if month_root and not os.path.isfile(os.path.join(month_root, f)): errs.append(f"file missing: {f}")
-    if len(it.get("threads_text", "")) > 500: errs.append("Threads text over 500 characters")
+    if "threads" in it.get("platforms", []):
+        if not it.get("threads_text"): errs.append("no threads_text (run add_channels.py --only threads, then gate)")
+        for t in [it.get("threads_text", "")] + it.get("threads_more", []):
+            if len(t.encode("utf-16-le")) // 2 > 500: errs.append("Threads text over 500 characters")
     return errs
 
 # ---------- Instagram ----------
@@ -214,11 +217,49 @@ def fb_post(it, tok, page, hidden=False):
     return call("POST", f"{G}/{page}/feed", message=msg, access_token=tok, **p)["id"]
 
 # ---------- Threads ----------
+def th_wait(cid, tok, limit=600):
+    """Wait until Threads has processed a container (videos can take a few minutes)."""
+    t0 = time.time()
+    while True:
+        s = call("GET", f"{T}/{cid}", fields="status,error_message", access_token=tok)
+        if s.get("status") in ("FINISHED", "PUBLISHED"): return
+        if s.get("status") in ("ERROR", "EXPIRED"): raise RuntimeError(f"Threads processing: {s}")
+        if time.time() - t0 > limit: raise RuntimeError(f"Threads processing too slow: {s}")
+        time.sleep(10)
+
+def th_media(f, tok, carousel=False):
+    p = {"access_token": tok}
+    if f.lower().endswith((".mp4", ".mov")): p.update(media_type="VIDEO", video_url=url(f))
+    else: p.update(media_type="IMAGE", image_url=url(f))
+    if carousel: p["is_carousel_item"] = "true"
+    return p
+
 def th_post(it, tok, uid):
-    c = call("POST", f"{T}/{uid}/threads", media_type="IMAGE", image_url=url(it["threads_file"]),
-             text=it["threads_text"], topic_tag=it.get("threads_topic", "Islam"), access_token=tok)["id"]
-    time.sleep(30)  # Meta recommends waiting before publishing a Threads container
-    return call("POST", f"{T}/{uid}/threads_publish", creation_id=c, access_token=tok)["id"]
+    """Reel -> video, carousel -> carousel (2-20 slides), image -> image. Text that did not fit in
+    500 characters (threads_more) follows as replies under the post, in order."""
+    files = it.get("files") or [it["threads_file"]]
+    extra = {"text": it["threads_text"], "topic_tag": it.get("threads_topic", "Islam")}
+    if it.get("kind") == "carousel" and len(files) >= 2:
+        kids = []
+        for f in files[:20]:
+            k = call("POST", f"{T}/{uid}/threads", **th_media(f, tok, carousel=True))["id"]
+            th_wait(k, tok); kids.append(k)
+        c = call("POST", f"{T}/{uid}/threads", media_type="CAROUSEL", children=",".join(kids), access_token=tok, **extra)["id"]
+    else:
+        c = call("POST", f"{T}/{uid}/threads", **th_media(files[0], tok), **extra)["id"]
+    th_wait(c, tok)
+    pid = parent = call("POST", f"{T}/{uid}/threads_publish", creation_id=c, access_token=tok)["id"]
+    for i, t in enumerate(it.get("threads_more", [])):   # the post is live: never retry it, only the replies
+        for attempt in range(3):
+            try:
+                r = call("POST", f"{T}/{uid}/threads", media_type="TEXT", text=t, reply_to_id=parent, access_token=tok)["id"]
+                th_wait(r, tok, 120)
+                parent = call("POST", f"{T}/{uid}/threads_publish", creation_id=r, access_token=tok)["id"]
+                break
+            except Exception as e:
+                if attempt == 2: log(item=it["id"], platform="threads-reply", result="error", part=i + 2, why=str(e)[:300])
+                time.sleep(20)
+    return pid
 
 EXPECT = os.environ.get("EXPECT_USERNAME", "maeenrecitations").lower()
 
@@ -295,12 +336,20 @@ def test_post(tok, page, ig, th, ch=None):
             elif plat == "instagram-reel": pid = ig_post(it, tok, ig)        # public test Reel
             elif plat == "facebook-reel": pid = fb_post(it, tok, page)       # public test Reel
             elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
+            elif plat == "th-check":   # quiet: process Threads containers for each file in CHECK_FILES, never publish
+                res, ttok = [], os.environ["THREADS_TOKEN"]
+                for f in [f.strip() for f in (os.environ.get("CHECK_FILES") or "").split("|") if f.strip()]:
+                    try:
+                        cid = call("POST", f"{T}/{th}/threads", **th_media(f, ttok, carousel=True))["id"]
+                        th_wait(cid, ttok); res.append(f"{f}: OK")
+                    except Exception as e: res.append(f"{f}: {e}")
+                pid = " | ".join(res)
             elif plat == "telegram":   # the channel's first post: the welcome photo
                 import add_channels
                 if not ch.ready("telegram"): raise RuntimeError("Telegram is not set up (see the setup error above)")
                 pid = channels.tg_post({**it, **add_channels.telegram_fields(it)}, ch["telegram"], ch["tg_chat"])
             else: continue
-            log(item=it["id"], platform=plat, result="posted" if plat != "instagram-container" else "container-only", post_id=pid)
+            log(item=it["id"], platform=plat, result="posted" if plat not in ("instagram-container", "th-check") else "container-only", post_id=pid)
         except Exception as e:
             log(item=it["id"], platform=plat, result="error", why=str(e)[:500])
 

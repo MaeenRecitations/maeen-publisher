@@ -2,7 +2,7 @@
 """Add Telegram + Pinterest to schedule items, writing every word they will post into the item
 so the quality gate can review it BEFORE anything goes out.
 
-  python3 add_channels.py schedule.json --from 2026-12-12 [--to 2027-02-07] [--only telegram|pinterest] [--write]
+  python3 add_channels.py schedule.json --from 2026-12-12 [--to 2027-02-07] [--only telegram|pinterest|threads] [--write]
   python3 add_channels.py month-3/schedule-items-m3.json --write          # a weekly package
   python3 add_channels.py schedule.json --report report.md               # text for the gate
 
@@ -14,6 +14,8 @@ alone unless --redo. Rules (from the Ma'een playbook):
     title, reference and topic only (the image carries the full text).
   * Instagram-only calls to action (link in bio, share to your story, follow @, type Ameen,
     hashtags) are removed; a short Ma'een footer with links is added.
+  * Threads: the same whole paragraphs, <= 500 chars per post; whatever does not fit continues in
+    replies under the post (threads_more), never cut. Reels go as videos, carousels as carousels.
   * Carousels with more than 5 slides do not go to Pinterest (its limit), Stories never do.
 """
 import json, os, re, sys
@@ -67,6 +69,39 @@ def telegram_fields(it):
     if not cap:   # one paragraph longer than a caption: the whole text goes in the reply
         return {"caption_tg": TG_MORE, "caption_tg_more": "\n\n".join(rest + [TG_FOOTER])}
     return {"caption_tg": "\n\n".join(cap + [TG_MORE]), "caption_tg_more": "\n\n".join(rest + [TG_FOOTER])}
+
+
+# ---------------------------------------------------------------- Threads
+TH_MAX = 500   # Threads post limit; counted like Telegram (an emoji can count 2) to stay safe
+
+
+def th_chunks(paras):
+    """Whole paragraphs, in order, packed into posts of <= TH_MAX. A paragraph longer than a post is
+    split between whole lines (then words) and continues in the next reply. Nothing is dropped."""
+    pieces = []
+    for p in paras:
+        if tg_len(p) <= TH_MAX: pieces.append(p); continue
+        cur = ""
+        for line in p.split("\n"):
+            for part in ([line] if tg_len(line) <= TH_MAX else re.findall(r"\S+\s*", line)):
+                sep = "" if not cur else ("\n" if part is line else "")
+                if tg_len(cur + sep + part) > TH_MAX: pieces.append(cur.rstrip()); cur, sep = "", ""
+                cur += sep + part
+        if cur.strip(): pieces.append(cur.rstrip())
+    posts, cur = [], ""
+    for p in pieces:
+        nxt = p if not cur else cur + "\n\n" + p
+        if tg_len(nxt) <= TH_MAX: cur = nxt
+        else: posts.append(cur); cur = p
+    if cur: posts.append(cur)
+    return posts
+
+
+def threads_fields(it):
+    posts = th_chunks(body_paras(it))
+    f = {"threads_text": posts[0], "threads_topic": it.get("threads_topic") or "Islam"}
+    if len(posts) > 1: f["threads_more"] = posts[1:]
+    return f
 
 
 # ---------------------------------------------------------------- Pinterest
@@ -182,9 +217,11 @@ def main():
         if not lo <= it["when"][:10] <= hi: continue
         for plat in plats:
             if not wanted(it, plat): continue
-            key = "caption_tg" if plat == "telegram" else "pin_title"
+            key = {"telegram": "caption_tg", "pinterest": "pin_title", "threads": "threads_text"}[plat]
             if key in it and "--redo" not in a and plat in it["platforms"]: continue
-            f = telegram_fields(it) if plat == "telegram" else pinterest_fields(it)
+            f = {"telegram": telegram_fields, "pinterest": pinterest_fields, "threads": threads_fields}[plat](it)
+            if plat == "threads":
+                it.pop("threads_more", None); it.pop("threads_file", None)
             if plat == "telegram":
                 it.pop("caption_tg_more", None)
                 if datetime.fromisoformat(it["when"]).hour in NIGHT: f["tg_silent"] = True
