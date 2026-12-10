@@ -87,9 +87,9 @@ def tasbeeh():
         if not DRY:
             out = os.path.join(MEDIA, f'tasbeeh/{n}.mp4'); os.makedirs(os.path.join(MEDIA, 'tasbeeh/story'), exist_ok=True)
             enc = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart']
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, *enc, out], check=True)
+            shutil.copyfile(src, out)   # gate 10 Dec: main file = byte copy of the gated file
             for k, (ss, t) in enumerate(((0, 42), (42, 42), (84, 50)), 1):
-                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', out, '-t', str(t), *enc, os.path.join(MEDIA, f'tasbeeh/story/{n}-{k}.mp4')], check=True)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', src, '-t', str(t), *enc, os.path.join(MEDIA, f'tasbeeh/story/{n}-{k}.mp4')], check=True)
         T = tpl[p['dhikr']]; key = f"tasbeeh-{p['dhikr']}-{p['date'].replace('-', '')}"
         it = dict(id=iid, when=f"{p['date']}T{p['time']}:00+03:00", slot='Tasbeeh counter (daily)', kind='reel', files=[f'tasbeeh/{n}.mp4'],
                   caption=T['caption'], caption_fb=T['caption_fb'], content_key=key, platforms=['instagram', 'facebook'])
