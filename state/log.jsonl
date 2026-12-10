@@ -339,3 +339,7 @@
 {"item": "bookquote2-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/bookquotes2/2026-12-10/1.jpg'", "at": "2026-12-10T14:16:04+00:00"}
 {"item": "bookquote2-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/bookquotes2/2026-12-10/1.jpg'", "at": "2026-12-10T14:21:23+00:00"}
 {"item": "bookquote2-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/bookquotes2/2026-12-10/1.jpg'", "at": "2026-12-10T14:26:40+00:00"}
+{"item": "versetest-2026-12-10", "platform": "instagram", "result": "first-comment", "comment_id": "17988334616900017", "at": "2026-12-10T14:31:35+00:00"}
+{"item": "versetest-2026-12-10", "platform": "instagram", "result": "posted", "post_id": "18138066439806539", "at": "2026-12-10T14:31:35+00:00"}
+{"item": "versetest-2026-12-10", "platform": "facebook", "result": "posted", "post_id": "1164456699329957", "at": "2026-12-10T14:31:45+00:00"}
+{"item": "versetest-2026-12-10", "platform": "instagram-story", "result": "posted", "post_id": "18121852784105365", "at": "2026-12-10T14:32:24+00:00"}
