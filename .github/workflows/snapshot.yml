@@ -49,8 +49,14 @@ jobs:
           { echo "KEY $(openssl pkeyutl -encrypt -pubin -inkey report/report-public-key.pem -in k.bin | base64 -w0)"; base64 -w0 d.enc; echo; } > snap.enc
           rm -f k.bin d.enc snap.json
           git config user.name "maeen-publisher"; git config user.email "actions@users.noreply.github.com"
-          git fetch -q --depth=1 origin report-data && git worktree add -q data FETCH_HEAD || { git worktree add -q --detach data && cd data && git checkout -q --orphan tmp && git rm -rqf . ; cd ..; }
-          mkdir -p "data/snapshots/$(dirname $STAMP)"
-          mv snap.enc "data/snapshots/$STAMP-$MODE.enc"
-          cd data && git add -A snapshots && git commit -qm "snapshot $STAMP $MODE" && \
-            for i in 1 2 3; do git push -q origin HEAD:report-data && break; git fetch -q origin report-data && git rebase -q FETCH_HEAD; done
+          # write the file straight into the report-data branch with git plumbing (no checkout, so sparse checkout does not matter)
+          BLOB=$(git hash-object -w snap.enc); rm -f snap.enc
+          for i in 1 2 3 4; do
+            export GIT_INDEX_FILE=$RUNNER_TEMP/idx; rm -f $GIT_INDEX_FILE
+            if git fetch -q --depth=1 origin report-data; then git read-tree FETCH_HEAD; PARENT="-p $(git rev-parse FETCH_HEAD)"; else git read-tree --empty; PARENT=""; fi
+            git update-index --add --cacheinfo 100644,$BLOB,"snapshots/$STAMP-$MODE.enc"
+            C=$(git commit-tree $(git write-tree) $PARENT -m "snapshot $STAMP $MODE")
+            git push -q origin $C:refs/heads/report-data && exit 0
+            sleep 5
+          done
+          exit 1
