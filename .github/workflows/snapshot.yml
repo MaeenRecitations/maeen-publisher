@@ -14,6 +14,10 @@ on:
         default: full
         type: choice
         options: [full, stories]
+      backfill_days:
+        description: "full only: how many past days of Instagram account totals to fetch (max ~30)"
+        default: "3"
+        type: string
 concurrency: snapshots
 permissions:
   contents: write
@@ -32,6 +36,7 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
+          BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '3' }}
         run: |
           if [ -n "$INPUT_MODE" ]; then MODE="$INPUT_MODE"; elif [ "$(date -u +%H)" = "20" ]; then MODE=full; else MODE=stories; fi
           echo "MODE=$MODE" >> $GITHUB_ENV

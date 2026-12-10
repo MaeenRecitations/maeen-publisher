@@ -89,19 +89,21 @@ if TOK:
             j = get(f"{IG}/insights", metric="reach,follower_count", period="day", since=since)
             out["ig"]["daily"] = j.get("data", [])
         except Exception as e: miss("ig_account_insights", e)
-        # yesterday's account totals (Instagram only gives these as totals, so one day per daily snapshot)
-        try:
-            y0 = (datetime.now(timezone.utc) - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-            j = get(f"{IG}/insights", metric="profile_views,accounts_engaged,total_interactions,follows_and_unfollows,website_clicks,profile_links_taps,views,likes,comments,shares,saves",
-                    period="day", metric_type="total_value", since=int(y0.timestamp()), until=int((y0 + timedelta(days=1)).timestamp()))
-            out["ig"]["yesterday"] = {"date": y0.date().isoformat(), **{d["name"]: d.get("total_value", {}).get("value", d.get("total_value")) for d in j.get("data", [])}}
+        # account totals per day (Instagram gives these only as day totals, up to ~30 days back)
+        out["ig"]["day_totals"] = {}
+        for back in range(1, int(os.environ.get("BACKFILL_DAYS", "3")) + 1):
+            y0 = (datetime.now(timezone.utc) - timedelta(days=back)).replace(hour=0, minute=0, second=0, microsecond=0)
+            rng = dict(period="day", metric_type="total_value", since=int(y0.timestamp()), until=int((y0 + timedelta(days=1)).timestamp()))
             try:
-                j = get(f"{IG}/insights", metric="follows_and_unfollows", period="day", metric_type="total_value", breakdown="follow_type",
-                        since=int(y0.timestamp()), until=int((y0 + timedelta(days=1)).timestamp()))
-                out["ig"]["yesterday"]["follows_and_unfollows"] = j["data"][0].get("total_value") if j.get("data") else None
-            except Exception as e: miss("ig_follows_unfollows", e)
-        except Exception as e:
-            miss("ig_yesterday_totals", e)
+                j = get(f"{IG}/insights", metric="profile_views,accounts_engaged,total_interactions,website_clicks,profile_links_taps,views,likes,comments,shares,saves,reach", **rng)
+                row = {d["name"]: d.get("total_value", {}).get("value") for d in j.get("data", [])}
+                try:
+                    j = get(f"{IG}/insights", metric="follows_and_unfollows", breakdown="follow_type", **rng)
+                    row["follows_and_unfollows"] = j["data"][0].get("total_value") if j.get("data") else None
+                except Exception as e: miss("ig_follows_unfollows", e)
+                out["ig"]["day_totals"][y0.date().isoformat()] = row
+            except Exception as e: miss(f"ig_day_totals", e); break
+        out["ig"]["yesterday"] = out["ig"]["day_totals"].get((datetime.now(timezone.utc) - timedelta(days=1)).date().isoformat())
 
 # ---------- Facebook Page ----------
 FB_POST_METRICS = ["post_media_view", "post_total_media_view_unique", "post_clicks", "post_reactions_by_type_total"]
