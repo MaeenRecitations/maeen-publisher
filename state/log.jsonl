@@ -361,3 +361,4 @@
 {"item": "20261210-1830", "platform": "instagram-story", "result": "posted", "post_id": "17989059990137513", "at": "2026-12-10T15:33:34+00:00"}
 {"item": "bookquote2-2026-12-10", "platform": "telegram", "result": "missed", "at": "2026-12-10T15:34:38+00:00"}
 {"item": "20261210-1830", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/m2-motion/m2reel-306.mp4'", "at": "2026-12-10T15:36:47+00:00"}
+{"item": "20261210-1830", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/m2-motion/m2reel-306.mp4'", "at": "2026-12-10T15:42:03+00:00"}
