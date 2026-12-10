@@ -385,3 +385,5 @@
 {"item": "m3-20261210-1930", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122111273277560793", "at": "2026-12-10T16:30:43+00:00"}
 {"item": "m3-20261210-1930", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/m3/2026-12-10/1930-special-rajab-1.jpg'", "at": "2026-12-10T16:30:45+00:00"}
 {"item": "m3-20261210-1930", "platform": "instagram-story", "result": "posted", "post_id": "18092973239287471,18135371425698490", "at": "2026-12-10T16:30:58+00:00"}
+{"item": "20261210-1830", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/m2-motion/m2reel-306.mp4'", "at": "2026-12-10T16:32:03+00:00"}
+{"item": "tasbeeh-2026-12-10", "platform": "telegram", "result": "error", "why": "[Errno 2] No such file or directory: '/home/runner/work/maeen-publisher/maeen-publisher/media/tasbeeh/20261210-subhan-teal-jade.mp4'", "at": "2026-12-10T16:32:03+00:00"}
