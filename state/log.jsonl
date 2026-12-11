@@ -507,3 +507,7 @@
 {"item": "bookquote2-2026-12-11", "platform": "telegram", "result": "posted", "post_id": "84,85,86", "at": "2026-12-11T14:01:25+00:00"}
 {"item": "bookquote2-2026-12-11", "platform": "threads", "result": "posted", "post_id": "17998037325066664", "at": "2026-12-11T14:02:14+00:00"}
 {"item": "bookquote2-2026-12-11", "platform": "instagram-story", "result": "posted", "post_id": "18013241300780358,18349583599287999", "at": "2026-12-11T14:02:44+00:00"}
+{"item": "versetest-2026-12-11", "platform": "instagram", "result": "first-comment", "comment_id": "17974769759962113", "at": "2026-12-11T14:31:52+00:00"}
+{"item": "versetest-2026-12-11", "platform": "instagram", "result": "posted", "post_id": "18353349403281733", "at": "2026-12-11T14:31:52+00:00"}
+{"item": "versetest-2026-12-11", "platform": "facebook", "result": "posted", "post_id": "1905305387332052", "at": "2026-12-11T14:32:01+00:00"}
+{"item": "versetest-2026-12-11", "platform": "instagram-story", "result": "posted", "post_id": "18362328556172807", "at": "2026-12-11T14:32:41+00:00"}
