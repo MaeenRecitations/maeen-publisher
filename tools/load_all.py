@@ -153,6 +153,7 @@ for step in (m3, tasbeeh, affirmations, bookquote2, moment):
 if DRY: print('dry run: nothing written', len(added)); sys.exit()
 json.dump(sched, open(sp, 'w'), ensure_ascii=False, indent=1)
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'telegram', '--write'], check=True)
+subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'threads', '--write'], check=True)   # Threads live 10 Dec
 subprocess.run([sys.executable, os.path.join(R, 'tools/extras.py'), sp, a], check=True)
 subprocess.run([sys.executable, os.path.join(R, 'tools/crosslinks.py'), sp, a, '--write'], check=True)   # cross-platform line (11 Dec, gated)
 # pre-post checks (same rules the poster applies) + every file present
