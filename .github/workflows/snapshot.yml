@@ -6,7 +6,11 @@
 name: Ma'een data snapshots
 on:
   schedule:
-    - cron: "40 0,4,8,12,16,20 * * *"
+    # Stories only, every 4 hours.
+    - cron: "40 0,4,8,12,16 * * *"
+    # Full save, once a day at 23:40 Bahrain. It has its own line so the run knows it is the
+    # full one even when GitHub starts it more than an hour late.
+    - cron: "40 20 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -38,8 +42,9 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '3' }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ -n "$INPUT_MODE" ]; then MODE="$INPUT_MODE"; elif [ "$(date -u +%H)" = "20" ]; then MODE=full; else MODE=stories; fi
+          if [ -n "$INPUT_MODE" ]; then MODE="$INPUT_MODE"; elif [ "$EVENT_SCHEDULE" = "40 20 * * *" ]; then MODE=full; else MODE=stories; fi
           echo "MODE=$MODE" >> $GITHUB_ENV
           COLLECT_MODE=$MODE python3 report/collect.py snap.json
       - name: Encrypt and save on branch report-data
