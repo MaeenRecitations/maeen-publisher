@@ -1,0 +1,23 @@
+# Daily status message to the person's private Telegram chat, 8 AM Bahrain (review item 2, 11 Dec 2026).
+# Reads schedule.json + state/ only; no Claude usage. GitHub may start scheduled runs a few minutes late.
+name: Ma'een daily status
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Send the status
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT: ${{ secrets.TELEGRAM_ALERT_CHAT }}
+        run: python3 tools/daily_status.py
