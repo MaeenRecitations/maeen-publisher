@@ -497,3 +497,4 @@
 {"item": "20261211-1500-v2", "platform": "threads", "result": "error", "why": "https://graph.threads.net/v1.0/40394501516860460/threads_publish -> 400 {'message': 'The requested resource does not exist', 'code': 24, 'type': 'OAuthException', 'error_subcode': 4279009, 'is_transient': False, 'error_user_msg': 'The media with id 18103897280172325 cannot be found.', 'error_user_title': 'Media Not Found', 'fbtrace_id': 'A3DKnstsBVseszaSCbnelU3'}", "at": "2026-12-11T12:02:20+00:00"}
 {"item": "20261211-1500-v2", "platform": "telegram", "result": "posted", "post_id": "78,79,80,81,82", "at": "2026-12-11T12:02:22+00:00"}
 {"item": "20261211-1500-v2", "platform": "instagram-story", "result": "posted", "post_id": "18082071269437983,18045081632853763,18169417048535085,17951618337364883", "at": "2026-12-11T12:03:07+00:00"}
+{"item": "20261211-1500-v2", "platform": "threads", "result": "posted", "post_id": "18180870802457465", "at": "2026-12-11T12:06:59+00:00"}
