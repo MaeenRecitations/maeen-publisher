@@ -156,6 +156,7 @@ subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from'
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'threads', '--write'], check=True)   # Threads live 10 Dec
 subprocess.run([sys.executable, os.path.join(R, 'tools/extras.py'), sp, a], check=True)
 subprocess.run([sys.executable, os.path.join(R, 'tools/stories.py'), sp, a, '--write'], check=True)   # 4 Stories a day (next-moves item 2, 12 Dec)
+subprocess.run([sys.executable, os.path.join(R, 'tools/pause.py'), sp, '--write'], check=True)   # tawassul + book quote carousels paused from 14 Dec (person, 12 Dec)
 subprocess.run([sys.executable, os.path.join(R, 'tools/crosslinks.py'), sp, a, '--write'], check=True)   # cross-platform line (11 Dec, gated)
 # pre-post checks (same rules the poster applies) + every file present
 sys.path.insert(0, R); os.environ.setdefault('META_PAGE_TOKEN', 'x')
