@@ -454,3 +454,14 @@
 {"item": "aff-20261211-0730", "platform": "telegram", "result": "posted", "post_id": "51", "at": "2026-12-11T04:32:21+00:00"}
 {"item": "aff-20261211-0730", "platform": "threads", "result": "posted", "post_id": "18126552400916634", "at": "2026-12-11T04:32:59+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-11T07:22:10+00:00"}
+{"item": "fri-2026-12-11-car", "platform": "instagram", "result": "first-comment", "comment_id": "18121761329024901", "at": "2026-12-11T08:01:21+00:00"}
+{"item": "fri-2026-12-11-car", "platform": "instagram", "result": "posted", "post_id": "17961399372266867", "at": "2026-12-11T08:01:21+00:00"}
+{"item": "fri-2026-12-11-car", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122111534361560793", "at": "2026-12-11T08:01:29+00:00"}
+{"item": "fri-2026-12-11-car", "platform": "telegram", "result": "posted", "post_id": "52,53,54,55", "at": "2026-12-11T08:01:32+00:00"}
+{"item": "fri-2026-12-11-car", "platform": "threads", "result": "posted", "post_id": "17977631193188169", "at": "2026-12-11T08:02:47+00:00"}
+{"item": "fri-2026-12-11-car", "platform": "instagram-story", "result": "posted", "post_id": "18122787113000438,18250657606313317,18392256400237977", "at": "2026-12-11T08:03:25+00:00"}
+{"item": "yt-zRwku3YXnWg", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 56, "at": "2026-12-11T08:03:26+00:00"}
+{"item": "yt-xykEJJfK70s", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 57, "at": "2026-12-11T08:03:29+00:00"}
+{"item": "yt-JwsjQVJ7jhU", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 58, "at": "2026-12-11T08:03:33+00:00"}
+{"item": "yt-vSMymsXlkaA", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 59, "at": "2026-12-11T08:03:36+00:00"}
+{"item": "yt-JhUnIcfzqkM", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 60, "at": "2026-12-11T08:03:39+00:00"}
