@@ -227,6 +227,18 @@ def th_wait(cid, tok, limit=600):
         if time.time() - t0 > limit: raise RuntimeError(f"Threads processing too slow: {s}")
         time.sleep(10)
 
+def th_publish(cid, tok, uid):
+    """Publish a FINISHED container. Threads sometimes answers code 24 / subcode 4279009 ("media not
+    found") for a few seconds after FINISHED (seen 11 Dec on 3 carousels); nothing is live then, so
+    wait and try again."""
+    time.sleep(5)
+    for attempt in range(4):
+        try:
+            return call("POST", f"{T}/{uid}/threads_publish", creation_id=cid, access_token=tok)["id"]
+        except RuntimeError as e:
+            if "4279009" not in str(e) or attempt == 3: raise
+            time.sleep(15 * (attempt + 1))
+
 def th_media(f, tok, carousel=False):
     p = {"access_token": tok}
     if f.lower().endswith((".mp4", ".mov")): p.update(media_type="VIDEO", video_url=url(f))
@@ -248,13 +260,13 @@ def th_post(it, tok, uid):
     else:
         c = call("POST", f"{T}/{uid}/threads", **th_media(files[0], tok), **extra)["id"]
     th_wait(c, tok)
-    pid = parent = call("POST", f"{T}/{uid}/threads_publish", creation_id=c, access_token=tok)["id"]
+    pid = parent = th_publish(c, tok, uid)
     for i, t in enumerate(it.get("threads_more", [])):   # the post is live: never retry it, only the replies
         for attempt in range(3):
             try:
                 r = call("POST", f"{T}/{uid}/threads", media_type="TEXT", text=t, reply_to_id=parent, access_token=tok)["id"]
                 th_wait(r, tok, 120)
-                parent = call("POST", f"{T}/{uid}/threads_publish", creation_id=r, access_token=tok)["id"]
+                parent = th_publish(r, tok, uid)
                 break
             except Exception as e:
                 if attempt == 2: log(item=it["id"], platform="threads-reply", result="error", part=i + 2, why=str(e)[:300])
@@ -392,6 +404,7 @@ def main():
         print(f"pruned {gone} media files"); return
     if "--now" in sys.argv: now = datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1])
     problems = 0
+    lost = 0   # items that will never go out (missed their window, or held by a check)
     for it in sched["items"]:
         if it.get("gate") == "hold":   # quality gate: failed review, wait for a fixed version
             if not state.setdefault("held", {}).get(it["id"]):
@@ -410,7 +423,7 @@ def main():
             if plat in SECRET and not os.environ.get(SECRET[plat]) and not DRY:   # not set up yet
                 state["done"][key] = f"{plat}-off"; continue
             if now > at + WINDOW:
-                state["done"][key] = "missed"; log(item=it["id"], platform=plat, result="missed"); problems += 1; continue
+                state["done"][key] = "missed"; log(item=it["id"], platform=plat, result="missed"); problems += 1; lost += 1; continue
             if plat in SECRET:
                 if not ch.ready(plat): problems += 1; continue   # check failed: retry next run
                 errs = [e for e in checks(it, state, month_root) if e.startswith(("file missing", "never-repeat"))]
@@ -418,7 +431,7 @@ def main():
             else:
                 errs = checks(it, state, month_root)
             if errs:
-                state["done"][key] = "held"; log(item=it["id"], platform=plat, result="held", why=errs); problems += 1; continue
+                state["done"][key] = "held"; log(item=it["id"], platform=plat, result="held", why=errs); problems += 1; lost += 1; continue
             if DRY:
                 log(item=it["id"], platform=plat, result="would post", files=it["files"]); continue
             try:
@@ -455,7 +468,7 @@ def main():
                 log(item="youtube", platform="telegram", result="error", why=str(e)[:300])
     send_alerts(state)
     save_state(state)
-    if problems: sys.exit(1)   # a failed run makes GitHub email the account owner (health alert)
+    if lost: sys.exit(1)   # red only when a post never went out (retried errors stay green; Telegram alerts still report them)
 
 if __name__ == "__main__":
     main()
