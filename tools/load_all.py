@@ -6,7 +6,7 @@ Loads, for the window, every gated series not yet in schedule.json:
 Then: add_channels (telegram), extras (alt + first comment), pre-post checks. Media goes to $MEDIA_ROOT
 (default: this repo's media/; maeen-media/media once the poster reads from there). Commit/push is done by the caller.
 Media source priority for month-3 files (all gated):
-  sky-glass/m3-swap > fixes-nocut/m3-sound34 > b3 sound-v4 branch > m3-unchanged sound-v4 branch > fixes-nocut/m3 > month-3 package."""
+  unified-c4c5/m3 (C4/C5 teal tawassul, gate PASS 11 Dec) > sky-glass/m3-swap > fixes-nocut/m3-sound34 > b3 sound-v4 branch > m3-unchanged sound-v4 branch > fixes-nocut/m3 > month-3 package."""
 import json, os, sys, shutil, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I = '/mnt/project-files/instagram'
@@ -55,7 +55,7 @@ def m3():
     unch = {x['package_path'][6:]: x.get('file') or UNCH[1] + x['package_path'][6:] for x in um}
     nc = {x['id']: x for x in L(f'{I}/fixes-nocut/m3/manifest.json')}
     def src(rel):
-        for p in (sky.get(rel), f'{I}/branding/end-cards/v2-platforms/carousel-swap/m3pkg/{rel}', f'{I}/fixes-nocut/m3-sound34/{rel}'):   # end card v2 (gate PASS 11 Dec) first
+        for p in (f'{I}/unified-c4c5/m3/{rel}', sky.get(rel), f'{I}/branding/end-cards/v2-platforms/carousel-swap/m3pkg/{rel}', f'{I}/fixes-nocut/m3-sound34/{rel}'):   # end card v2 (gate PASS 11 Dec) first
             if p and os.path.exists(p): return p
         if rel in b3: return branch_file(B3[0], b3[rel])
         if rel in unch:
