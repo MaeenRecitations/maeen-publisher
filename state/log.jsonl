@@ -575,3 +575,4 @@
 {"item": "dec-reel-178", "platform": "threads", "result": "posted", "post_id": "18230285023339161", "at": "2026-12-12T06:04:10+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-12T06:36:54+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-12T07:46:33+00:00"}
+{"item": "yt-UFSxrWvNSDY", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 102, "at": "2026-12-12T08:17:10+00:00"}
