@@ -107,7 +107,7 @@ for m in D["ig"].get("media", []):
     ig.append(dict(id=m["id"], t=t, slot=slot_of(t), prayer=prayer_tag(t), days=day_tags(t), hijri=(lambda d: f"{d.get('hijri_day')} {d.get('hijri_month')}" if d else "–")(PRAY.get(t.strftime("%Y-%m-%d"), {})), type=k, family=lk_.get("family", "Month 1 design (before looks)" if not sid else "Not recorded"), look=lk_.get("look") or "–", sound=lk_.get("sound") or "–", topic=topic_of(m.get("caption"), k), title=short(m.get("caption")), link=m.get("permalink", ""),
                    reach=ins.get("reach"), views=ins.get("views"), likes=m.get("like_count", 0), comments=m.get("comments_count", 0),
                    shares=ins.get("shares"), saves=ins.get("saved"), watch=(ins.get("ig_reels_avg_watch_time") or 0) / 1000 or None,
-                   follows=ins.get("follows"), pv=ins.get("profile_visits"),
+                   follows=ins.get("follows"), pv=ins.get("profile_visits"), recipient=(by_post.get(m["id"]) or {}).get("recipient") or "–",
                    mature=t <= MATURE, api=bool(sid)))
 # ---------- Facebook ----------
 fb = []
@@ -168,7 +168,22 @@ def fmt(x, d=0):
 def rate(p):   # sends + saves per 100 reached
     if not p.get("reach"): return None
     return round(100 * ((p.get("shares") or 0) + (p.get("saves") or 0)) / p["reach"], 2)
-for p in ig: p["ss"] = rate(p)
+for p in ig:
+    p["ss"] = rate(p); p["sends100"] = round(100 * (p.get("shares") or 0) / p["reach"], 2) if p.get("reach") else None
+# Reels have no per-post follows: estimate from that day's account follows per account reach (labelled "estimated")
+_dt = D["ig"].get("day_totals", {}) or {}
+def _day_follow_rate(day):
+    row = _dt.get(day) or {}
+    f = None
+    for b in ((row.get("follows_and_unfollows") or {}).get("breakdowns") or []):
+        for r in b.get("results", []):
+            if "FOLLOWER" in r.get("dimension_values", []): f = r.get("value")
+    return (f / row["reach"]) if f is not None and row.get("reach") else None
+for p in ig:
+    p["follows_est"] = None
+    if p.get("follows") is None and p.get("reach"):
+        r_ = _day_follow_rate(p["t"].astimezone(timezone.utc).strftime("%Y-%m-%d"))
+        if r_ is not None: p["follows_est"] = r_ * p["reach"]
 
 win_ig = [p for p in ig if p["t"] >= START]; mat_ig = [p for p in win_ig if p["mature"]]
 win_fb = [p for p in fb if p["t"] >= START]; mat_fb = [p for p in win_fb if p["mature"]]
@@ -194,7 +209,7 @@ if a.history:
     except FileNotFoundError: HIST = []
     seen = {h["id"]: i for i, h in enumerate(HIST)}
     for p in [p for p in ig if p["t"] <= NOW - timedelta(hours=72) and p["reach"] is not None]:
-        row = {k: p[k] for k in ("id", "slot", "prayer", "type", "family", "look", "sound", "topic", "reach", "likes", "shares", "saves", "watch")}
+        row = {k: p[k] for k in ("id", "slot", "prayer", "type", "family", "look", "sound", "topic", "reach", "likes", "shares", "saves", "watch", "follows", "follows_est", "recipient")}
         row.update(t=p["t"].isoformat(), days=p["days"], is_reel=("Reel" in p["type"]))
         if p["id"] in seen: HIST[seen[p["id"]]] = row
         else: HIST.append(row)
@@ -215,8 +230,10 @@ def per(rows, f, base=1000):
 score = []
 for g in sorted({p["type"] for p in mat_ig}):
     rs = [p for p in mat_ig if p["type"] == g]
+    f1k = per(rs, "follows"); est = False
+    if f1k is None: f1k = per(rs, "follows_est"); est = f1k is not None
     score.append(dict(name="Instagram " + g, n=len(rs), reach=avg([r["reach"] for r in rs]), watch=avg([r["watch"] for r in rs]),
-                      follows_1k=per(rs, "follows"), pv_1k=per(rs, "pv"), util=avg([r["ss"] for r in rs])))
+                      follows_1k=f1k, follows_est=est, pv_1k=per(rs, "pv"), sends100=per(rs, "shares", 100), util=avg([r["ss"] for r in rs])))
 for g in sorted({p["type"] for p in mat_fb}):
     rs = [p for p in mat_fb if p["type"] == g]
     score.append(dict(name="Facebook " + g, n=len(rs), reach=avg([r["reach"] for r in rs]), watch=avg([r.get("watch") for r in rs]), follows_1k=None, pv_1k=None, util=None))
@@ -294,6 +311,7 @@ shorts = sorted([v for v in yt if v["type"] == "Short"], key=lambda v: -(v["view
 surahs = sorted([v for v in yt if v["type"] == "Surah video"], key=lambda v: -(v["views"] or 0))
 
 top_ig = sorted([p for p in mat_ig if p["reach"] is not None], key=lambda p: -(p["reach"] or 0))
+by_sends = sorted([p for p in mat_ig if p['sends100'] is not None and (p['reach'] or 0) >= 50], key=lambda p: (-p['sends100'], -(p['reach'] or 0)))
 by_ss = sorted([p for p in mat_ig if p["ss"] is not None], key=lambda p: -p["ss"])
 IGH = ["Post", "Type", "Posted", "Reached", "Likes", "Sends", "Saves"]
 def igrow(p): return [lk(p), E(p["type"]), when_s(p), fmt(p["reach"]), fmt(p["likes"]), fmt(p["shares"]), fmt(p["saves"])]
@@ -330,13 +348,16 @@ td:nth-child(n+3){{font-variant-numeric:tabular-nums;white-space:nowrap}}tr:last
 {('<h2>Findings and what to do</h2><div class=notes>' + notes + '</div>') if notes else ''}
 <h2>Our three principles, by post type</h2>
 <p class=sub>Resonance = did it move people (reach, watch time, YouTube viewers who stayed). Consistency = did it bring people back (follows and profile visits per 1,000 reached; YouTube subscribers per 1,000 views). Utility = was it worth keeping or passing on (sends + saves per 100 reached; on Threads, shares + reposts + quotes per 100 views).</p>
-{table(["Post type", "Posts", "Reached / views", "Watch (s)", "YouTube: stayed vs swiped", "YouTube: avg % viewed", "Follows per 1k", "Profile visits per 1k", "Sends+saves per 100"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g.get('watch'), 1), (f"{g['yt_stayed']}%" if g.get('yt_stayed') is not None else "–"), fmt(g.get('yt_pct'), 1), fmt(g['follows_1k'], 1), fmt(g['pv_1k'], 1), fmt(g['util'], 1)] for g in score])}
-<p class=foot>Instagram does not give follows or profile visits for single Reels, so those cells stay empty for Reels; the account totals below cover them.</p>
+{table(["Post type", "Posts", "Reached / views", "Watch (s)", "YouTube: stayed vs swiped", "YouTube: avg % viewed", "Follows per 1k reached", "Profile visits per 1k", "Sends per 100 reached", "Sends+saves per 100"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g.get('watch'), 1), (f"{g['yt_stayed']}%" if g.get('yt_stayed') is not None else "–"), fmt(g.get('yt_pct'), 1), fmt(g['follows_1k'], 1) + (" <small>(est.)</small>" if g.get('follows_est') else ""), fmt(g['pv_1k'], 1), fmt(g.get('sends100'), 1), fmt(g['util'], 1)] for g in score])}
+<p class=foot>Instagram does not give follows for single Reels. For Reels, "est." = that day's new account follows per account reach, applied to each Reel's reach: an estimate, not a count.</p>
 <h3>Account, day by day (Instagram)</h3>{table(["Day", "New follows", "Unfollows", "Profile visits", "Accounts reached"], [[d, fmt(f), fmt(u), fmt(pv), fmt(r)] for d, f, u, pv, r in acct_days[-14:]])}
 <h3>Stories and Telegram</h3><p>Instagram Stories saved this week: {len(st)} ({sum(1 for x in st if x.get('insights', {}).get('reach') is not None)} with numbers; Instagram hides numbers for Stories with few viewers). Threads: {fmt((TH.get('account') or {}).get('followers_count'))} followers, {len(TH.get('posts', []))} posts. Telegram: {E(str(tg.get('subscribers_text') or '–'))} subscribers, {len(tg_views)} posts, average {fmt(avg(tg_views))} views per post.</p>
 <h2>Instagram</h2>
 <h3>Top 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[:5]])}
 <h3>Bottom 5 by people reached</h3>{table(IGH, [igrow(p) for p in top_ig[-5:][::-1]])}
+<h3>Top 5 by sends per 100 reached</h3>{table(IGH + ["Sends per 100"], [igrow(p) + [fmt(p['sends100'], 1)] for p in by_sends[:5]])}
+<h3>Bottom 5 by sends per 100 reached</h3>{table(IGH + ["Sends per 100"], [igrow(p) + [fmt(p['sends100'], 1)] for p in by_sends[-5:][::-1]])}
+<p class=foot>Only posts reached by 50+ accounts are ranked here, so one send on a tiny post does not top the list.</p>
 <h3>Most sent and saved (per 100 people reached)</h3>{table(IGH + ["Per 100"], [igrow(p) + [fmt(p['ss'], 1)] for p in by_ss[:5]])}
 <h3>Average by post type</h3>{table(["Type", "Posts", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Reel watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in ig_types])}
 <h3>Reels by look (background)</h3>{table(["Look family", "Reels", "Reached", "Likes", "Sends", "Saves", "Sends+saves per 100", "Watch (s)"], [[E(g['name']), g['n'], fmt(g['reach']), fmt(g['likes'], 1), fmt(g['shares'], 1), fmt(g['saves'], 1), fmt(g['ss'], 1), fmt(g['watch'], 1)] for g in ig_family])}
@@ -367,8 +388,8 @@ if a.summary:
                    fb_views_7d=fb_views7, shorts_views=sum(v['views'] or 0 for v in shorts), surah_views=sum(v['views'] or 0 for v in surahs),
                    ig_prayer=ig_prayer, ig_days=ig_days, history_weeks=round(hist_weeks, 1), history_reels=len(hist_reels), history_slot=h_slot, history_prayer=h_prayer,
                    ig_types=ig_types, scorecard=score, account_days=acct_days, tg_subs=tg.get('subscribers_text'), threads_followers=(TH.get('account') or {}).get('followers_count'), tg_avg_views=avg(tg_views), ig_slots=ig_slots, ig_look_family=ig_family, ig_look=ig_look, ig_topic=ig_topic, ig_sound=ig_sound,
-                   ig_reels_ranked=[dict(title=p['title'], type=p['type'], prayer=p['prayer'], hijri=p['hijri'], look=p['look'], family=p['family'], sound=p['sound'], topic=p['topic'], when=when_s(p), reach=p['reach'], views=p['views'], likes=p['likes'], comments=p['comments'], shares=p['shares'], saves=p['saves'], watch=p['watch']) for p in sorted(reels, key=lambda p: -(p['reach'] or 0))], fb_types=fb_types, fb_formats=fb_fmt,
-                   ig_top=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], likes=p['likes'], shares=p['shares'], saves=p['saves']) for p in top_ig[:5]],
+                   ig_reels_ranked=[dict(title=p['title'], type=p['type'], sends100=p['sends100'], follows_est=p['follows_est'], recipient=p['recipient'], prayer=p['prayer'], hijri=p['hijri'], look=p['look'], family=p['family'], sound=p['sound'], topic=p['topic'], when=when_s(p), reach=p['reach'], views=p['views'], likes=p['likes'], comments=p['comments'], shares=p['shares'], saves=p['saves'], watch=p['watch']) for p in sorted(reels, key=lambda p: -(p['reach'] or 0))], fb_types=fb_types, fb_formats=fb_fmt,
+                   ig_top_sends=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], sends=p['shares'], sends100=p['sends100'], recipient=p['recipient']) for p in by_sends[:5]], ig_bottom_sends=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], sends=p['shares'], sends100=p['sends100'], recipient=p['recipient']) for p in by_sends[-5:]], ig_top=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach'], likes=p['likes'], shares=p['shares'], saves=p['saves']) for p in top_ig[:5]],
                    ig_bottom=[dict(title=p['title'], type=p['type'], when=when_s(p), reach=p['reach']) for p in top_ig[-5:]],
                    shorts=[dict(title=v['title'], views=v['views']) for v in shorts], yt_traffic=D["yt"].get("traffic", []), yt_retention_rows=[[re.sub("<[^>]+>", "", r[0])] + r[1:] for r in yt_ret_rows], surahs=[dict(title=v['title'], views=v['views']) for v in surahs], missing=list(missing)),
               open(a.summary, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
