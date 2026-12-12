@@ -36,8 +36,13 @@ def put(src_bytes_or_path, rel):
     else: shutil.copyfile(src_bytes_or_path, dst)
     copied += 1
 
+PAUSE_SLOTS = ('Tawassul morning', 'Tawassul late night', 'Book quote', 'Book quote (2nd daily)')
+def paused(it):   # person 12 Dec 12:10 AM (card): these carousels pause from 14 Dec and return only as Reels
+    return it.get('kind') == 'carousel' and it.get('slot') in PAUSE_SLOTS and it['when'][:10] >= '2026-12-14'
+
 def add(it):
     it.setdefault('platforms', ['instagram', 'facebook'])
+    if paused(it): it['gate'] = 'pause'
     for k in ('key', 'style'): it.pop(k, None)
     sched['items'].append(it); have.add(it['id']); added.append(it['id'])
 

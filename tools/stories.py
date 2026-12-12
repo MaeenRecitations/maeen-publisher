@@ -20,7 +20,7 @@ NAME = {'fajr': 'Fajr', 'dhuhr': 'Dhuhr', 'asr': 'Asr', 'maghrib': 'Maghrib', 'i
 def pick(items, d, prayer):
     ds, dn = d.isoformat(), (d + timedelta(days=1)).isoformat()
     def first(f):
-        c = sorted((i for i in items if f(i) and not i['id'].endswith(('-tg', '-story')) and not i.get('prayer_story') and i.get('files')), key=lambda i: i['when'])
+        c = sorted((i for i in items if f(i) and not i['id'].endswith(('-tg', '-story')) and not i.get('prayer_story') and i.get('files') and i.get('gate') not in ('hold', 'pause')), key=lambda i: i['when'])
         return c[0] if c else None
     if prayer == 'fajr': return first(lambda i: i['when'][:10] == ds and i.get('slot') == 'Tawassul morning')
     if prayer == 'dhuhr': return first(lambda i: i['when'][:10] == ds and i['when'][11:16] in ('09:00', '09:01') and i['files'][0].endswith('.mp4'))
