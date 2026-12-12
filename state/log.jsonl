@@ -601,3 +601,7 @@
 {"item": "bookquote2-2026-12-12", "platform": "telegram", "result": "posted", "post_id": "114,115,116", "at": "2026-12-12T14:00:55+00:00"}
 {"item": "bookquote2-2026-12-12", "platform": "threads", "result": "posted", "post_id": "17945262567402792", "at": "2026-12-12T14:01:28+00:00"}
 {"item": "bookquote2-2026-12-12", "platform": "instagram-story", "result": "posted", "post_id": "18443635813151712,17962668147017173", "at": "2026-12-12T14:02:15+00:00"}
+{"item": "versetest-2026-12-12", "platform": "instagram", "result": "first-comment", "comment_id": "17997701768852149", "at": "2026-12-12T14:31:13+00:00"}
+{"item": "versetest-2026-12-12", "platform": "instagram", "result": "posted", "post_id": "17995432721864059", "at": "2026-12-12T14:31:13+00:00"}
+{"item": "versetest-2026-12-12", "platform": "facebook", "result": "posted", "post_id": "1989727262280234", "at": "2026-12-12T14:31:22+00:00"}
+{"item": "versetest-2026-12-12", "platform": "instagram-story", "result": "posted", "post_id": "18015360659775949", "at": "2026-12-12T14:32:01+00:00"}
