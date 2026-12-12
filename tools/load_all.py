@@ -135,6 +135,28 @@ def affirmations():
                  kind='reel', files=[f"affirmations/{p['id']}.mp4"], caption=cap(i), caption_fb=cap(i, True),
                  content_key=f"affirmation-set{3 if p['n'] > 100 else 2}-{p['n']}", platforms=['instagram', 'facebook', 'instagram-story']))
 
+# ---------- «أَبْشِرْ» / Abshir (5:30 PM daily Reel, 16 Dec-7 Feb; person OK 12 Dec 4:41 PM; gate Stage B PASS 54/54) ----------
+ABS = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/abshir')
+def abshir():
+    T = f'{I}/trust-series/'
+    P = json.load(open(T + 'plan.json')); C = json.load(open(T + 'captions.json'))
+    todo = [p for p in P if a <= p['date'] <= b and p['id'] not in have]
+    if not todo: return
+    tmp = '/tmp/abshir-media'
+    if os.path.isdir(tmp):
+        subprocess.run(['git', '-C', tmp, 'fetch', '-q', '--depth', '1', 'origin', ABS[1]], check=True)
+        subprocess.run(['git', '-C', tmp, 'reset', '-q', '--hard', 'FETCH_HEAD'], check=True)
+    else:
+        r = subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', ABS[1], ABS[0], tmp], capture_output=True)
+        if r.returncode: print('abshir: staging branch not available, skipped'); return
+    for p in todo:
+        f = f"{tmp}/abshir/{p['id']}.mp4"
+        if not os.path.exists(f): print('abshir: missing', p['id']); continue
+        if not DRY: put(f, f"abshir/{p['id']}.mp4")
+        c = C[p['id']]; assert c['when'][:16] == f"{p['date']}T{p['time']}", p['id']
+        add(dict(id=p['id'], when=f"{p['date']}T{p['time']}:00+03:00", slot='Abshir (daily Reel)', kind='reel', files=[f"abshir/{p['id']}.mp4"],
+                 caption=c['caption'], caption_fb=c['caption_fb'], content_key=f"abshir-{p['n']}", platforms=['instagram', 'facebook', 'instagram-story']))
+
 # ---------- 2nd daily book quote ----------
 def bookquote2():
     W = f'{I}/book-quotes/second-daily/weeks2-9/'
@@ -154,7 +176,7 @@ def moment():
             if not DRY and not os.path.exists(os.path.join(MEDIA, f)): put(W + 'web/' + os.path.basename(f), f)
         add(dict(it))
 
-for step in (m3, tasbeeh, affirmations, bookquote2, moment):
+for step in (m3, tasbeeh, affirmations, abshir, bookquote2, moment):
     n0 = len(added); step(); print(f'{step.__name__}: +{len(added) - n0}')
 if DRY: print('dry run: nothing written', len(added)); sys.exit()
 json.dump(sched, open(sp, 'w'), ensure_ascii=False, indent=1)
