@@ -642,3 +642,4 @@
 {"item": "20261212-2230", "platform": "threads", "result": "posted", "post_id": "18111417929576464", "at": "2026-12-12T19:32:34+00:00"}
 {"item": "20261212-2230", "platform": "instagram-story", "result": "error", "why": "https://graph.facebook.com/v26.0/17841448290695901/media_publish -> 400 {'message': 'Media ID is not available', 'code': 9007, 'type': 'OAuthException', 'error_subcode': 2207027, 'is_transient': False, 'error_user_msg': 'The media is not ready for publishing, please wait for a moment', 'error_user_title': 'Cannot Publish', 'fbtrace_id': 'AZBZU6DlKcRPKIe0e0DF_av'}", "at": "2026-12-12T19:33:36+00:00"}
 {"item": "20261212-2230", "platform": "instagram-story", "result": "posted", "post_id": "18122639023804692", "at": "2026-12-12T19:37:41+00:00"}
+{"item": "yt-9F8OXHyMXs8", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 125, "at": "2026-12-12T20:10:13+00:00"}
