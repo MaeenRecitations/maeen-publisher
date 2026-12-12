@@ -22,6 +22,22 @@ B3 = ('claude/b3-v4-1796817958', 'sound/b3-v4/')
 UNCH = ('claude/sound-m3-unchanged-1796816648', 'sound/m3-unchanged-v4/')
 TR = f'{I}/tawassul-reel-build/gated/'   # gate-passed tawassul Reels (Stage B), named <date>-<hhmm>-<code>.mp4
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
+BQR = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/bookquote-reel')   # gate-passed book quote Reels (Stage B 12 Dec), bookquote-reel/<date>-2pm|5pm.mp4
+_bq = []
+def bqreel(it, tag):
+    """Book quote carousel -> its gated nature glass Reel, if one exists (person 12 Dec: Reels replace carousels once gated)."""
+    tmp = '/tmp/bqreel-media'
+    if not _bq:
+        if os.path.isdir(tmp):
+            subprocess.run(['git', '-C', tmp, 'fetch', '-q', '--depth', '1', 'origin', BQR[1]], check=True)
+            subprocess.run(['git', '-C', tmp, 'reset', '-q', '--hard', 'FETCH_HEAD'], check=True)
+        elif subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', BQR[1], BQR[0], tmp], capture_output=True).returncode:
+            print('bookquote Reels: staging branch not available, carousels kept')
+        _bq.append(1)
+    f = f"{tmp}/bookquote-reel/{it['when'][:10]}-{tag}.mp4"
+    if not os.path.exists(f): return None
+    it['files'] = [f"bookquote-reel/{it['when'][:10]}-{tag}.mp4"]; it['kind'] = 'reel'; it.pop('alt', None)
+    return f
 
 def L(p):
     d = json.load(open(p)); return d if isinstance(d, list) else d.get('items', d)
@@ -76,8 +92,9 @@ def m3():
             r = m and f"{it['when'][:10]}-{m.group(1)}-{m.group(2)}"
             if r and os.path.exists(TR + r + '.mp4'):
                 it['files'] = [f'tawassul-reel/{r}.mp4']; it['kind'] = 'reel'; it.pop('alt', None)
+        bq = bqreel(it, '2pm') if it.get('slot') == 'Book quote' else None
         for f in it['files']:
-            if not DRY: put(TR + os.path.basename(f) if f.startswith('tawassul-reel/') else src(f), f)
+            if not DRY: put(bq if bq else TR + os.path.basename(f) if f.startswith('tawassul-reel/') else src(f), f)
         add(it)
 
 # ---------- tasbeeh (from tasbeeh-counter/beads-v1/load.py) ----------
@@ -162,10 +179,10 @@ def bookquote2():
     W = f'{I}/book-quotes/second-daily/weeks2-9/'
     for it in L(W + 'schedule-items.json'):
         if not inwin(it) or it['id'] in have: continue
-        d = it['when'][:10]
+        d = it['when'][:10]; it = dict(it); bq = bqreel(it, '5pm')
         for k, f in enumerate(it['files'], 1):
-            if not DRY: put(f'{W}{d}/{os.path.basename(f)}', f)
-        add(dict(it))
+            if not DRY: put(bq if bq else f'{W}{d}/{os.path.basename(f)}', f)
+        add(it)
 
 # ---------- A Moment with an Ayah ----------
 def moment():
