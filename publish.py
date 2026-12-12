@@ -406,7 +406,6 @@ def main():
     problems = 0
     lost = 0   # items that will never go out (missed their window, or held by a check)
     for it in sched["items"]:
-        if it.get("gate") == "pause": continue   # paused by the person (12 Dec: tawassul + book quote carousels return as Reels); silent, no alert
         if it.get("gate") == "hold":   # quality gate: failed review, wait for a fixed version
             if not state.setdefault("held", {}).get(it["id"]):
                 state["held"][it["id"]] = datetime.now(timezone.utc).isoformat(); log(item=it["id"], result="held-by-gate")
