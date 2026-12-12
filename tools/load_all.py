@@ -7,7 +7,7 @@ Then: add_channels (telegram), extras (alt + first comment), pre-post checks. Me
 (default: this repo's media/; maeen-media/media once the poster reads from there). Commit/push is done by the caller.
 Media source priority for month-3 files (all gated):
   unified-c4c5/m3 (C4/C5 teal tawassul, gate PASS 11 Dec) > sky-glass/m3-swap > fixes-nocut/m3-sound34 > b3 sound-v4 branch > m3-unchanged sound-v4 branch > fixes-nocut/m3 > month-3 package."""
-import json, os, sys, shutil, subprocess
+import json, os, re, sys, shutil, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I = '/mnt/project-files/instagram'
 MR = os.environ.get('MEDIA_REPO', '/home/user/maeen-media')   # public repo served by Pages (poster reads it since PR 45)
@@ -20,6 +20,7 @@ else:   # history is reset every Sunday: always start from the current tip
     mgit('fetch', '-q', '--depth', '1', 'origin', 'main', check=True); mgit('reset', '-q', '--hard', 'origin/main', check=True)
 B3 = ('claude/b3-v4-1796817958', 'sound/b3-v4/')
 UNCH = ('claude/sound-m3-unchanged-1796816648', 'sound/m3-unchanged-v4/')
+TR = f'{I}/tawassul-reel-build/gated/'   # gate-passed tawassul Reels (Stage B), named <date>-<hhmm>-<code>.mp4
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
 
 def L(p):
@@ -70,8 +71,13 @@ def m3():
         if it['id'] in nc:
             x = nc[it['id']]; it['files'] = x['new_files']; it['caption'] = x['new_caption']
             it['caption_fb'] = x.get('new_caption_fb') or it.get('caption_fb')
+        if it.get('slot') in ('Tawassul morning', 'Tawassul late night'):   # nature glass tawassul Reel replaces the carousel once gated (person OK 12 Dec)
+            m = re.search(r'(\d{4})-tawassul-([mn]\d+)', it['files'][0])
+            r = m and f"{it['when'][:10]}-{m.group(1)}-{m.group(2)}"
+            if r and os.path.exists(TR + r + '.mp4'):
+                it['files'] = [f'tawassul-reel/{r}.mp4']; it['kind'] = 'reel'; it.pop('alt', None)
         for f in it['files']:
-            if not DRY: put(src(f), f)
+            if not DRY: put(TR + os.path.basename(f) if f.startswith('tawassul-reel/') else src(f), f)
         add(it)
 
 # ---------- tasbeeh (from tasbeeh-counter/beads-v1/load.py) ----------
