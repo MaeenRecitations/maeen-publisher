@@ -635,3 +635,9 @@
 {"item": "moment-ayah-20261212", "platform": "telegram", "result": "posted", "post_id": "121,122,123", "at": "2026-12-12T18:31:28+00:00"}
 {"item": "moment-ayah-20261212", "platform": "threads", "result": "posted", "post_id": "18133033651968047", "at": "2026-12-12T18:32:32+00:00"}
 {"item": "moment-ayah-20261212", "platform": "instagram-story", "result": "posted", "post_id": "18136549234818481,18233792929330589", "at": "2026-12-12T18:33:17+00:00"}
+{"item": "20261212-2230", "platform": "instagram", "result": "first-comment", "comment_id": "18346051747261675", "at": "2026-12-12T19:31:39+00:00"}
+{"item": "20261212-2230", "platform": "instagram", "result": "posted", "post_id": "17904650439390821", "at": "2026-12-12T19:31:39+00:00"}
+{"item": "20261212-2230", "platform": "facebook", "result": "posted", "post_id": "1123974323970229", "at": "2026-12-12T19:31:48+00:00"}
+{"item": "20261212-2230", "platform": "telegram", "result": "posted", "post_id": "124", "at": "2026-12-12T19:31:52+00:00"}
+{"item": "20261212-2230", "platform": "threads", "result": "posted", "post_id": "18111417929576464", "at": "2026-12-12T19:32:34+00:00"}
+{"item": "20261212-2230", "platform": "instagram-story", "result": "error", "why": "https://graph.facebook.com/v26.0/17841448290695901/media_publish -> 400 {'message': 'Media ID is not available', 'code': 9007, 'type': 'OAuthException', 'error_subcode': 2207027, 'is_transient': False, 'error_user_msg': 'The media is not ready for publishing, please wait for a moment', 'error_user_title': 'Cannot Publish', 'fbtrace_id': 'AZBZU6DlKcRPKIe0e0DF_av'}", "at": "2026-12-12T19:33:36+00:00"}
