@@ -2,7 +2,7 @@
 """Add Instagram alt text + first comment to schedule items (person approved 9 Dec 2026).
 usage: tools/extras.py <schedule.json> <from-date YYYY-MM-DD> [--force]
 - "alt": English description of the image and its text (carousel/image slides; end card gets its own line in publish.py).
-- "first_comment": the full source/reference + a short save/share line in Ma'een's voice.
+- "first_comment": tied to the post itself, from tools/first_comments.json (person 12 Dec); none if not written yet.
 Items that already have alt/first_comment are left alone unless --force. Stories and Facebook are not touched."""
 import json, sys, re, hashlib
 AR = re.compile(r'[؀-ۿ]')
@@ -91,14 +91,26 @@ ROT = [
  "أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ\nAstaghfirullah 🤍\nShare it, and be part of something good · Follow @maeenrecitations",
 ]
 FRI = "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ\nSend salawat, and send this to someone on Jumu'ah 🤍"
+FC_MAP = None
 def make_comment(it, k=0):
-    """End-card style first comment (person 9 Dec): dhikr + one send/save action + Follow · Like · Share · Save. Sources stay in the caption."""
+    """First comment must match its own post (person 12 Dec 2026): written per item in tools/first_comments.json
+    (one Arabic line + one English line tied to the post, Instagram action). Friday and tasbeeh keep their own
+    content-tied lines. No generic rotating comment: an item with no written comment gets none, and is listed
+    so the gate can write one before it posts."""
+    global FC_MAP
+    if FC_MAP is None:
+        import os
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'first_comments.json')
+        FC_MAP = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    if it['id'] in FC_MAP: return FC_MAP[it['id']]
     s = series(it)
     if s == 'friday': return FRI
     if s == 'tasbeeh':
         first = it['caption'].split('\n')[0].split(' · ')[0].strip()
         return f"{first} 🤍\nFinished your 100? Send it to someone so they can count too"
-    return ROT[k % len(ROT)]
+    MISSING.append(it['id'])
+    return ''
+MISSING = []
 def main():
     p, since = sys.argv[1], sys.argv[2]; force = '--force' in sys.argv
     d = json.load(open(p, encoding='utf-8')); n = 0; k = 0
@@ -106,8 +118,12 @@ def main():
         if it['when'][:10] < since or 'instagram' not in it.get('platforms', []): continue
         if it['kind'] in ('carousel', 'image') and (force or not it.get('alt')): it['alt'] = make_alt(it); n += 1
         if it['id'].endswith('-story'): continue
-        if force or not it.get('first_comment'): it['first_comment'] = make_comment(it, k)
+        if force or not it.get('first_comment'):
+            c = make_comment(it, k)
+            if c: it['first_comment'] = c
+            else: it.pop('first_comment', None)
         k += 1
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'alt added to {n} items')
+    if MISSING: print(f'NO FIRST COMMENT (write one in tools/first_comments.json): {len(MISSING)}: ' + ' '.join(MISSING))
 if __name__ == '__main__': main()
