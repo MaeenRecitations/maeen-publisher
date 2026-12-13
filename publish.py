@@ -147,8 +147,14 @@ def ig_post(it, tok, ig, story=False):
                 break
         return ",".join(done)
     elif it["kind"] == "reel":
-        cid = call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(it["files"][0]),
-                   caption=cap, share_to_feed="true", access_token=tok)["id"]
+        mk = lambda **a: call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(it["files"][0]),
+                              caption=cap, share_to_feed="true", access_token=tok, **a)["id"]
+        if it.get("ai_label"):   # Meta "AI info" label (ruling 11 Dec 8:55 PM); the caption also says it is made with AI
+            try: cid = mk(is_ai_generated="true")
+            except Exception as e:
+                log(item=it["id"], platform="instagram", result="ai-label-refused", why=str(e)[:300])
+                cid = mk()
+        else: cid = mk()
         ig_wait(cid, tok, "reel")
     elif it["kind"] == "image":
         cid = with_alt(lambda **a: call("POST", f"{G}/{ig}/media", image_url=url(it["files"][0]), caption=cap, access_token=tok, **a)["id"],
