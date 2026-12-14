@@ -14,7 +14,7 @@ def apply(items):
     done = []
     for it in items:
         base = it['id'][:-len('-maghrib-story')] if it['id'].endswith('-maghrib-story') else it['id']
-        e = sw.get(base)
+        e = sw.get(base[3:] if base.startswith('m3-') else base)   # month-3 ids carry an m3- prefix (Jan slots)
         if not e: continue
         key = f"strangers-{e['pos']:02d}"
         it['files'] = ['strangers/' + os.path.basename(e['file'])]; it['kind'] = 'reel'; it.pop('alt', None)
