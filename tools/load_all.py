@@ -196,6 +196,8 @@ def moment():
 
 for step in (m3, tasbeeh, affirmations, abshir, bookquote2, moment):
     n0 = len(added); step(); print(f'{step.__name__}: +{len(added) - n0}')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import strangers   # "for the strangers" run 1 takes its 10:30 PM slots (person 14 Dec)
+print('strangers swap:', strangers.apply([i for i in sched['items'] if i['id'] in added]))
 if DRY: print('dry run: nothing written', len(added)); sys.exit()
 json.dump(sched, open(sp, 'w'), ensure_ascii=False, indent=1)
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'telegram', '--write'], check=True)
