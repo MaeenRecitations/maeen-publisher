@@ -852,3 +852,4 @@
 {"item": "20261214-0900", "platform": "facebook", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Restricted by robots.txt\"}}", "at": "2026-12-14T06:40:25+00:00"}
 {"item": "20261214-0900", "platform": "facebook", "result": "posted", "post_id": "1619493723550886", "at": "2026-12-14T06:48:15+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-14T07:25:19+00:00"}
+{"item": "20261214-0900-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "17968687782240846", "at": "2026-12-14T08:34:42+00:00"}
