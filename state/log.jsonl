@@ -831,3 +831,6 @@
 {"item": "20261214-0900", "platform": "facebook", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Restricted by robots.txt\"}}", "at": "2026-12-14T06:02:54+00:00"}
 {"item": "20261214-0900", "platform": "telegram", "result": "posted", "post_id": "182", "at": "2026-12-14T06:02:57+00:00"}
 {"item": "20261214-0900", "platform": "threads", "result": "error", "why": "https://graph.threads.net/v1.0/40394501516860460/threads -> 500 {'message': 'An unexpected error has occurred. Please retry your request later.', 'type': 'OAuthException', 'is_transient': True, 'code': 2, 'fbtrace_id': 'A-fQozm2h46IbfhnJqdHCYR'}", "at": "2026-12-14T06:04:07+00:00"}
+{"item": "aff-20261214-0730", "platform": "instagram", "result": "missed", "at": "2026-12-14T06:05:10+00:00"}
+{"item": "aff-20261214-0730", "platform": "facebook", "result": "missed", "at": "2026-12-14T06:05:10+00:00"}
+{"item": "aff-20261214-0730", "platform": "threads", "result": "missed", "at": "2026-12-14T06:05:10+00:00"}
