@@ -515,7 +515,11 @@
   "bookquote-2026-12-14-asr-story:instagram-story": "18017645427002833,18161352232482107",
   "dec-duaa-116:instagram": "18059319170809830",
   "dec-duaa-116:facebook": "1567582058527810",
-  "20261214-2230-maghrib-story:instagram-story": "18409360099202834"
+  "20261214-2230-maghrib-story:instagram-story": "18409360099202834",
+  "bookquote2-2026-12-14:instagram": "18114820169246726",
+  "bookquote2-2026-12-14:facebook": "1401148983091646_122112919449560793",
+  "bookquote2-2026-12-14:telegram": "193,194,195",
+  "bookquote2-2026-12-14:threads": "18103702091098522"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -635,7 +639,8 @@
   "39c4946749ce8738": "20261214-0900",
   "names-v2-13": "20261214-1200-v2",
   "bookquote-2026-12-14": "bookquote-2026-12-14",
-  "dec-676670b67a09": "dec-duaa-116"
+  "dec-676670b67a09": "dec-duaa-116",
+  "bookquote2-2026-12-14": "bookquote2-2026-12-14"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
