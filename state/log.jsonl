@@ -774,3 +774,7 @@
 {"item": "tawassul-2026-12-14-M03", "platform": "telegram", "result": "posted", "post_id": "178,179", "at": "2026-12-14T03:30:35+00:00"}
 {"item": "tawassul-2026-12-14-M03", "platform": "threads", "result": "posted", "post_id": "18215258560369787", "at": "2026-12-14T03:31:47+00:00"}
 {"item": "yt-MuqGaJM9J24", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 180, "at": "2026-12-14T03:33:55+00:00"}
+{"item": "aff-20261214-0730", "platform": "instagram", "result": "error", "why": "https://graph.facebook.com/v26.0/17841448290695901/content_publishing_limit -> 500 {'message': 'An unknown error has occurred.', 'code': 1, 'type': 'OAuthException', 'fbtrace_id': 'ATYf-d1XgxoFnDq94KS5tbG'}", "at": "2026-12-14T04:31:09+00:00"}
+{"item": "aff-20261214-0730", "platform": "facebook", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Restricted by robots.txt\"}}", "at": "2026-12-14T04:31:15+00:00"}
+{"item": "aff-20261214-0730", "platform": "telegram", "result": "posted", "post_id": "181", "at": "2026-12-14T04:31:19+00:00"}
+{"item": "aff-20261214-0730", "platform": "threads", "result": "error", "why": "https://graph.threads.net/v1.0/40394501516860460/threads -> 500 {'message': 'An unexpected error has occurred. Please retry your request later.', 'type': 'OAuthException', 'is_transient': True, 'code': 2, 'fbtrace_id': 'A5r2FWvEW0ggkNqdLPeRwVP'}", "at": "2026-12-14T04:32:28+00:00"}
