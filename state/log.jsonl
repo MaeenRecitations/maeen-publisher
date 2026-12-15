@@ -980,3 +980,7 @@
 {"item": "tasbeeh-2026-12-15", "platform": "facebook", "result": "posted", "post_id": "1834397427682116", "at": "2026-12-15T16:32:56+00:00"}
 {"item": "tasbeeh-2026-12-15", "platform": "telegram", "result": "posted", "post_id": "224", "at": "2026-12-15T16:32:59+00:00"}
 {"item": "tasbeeh-2026-12-15", "platform": "threads", "result": "posted", "post_id": "18131203444906167", "at": "2026-12-15T16:35:04+00:00"}
+{"item": "20261215-2030", "platform": "instagram", "result": "error", "why": "Instagram reel processing: {'id': '18120765509609690', 'status': 'Error: Media upload has failed with error code 2207077', 'status_code': 'ERROR'}", "at": "2026-12-15T17:30:18+00:00"}
+{"item": "20261215-2030", "platform": "facebook", "result": "posted", "post_id": "2348050949310464", "at": "2026-12-15T17:30:28+00:00"}
+{"item": "20261215-2030", "platform": "telegram", "result": "posted", "post_id": "225", "at": "2026-12-15T17:30:32+00:00"}
+{"item": "20261215-2030", "platform": "threads", "result": "error", "why": "Threads processing: {'id': '18105159350172325', 'status': 'ERROR', 'error_message': 'UNKNOWN'}", "at": "2026-12-15T17:30:43+00:00"}
