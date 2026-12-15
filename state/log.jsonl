@@ -941,3 +941,5 @@
 {"item": "aff-20261214-0730-catchup", "platform": "threads", "result": "posted", "post_id": "18649340731050889", "at": "2026-12-15T07:31:57+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-15T07:55:10+00:00"}
 {"item": "yt-q-5d_YWw7Kc", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 210, "at": "2026-12-15T08:00:31+00:00"}
+{"item": "yt-kJbg9YT7_HM", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 211, "at": "2026-12-15T08:02:42+00:00"}
+{"item": "yt-6MTGjNFTSE4", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 212, "at": "2026-12-15T08:02:45+00:00"}
