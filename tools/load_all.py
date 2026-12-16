@@ -200,6 +200,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import strangers
 print('strangers swap:', strangers.apply([i for i in sched['items'] if i['id'] in added]))
 import retime   # respaced timetable from 19 Dec (person's card 16 Dec)
 print('retimed:', retime.apply(sched['items']))
+print('for-you moved for lit-book:', retime.bump_foryou(sched['items']))
 if DRY: print('dry run: nothing written', len(added)); sys.exit()
 json.dump(sched, open(sp, 'w'), ensure_ascii=False, indent=1)
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'telegram', '--write'], check=True)
