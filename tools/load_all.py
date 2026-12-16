@@ -217,9 +217,11 @@ if not DRY:
     _quiet = 0
     for rel in sorted({f for it in json.load(open(sp))['items'] if it['id'] in added for f in it['files'] if f.endswith('.mp4')}):
         f = os.path.join(MEDIA, rel); v = _lufs(f) if os.path.exists(f) else None
-        if v is None or v <= -42: continue
-        tmp = f + '.q.mp4'
-        subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f, '-map', '0', '-c:v', 'copy', '-af', 'volume=0.2', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
+        tas = 'tasbeeh' in rel   # tasbeeh: clicks dominate integrated LUFS (old -27.4, quiet -41.4); judged by the gap bed
+        if v is None or v <= (-34 if tas else -42): continue
+        g = -14.0 if tas else min(-14.0, -48.0 - v)   # louder-than-standard files go all the way to -48
+        tmp = f + '.q.mp4'   # HP 120 keeps low energy under 1% after AAC (gate 16 Dec: m3 f50 failed at 1.0% with plain 0.2x)
+        subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f, '-map', '0', '-c:v', 'copy', '-af', f'highpass=f=120,volume={g:.1f}dB', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
         os.replace(tmp, f); _quiet += 1
     print(f'sound 0.2x: {_quiet} Reel files')
 # pre-post checks (same rules the poster applies) + every file present
