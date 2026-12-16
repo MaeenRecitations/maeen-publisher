@@ -243,4 +243,6 @@ if not bad and '--no-push' not in sys.argv:
             mgit('pull', '-q', '--rebase', '--depth', '1', 'origin', 'main')
         else: sys.exit('media push failed')
 for x in bad[:20]: print(' ', x)
+_sn = '/mnt/project-files/youtube-api/shorts-new'   # rolling list of new Shorts for the YouTube thread (16 Dec)
+if os.path.isdir(_sn): subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shorts_new.py'), sp, _sn + '/list.json', '--from', __import__('datetime').datetime.now(__import__('datetime').timezone(__import__('datetime').timedelta(hours=3))).strftime('%Y-%m-%dT%H')])
 sys.exit(1 if bad else 0)
