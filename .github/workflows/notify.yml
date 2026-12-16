@@ -1,0 +1,42 @@
+# Send one message to the person's private Telegram chat with @MaeenPublisherBot (16 Dec 2026).
+# Claude threads start it with: gh api -X POST repos/MaeenRecitations/maeen-publisher/actions/workflows/notify.yml/dispatches
+#   -f ref=main -f "inputs[kind]=ask" -f "inputs[text]=..." -f "inputs[link]=https://claude.ai/..."
+# This repo is public: never put private details in the text. The text is not printed in the run log.
+name: Ma'een message to Abdullatif
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "ask (needs his answer), done (result ready), problem (something broke), update (FYI)"
+        type: choice
+        options: [ask, done, problem, update]
+        default: update
+      text:
+        description: "The message, plain text"
+        required: true
+      link:
+        description: "Optional link to the thread or result"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: notify
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT: ${{ secrets.TELEGRAM_ALERT_CHAT }}
+          KIND: ${{ inputs.kind }}
+          TEXT: ${{ inputs.text }}
+          LINK: ${{ inputs.link }}
+        run: python3 tools/notify.py
