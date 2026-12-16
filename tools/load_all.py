@@ -205,6 +205,20 @@ subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from'
 subprocess.run([sys.executable, os.path.join(R, 'tools/extras.py'), sp, a], check=True)
 subprocess.run([sys.executable, os.path.join(R, 'tools/stories.py'), sp, a, '--write'], check=True)   # 5 Stories a day at the prayer times (person, 12 Dec)
 subprocess.run([sys.executable, os.path.join(R, 'tools/crosslinks.py'), sp, a, '--write'], check=True)   # cross-platform line (11 Dec, gated)
+# Reel sound 80% lower (person 16 Dec 2:40 PM, "Every Ma'een Reel"): 0.2x gain on any loaded Reel still at the old level
+# (> -42 LUFS). Video stream copied; already-quiet files are left alone. The gate's soundcheck targets match (-48 bed-only).
+def _lufs(f):
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-map', '0:a:0', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = re.findall(r'I:\s+(-?[\d.]+) LUFS', e); return float(m[-1]) if m else None
+if not DRY:
+    _quiet = 0
+    for rel in sorted({f for it in json.load(open(sp))['items'] if it['id'] in added for f in it['files'] if f.endswith('.mp4')}):
+        f = os.path.join(MEDIA, rel); v = _lufs(f) if os.path.exists(f) else None
+        if v is None or v <= -42: continue
+        tmp = f + '.q.mp4'
+        subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f, '-map', '0', '-c:v', 'copy', '-af', 'volume=0.2', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
+        os.replace(tmp, f); _quiet += 1
+    print(f'sound 0.2x: {_quiet} Reel files')
 # pre-post checks (same rules the poster applies) + every file present
 sys.path.insert(0, R); os.environ.setdefault('META_PAGE_TOKEN', 'x')
 import importlib; pub = importlib.import_module('publish')
