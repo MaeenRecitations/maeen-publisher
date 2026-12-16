@@ -1030,3 +1030,4 @@
 {"item": "20261216-0900", "platform": "threads", "result": "posted", "post_id": "18228266347349779", "at": "2026-12-16T06:02:21+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-16T06:36:23+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-16T07:37:05+00:00"}
+{"item": "20261216-0900-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "18040955387886046", "at": "2026-12-16T08:36:25+00:00"}
