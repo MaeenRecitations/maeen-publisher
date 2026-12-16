@@ -11,7 +11,8 @@ If one platform cannot be read in a run, its last good numbers are kept and mark
 so the widget never shows a wrong zero.
 
 What "views" means on each platform:
-  Instagram  sum of "views" of every feed post and Reel (Instagram's own Views; Stories not included)
+  Instagram  account-level "views" (the dashboard figure, Stories included) added up in 29-day blocks;
+             if the sum of per-post views is higher, that is used
   Facebook   sum of the Page's daily "page_media_view" (Facebook's own Views for the Page) since it began
   YouTube    channel view count (all videos and Shorts)
   Threads    sum of "views" of every Threads post
@@ -72,7 +73,25 @@ def instagram():
                 total += int((d[0].get("values") or [{}])[0].get("value") or (d[0].get("total_value") or {}).get("value") or 0) if d else 0
             except Exception: failed += 1
     if n and failed > n // 2: raise RuntimeError(f"views missing on {failed} of {n} posts")
-    return {"followers": int(acc["followers_count"]), "views": total, "posts": int(acc.get("media_count") or n)}
+    # Instagram's own account Views (the dashboard figure: posts, Reels and Stories, all viewers).
+    # The API gives it for at most 30 days a call, so add up 29-day blocks back as far as Instagram keeps them.
+    acct, last30, until, empty = 0, None, NOW, 0
+    for _ in range(26):
+        since = until - timedelta(days=29)
+        try:
+            d = graph(f"{IG}/insights", metric="views", period="day", metric_type="total_value",
+                      since=int(since.timestamp()), until=int(until.timestamp())).get("data") or []
+        except Exception as e:
+            if last30 is None: errors["instagram_account_views"] = str(e)[:200]
+            break       # older than Instagram keeps
+        part = int((d[0].get("total_value") or {}).get("value") or 0) if d else 0
+        if last30 is None: last30 = part
+        acct += part
+        empty = empty + 1 if part == 0 else 0
+        if empty >= 2: break
+        until = since
+    return {"followers": int(acc["followers_count"]), "views": max(acct, total), "views_30d": last30,
+            "views_account": acct, "views_posts": total, "posts_no_views": failed, "posts": int(acc.get("media_count") or n)}
 
 
 def facebook():
