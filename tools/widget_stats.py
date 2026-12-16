@@ -123,10 +123,10 @@ def youtube():
     s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"})
     s.cookies.set("CONSENT", "YES+1", domain=".youtube.com"); s.cookies.set("SOCS", "CAI", domain=".youtube.com")
     html = s.get("https://www.youtube.com/@MaeenRecitations/about", timeout=60).text
-    subs = re.search(r'"(?:content|simpleText|text)":"([\d.,]+[KM]?) subscribers?"', html)
-    views = re.search(r'"viewCountText":"([\d,]+) views?"', html) or re.search(r'"(?:content|simpleText)":"([\d,]+) views?"', html)
+    subs = re.search(r'"subscriberCountText":"([\d.,]+\s?[KM]?)\W', html)
+    views = re.search(r'"viewCountText":"([\d,.\s  ]+)\W', html)
     if not subs or not views: raise RuntimeError("channels: " + why + " / public page: counts not found")
-    return {"followers": num(subs.group(1)), "views": int(views.group(1).replace(",", "")), "from": "public page"}
+    return {"followers": num(subs.group(1)), "views": int(re.sub(r"\D", "", views.group(1))), "from": "public page"}
 
 
 def threads():

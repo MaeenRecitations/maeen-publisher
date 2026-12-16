@@ -26,7 +26,7 @@ jobs:
           s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"})
           s.cookies.set("CONSENT", "YES+1", domain=".youtube.com"); s.cookies.set("SOCS", "CAI", domain=".youtube.com")
           h = s.get("https://www.youtube.com/@MaeenRecitations/about", timeout=60).text
-          print(len(h), re.findall(r'.{60}subscribers.{20}', h)[:3], re.findall(r'.{60}[0-9] views.{20}', h)[:3])
+          print(len(h), re.findall(r'.{60}subscribers.{20}', h)[:3], re.findall(r'viewCountText.{40}', h)[:2])
           PY
           cat stats.json.extra >> stats.json
           openssl rand -out k.bin 32
