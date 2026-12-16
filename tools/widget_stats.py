@@ -116,13 +116,17 @@ def youtube():
     if "items" in r and r["items"]:
         s = r["items"][0]["statistics"]
         return {"followers": int(s.get("subscriberCount", 0)), "views": int(s.get("viewCount", 0)), "videos": int(s.get("videoCount", 0))}
-    # the daily allowance is used up by uploads: YouTube Analytics has its own (it runs 2-3 days behind)
-    a = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params={
-        "ids": "channel==MINE", "startDate": "2020-01-01", "endDate": NOW.date().isoformat(),
-        "metrics": "views,subscribersGained,subscribersLost"}).json()
-    if not a.get("rows"): raise RuntimeError("channels: " + str((r.get("error") or {}).get("message", ""))[:150] + " / analytics: " + str(a.get("error", ""))[:150])
-    v, g, l = a["rows"][0]
-    return {"followers": int(g - l), "views": int(v), "late": True}
+    # The daily allowance is often used up by uploads. Then read the channel's public About page,
+    # which shows the same subscriber and view counts. (YouTube Analytics is NOT used: it runs 2-3 days
+    # behind and its gained-minus-lost count is far below the real subscriber number.)
+    why = str((r.get("error") or {}).get("message", ""))[:150]
+    s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"})
+    s.cookies.set("CONSENT", "YES+1", domain=".youtube.com"); s.cookies.set("SOCS", "CAI", domain=".youtube.com")
+    html = s.get("https://www.youtube.com/@MaeenRecitations/about", timeout=60).text
+    subs = re.search(r'"subscriberCountText":"([\d.,]+\s?[KM]?)\W', html)
+    views = re.search(r'"viewCountText":"([\d,.\s  ]+)\W', html)
+    if not subs or not views: raise RuntimeError("channels: " + why + " / public page: counts not found")
+    return {"followers": num(subs.group(1)), "views": int(re.sub(r"\D", "", views.group(1))), "from": "public page"}
 
 
 def threads():
