@@ -26,7 +26,7 @@ BOARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 B = {k.split(" |")[0]: k for k in BOARDS}   # short English name -> full board name
 
 TG_FOOTER = "🤍 مَعِين | Ma'een\n▶️ youtube.com/@MaeenRecitations\n📸 instagram.com/maeenrecitations"
-TG_MORE = "⬇️ التتمة في الرد أدناه · continued below"
+TG_MORE = "⬇️ التتمة في الرد أدناه\ncontinued below"
 CTA = re.compile(r"@maeenrecitations|link in bio|in bio\)|قصتك|your story|Ameen”|«آمين»|^➕|^🎧|"
                  r"[Ff]ollow Ma'een|تابع|^Islamic quotes ·|#\w", re.M)
 NIGHT = range(0, 7)   # Bahrain hours when Telegram posts go out silently (no notification sound)
