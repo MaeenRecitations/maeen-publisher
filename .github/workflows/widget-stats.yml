@@ -1,0 +1,38 @@
+# Followers and total views for Abdullatif's phone widget (read only on Meta, YouTube, Threads, Telegram).
+# Every hour it saves ONE small file, stats.json (totals only, nothing per post), on the branch
+# "widget-stats" (not main, so the posting side is not touched). The widget reads
+# https://raw.githubusercontent.com/MaeenRecitations/maeen-publisher/widget-stats/stats.json
+# The branch keeps a single commit (it is replaced each hour), so the repo does not grow.
+name: Ma'een widget stats
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+concurrency: widget-stats
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { sparse-checkout: tools }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests google-auth
+      - name: Last saved file
+        run: git fetch -q --depth=1 origin widget-stats && git show FETCH_HEAD:stats.json > prev.json || echo "{}" > prev.json
+      - name: Collect
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python3 tools/widget_stats.py stats.json prev.json
+      - name: Save on branch widget-stats
+        run: |
+          git config user.name "maeen-publisher"; git config user.email "actions@users.noreply.github.com"
+          export GIT_INDEX_FILE=$RUNNER_TEMP/idx; rm -f $GIT_INDEX_FILE; git read-tree --empty
+          git update-index --add --cacheinfo 100644,$(git hash-object -w stats.json),stats.json
+          C=$(git commit-tree $(git write-tree) -m "widget stats $(date -u +%FT%TZ)")
+          git push -q -f origin $C:refs/heads/widget-stats
