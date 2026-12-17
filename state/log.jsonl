@@ -1226,3 +1226,4 @@
 {"item": "bookquote-2026-12-17", "platform": "facebook", "result": "posted", "post_id": "1108636595540995", "at": "2026-12-17T07:31:35+00:00"}
 {"item": "bookquote-2026-12-17", "platform": "telegram", "result": "posted", "post_id": "267", "at": "2026-12-17T07:31:39+00:00"}
 {"item": "bookquote-2026-12-17", "platform": "threads", "result": "posted", "post_id": "17898302445435732", "at": "2026-12-17T07:32:20+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-17T07:56:29+00:00"}
