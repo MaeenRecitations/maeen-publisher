@@ -1265,3 +1265,8 @@
 {"item": "ad-ruqyah-20261216", "platform": "telegram", "result": "held", "why": ["caption_tg too long (1078)"], "at": "2026-12-17T14:01:43+00:00"}
 {"item": "ad-ruqyah-20261216", "platform": "threads", "result": "posted", "post_id": "18136545019775628", "at": "2026-12-17T14:04:22+00:00"}
 {"item": "ad-ruqyah-20261216", "platform": "instagram-story", "result": "posted", "post_id": "18138648319740052", "at": "2026-12-17T14:05:17+00:00"}
+{"item": "bookquote2-2026-12-17", "platform": "instagram", "result": "first-comment", "comment_id": "18137557048775657", "at": "2026-12-17T14:31:34+00:00"}
+{"item": "bookquote2-2026-12-17", "platform": "instagram", "result": "posted", "post_id": "18040454510913924", "at": "2026-12-17T14:31:34+00:00"}
+{"item": "bookquote2-2026-12-17", "platform": "facebook", "result": "posted", "post_id": "1827493161862746", "at": "2026-12-17T14:31:42+00:00"}
+{"item": "bookquote2-2026-12-17", "platform": "telegram", "result": "posted", "post_id": "284", "at": "2026-12-17T14:31:48+00:00"}
+{"item": "bookquote2-2026-12-17", "platform": "threads", "result": "posted", "post_id": "18187419082429364", "at": "2026-12-17T14:32:32+00:00"}
