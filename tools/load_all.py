@@ -112,6 +112,10 @@ def tasbeeh():
             enc = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart']
             # end card v2 on every post (person 12 Dec 9:07 PM): gated tasbeeh + 3.1 s card tail (tasend.py, gate PASS 12 Dec)
             subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tasend.py'), src, out], check=True)
+            if 'teal-jade' in n or 'aqua-teal' in n:   # these two looks carry navy in their dark corners (gate 17 Dec): de-navy LUT, audio copied
+                cube = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'endcard/denavy4.cube'); tmp = out + '.dn.mp4'
+                subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', out, '-map', '0', '-vf', f'lut3d={cube},colorbalance=rs=0.03:gs=0.01:bs=-0.03,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', tmp], check=True)
+                os.replace(tmp, out)
             for k, (ss, t) in enumerate(((0, 42), (42, 42), (84, 50)), 1):   # Stories cut from the carded file: part 3 ends on the card
                 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(ss), '-i', out, '-t', str(t), *enc, os.path.join(MEDIA, f'tasbeeh/story/{n}-{k}.mp4')], check=True)
         T = tpl[p['dhikr']]; key = f"tasbeeh-{p['dhikr']}-{p['date'].replace('-', '')}"
