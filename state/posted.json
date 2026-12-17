@@ -721,7 +721,12 @@
   "dec-duaa-156:facebook": "1622956990891709",
   "dec-duaa-156:telegram": "282",
   "dec-duaa-156:threads": "17895946221453559",
-  "20261217-2230-maghrib-story:instagram-story": "18114911321307105"
+  "20261217-2230-maghrib-story:instagram-story": "18114911321307105",
+  "ad-ruqyah-20261216:instagram": "17972240655229097",
+  "ad-ruqyah-20261216:facebook": "1465610662221093",
+  "ad-ruqyah-20261216:telegram": "held",
+  "ad-ruqyah-20261216:threads": "18136545019775628",
+  "ad-ruqyah-20261216:instagram-story": "18138648319740052"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -890,7 +895,8 @@
   "abshir-2": "abshir-20261217-1730",
   "ad-manufactured-self-trailer": "ad-manufactured-self-20261217",
   "names-v2-18": "20261218-1200-v2",
-  "dec-ddc8d648dfdc": "dec-duaa-156"
+  "dec-ddc8d648dfdc": "dec-duaa-156",
+  "ad-ruqyah-announce-v8": "ad-ruqyah-20261216"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
@@ -1349,6 +1355,7 @@
   "verse-2027-02-06-2300::held-by-gate": "2026-12-17T02:04:32.641388+00:00",
   "verse-2027-02-07-1300::held-by-gate": "2026-12-17T02:04:32.641388+00:00",
   "verse-2027-02-07-2300::held-by-gate": "2026-12-17T02:04:32.641388+00:00",
-  "youtube:telegram:error:2026-12-17": "2026-12-17T04:42:53.970397+00:00"
+  "youtube:telegram:error:2026-12-17": "2026-12-17T04:42:53.970397+00:00",
+  "ad-ruqyah-20261216:telegram:held": "2026-12-17T14:05:17.348829+00:00"
  }
 }
