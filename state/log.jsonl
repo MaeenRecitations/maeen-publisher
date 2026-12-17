@@ -1221,3 +1221,8 @@
 {"item": "20261217-0900", "platform": "telegram", "result": "posted", "post_id": "266", "at": "2026-12-17T06:01:42+00:00"}
 {"item": "20261217-0900", "platform": "threads", "result": "posted", "post_id": "18118552835617674", "at": "2026-12-17T06:02:23+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-17T06:56:10+00:00"}
+{"item": "bookquote-2026-12-17", "platform": "instagram", "result": "first-comment", "comment_id": "18646739578020839", "at": "2026-12-17T07:31:28+00:00"}
+{"item": "bookquote-2026-12-17", "platform": "instagram", "result": "posted", "post_id": "18036406793884142", "at": "2026-12-17T07:31:28+00:00"}
+{"item": "bookquote-2026-12-17", "platform": "facebook", "result": "posted", "post_id": "1108636595540995", "at": "2026-12-17T07:31:35+00:00"}
+{"item": "bookquote-2026-12-17", "platform": "telegram", "result": "posted", "post_id": "267", "at": "2026-12-17T07:31:39+00:00"}
+{"item": "bookquote-2026-12-17", "platform": "threads", "result": "posted", "post_id": "17898302445435732", "at": "2026-12-17T07:32:20+00:00"}
