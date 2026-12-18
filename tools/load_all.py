@@ -228,6 +228,10 @@ if not DRY:
         subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f, '-map', '0', '-c:v', 'copy', '-af', f'highpass=f=120,volume={g:.1f}dB', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
         os.replace(tmp, f); _quiet += 1
     print(f'sound 0.2x: {_quiet} Reel files')
+    # AI-voice Reels (his ask 12 Dec "replace non-voice ASAP"; gate Stage B PASS 18 Dec): swapped in AFTER the sound step
+    import voiced; _d = json.load(open(sp)); _st = json.load(open(os.path.join(R, 'state/posted.json'))).get('done', {})
+    _sw, _si = voiced.apply(_d['items'], MEDIA, _st); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)
+    print(f'voiced: {len(_sw)} files swapped in, {len(_si)} left silent')
 # pre-post checks (same rules the poster applies) + every file present
 sys.path.insert(0, R); os.environ.setdefault('META_PAGE_TOKEN', 'x')
 import importlib; pub = importlib.import_module('publish')

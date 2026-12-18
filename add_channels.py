@@ -200,6 +200,7 @@ def wanted(it, plat):
     if "instagram" not in p and not (plat == "telegram" and "facebook" in p):
         return False   # feed posts only (Instagram, or the Facebook copy of a hand-scheduled Instagram post)
     if re.search(r"test|story|catch-up", it.get("slot", ""), re.I): return False
+    if plat == "telegram" and it["id"].endswith("-fb"): return False   # FB-time copy of a Note: Telegram already has the main post (no repeats)
     if plat == "pinterest" and it["kind"] == "carousel" and not 2 <= len(it["files"]) <= 5: return False
     return True
 
