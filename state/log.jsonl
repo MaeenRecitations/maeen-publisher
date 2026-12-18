@@ -1400,3 +1400,8 @@
 {"item": "moment-ayah-20261218", "platform": "telegram", "result": "posted", "post_id": "327,328,329", "at": "2026-12-18T18:30:54+00:00"}
 {"item": "moment-ayah-20261218", "platform": "threads", "result": "error", "why": "https://graph.threads.net/v1.0/40394501516860460/threads -> 400 {'message': 'Invalid parameter', 'code': 100, 'type': 'OAuthException', 'error_subcode': 4279004, 'is_transient': False, 'error_user_msg': 'The children with IDs 18106024064172325 are invalid, nonexistent, or expired.', 'error_user_title': 'Invalid Carousel Children', 'fbtrace_id': 'ASDuGchEK6vc9hkK6tWgDmD'}", "at": "2026-12-18T18:31:21+00:00"}
 {"item": "moment-ayah-20261218", "platform": "threads", "result": "posted", "post_id": "18120435917607574", "at": "2026-12-18T18:36:29+00:00"}
+{"item": "20261218-2230", "platform": "instagram", "result": "first-comment", "comment_id": "18079561244757989", "at": "2026-12-18T19:31:34+00:00"}
+{"item": "20261218-2230", "platform": "instagram", "result": "posted", "post_id": "17999116068065591", "at": "2026-12-18T19:31:34+00:00"}
+{"item": "20261218-2230", "platform": "facebook", "result": "posted", "post_id": "1887009545871590", "at": "2026-12-18T19:31:43+00:00"}
+{"item": "20261218-2230", "platform": "telegram", "result": "posted", "post_id": "330", "at": "2026-12-18T19:31:47+00:00"}
+{"item": "20261218-2230", "platform": "threads", "result": "posted", "post_id": "17876696214644949", "at": "2026-12-18T19:32:29+00:00"}
