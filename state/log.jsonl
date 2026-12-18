@@ -1333,3 +1333,8 @@
 {"item": "20261218-0900", "platform": "threads", "result": "posted", "post_id": "17932465008430725", "at": "2026-12-18T06:01:54+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-18T06:03:59+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-18T07:06:55+00:00"}
+{"item": "bookquote-2026-12-18", "platform": "instagram", "result": "first-comment", "comment_id": "17869531896696062", "at": "2026-12-18T07:31:19+00:00"}
+{"item": "bookquote-2026-12-18", "platform": "instagram", "result": "posted", "post_id": "18134957192475051", "at": "2026-12-18T07:31:19+00:00"}
+{"item": "bookquote-2026-12-18", "platform": "facebook", "result": "posted", "post_id": "1036883082826052", "at": "2026-12-18T07:31:26+00:00"}
+{"item": "bookquote-2026-12-18", "platform": "telegram", "result": "posted", "post_id": "302", "at": "2026-12-18T07:31:29+00:00"}
+{"item": "bookquote-2026-12-18", "platform": "threads", "result": "posted", "post_id": "18477990412141981", "at": "2026-12-18T07:32:09+00:00"}
