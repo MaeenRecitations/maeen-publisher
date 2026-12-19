@@ -1,0 +1,25 @@
+{
+ "_note": "Gate hold 19 Dec: voiced files with a listen-check error (quality-gate/reports/voicelisten-2026-12-19). voiced.py never swaps these in; the silent gated file stays. Remove a line only after the remake passes Stage B.",
+ "files": [
+  "affirmations/aff-20270101-0030.mp4",
+  "affirmations/aff-20270125-0030.mp4",
+  "affirmations/aff-20270127-0030.mp4",
+  "affirmations/aff-20270201-0030.mp4",
+  "affirmations/aff-20270202-0730.mp4",
+  "affirmations/aff-20270203-0730.mp4",
+  "affirmations/aff-20270204-0730.mp4",
+  "tawassul-reel/2026-12-20-0630-m09.mp4",
+  "tawassul-reel/2026-12-22-0630-m11.mp4",
+  "tawassul-reel/2026-12-27-2330-n16.mp4",
+  "tawassul-reel/2026-12-31-0630-m20.mp4",
+  "tawassul-reel/2027-01-01-2330-n21.mp4",
+  "tawassul-reel/2027-01-03-0630-m23.mp4",
+  "tawassul-reel/2027-01-04-2330-n01.mp4",
+  "tawassul-reel/2027-01-06-0630-m03.mp4",
+  "tawassul-reel/2027-01-10-0630-m07.mp4",
+  "tawassul-reel/2027-01-16-2330-n13.mp4",
+  "tawassul-reel/2027-01-26-2330-n23.mp4",
+  "tawassul-reel/2027-02-02-2330-n30.mp4",
+  "tawassul-reel/2027-02-03-0630-m31.mp4"
+ ]
+}
