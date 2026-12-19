@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-19T13:47:34Z",
+ "followers": 1096,
+ "views": 143173,
+ "platforms": [
+  {
+   "followers": 644,
+   "views": 75473,
+   "views_30d": 75473,
+   "views_account": 75473,
+   "views_posts": 53053,
+   "posts_no_views": 0,
+   "posts": 401,
+   "id": "instagram",
+   "name": "Instagram",
+   "at": "2026-12-19T13:47:34+00:00"
+  },
+  {
+   "followers": 51,
+   "views": 27200,
+   "id": "facebook",
+   "name": "Facebook",
+   "at": "2026-12-19T13:47:34+00:00"
+  },
+  {
+   "followers": 344,
+   "views": 38221,
+   "videos": 275,
+   "id": "youtube",
+   "name": "YouTube",
+   "at": "2026-12-19T13:47:34+00:00"
+  },
+  {
+   "followers": 46,
+   "views": 777,
+   "posts": 229,
+   "id": "telegram",
+   "name": "Telegram",
+   "at": "2026-12-19T13:47:34+00:00"
+  },
+  {
+   "followers": 11,
+   "views": 1502,
+   "posts": 133,
+   "id": "threads",
+   "name": "Threads",
+   "at": "2026-12-19T13:47:34+00:00"
+  }
+ ],
+ "history": [
+  {
+   "d": "2026-12-16",
+   "f": 1063,
+   "v": 122226
+  },
+  {
+   "d": "2026-12-17",
+   "f": 1071,
+   "v": 130204
+  },
+  {
+   "d": "2026-12-18",
+   "f": 1095,
+   "v": 139122
+  },
+  {
+   "d": "2026-12-19",
+   "f": 1096,
+   "v": 143173
+  }
+ ],
+ "errors": {}
+}
