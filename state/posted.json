@@ -1415,7 +1415,7 @@
   "9B7aUkyV91Y": "skip-other",
   "rSANptTzgrU": "skip-other"
  },
- "yt_error_at": "2026-12-18T07:06:55.204843+00:00",
+ "yt_error_at": "2026-12-19T05:12:05.582237+00:00",
  "alerted": {
   "youtube:telegram:error:2026-12-12": "2026-12-12T04:36:20.415330+00:00",
   "20261212-2230:instagram-story:error": "2026-12-12T19:33:36.563259+00:00",
@@ -1545,6 +1545,7 @@
   "ad-manufactured-self-clip2-20261217::held-by-gate": "2026-12-17T17:09:33.589927+00:00",
   "youtube:telegram:error:2026-12-18": "2026-12-18T06:03:59.135254+00:00",
   "20261218-1500-v2:threads:error": "2026-12-18T09:02:54.821041+00:00",
-  "moment-ayah-20261218:threads:error": "2026-12-18T18:31:21.837840+00:00"
+  "moment-ayah-20261218:threads:error": "2026-12-18T18:31:21.837840+00:00",
+  "youtube:telegram:error:2026-12-19": "2026-12-19T05:12:05.582974+00:00"
  }
 }
