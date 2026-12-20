@@ -1586,3 +1586,4 @@
 {"item": "dec-duaa-158", "platform": "threads", "result": "posted", "post_id": "18199813870394171", "at": "2026-12-20T13:05:52+00:00"}
 {"item": "yt-Zmm3ZU7BT4k", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 380, "at": "2026-12-20T13:09:14+00:00"}
 {"item": "20261220-2230-maghrib-story", "platform": "instagram-story", "result": "posted", "post_id": "18123243443003528", "at": "2026-12-20T13:50:55+00:00"}
+{"item": "ad-ruqyah-20261216-tg", "platform": "telegram", "result": "held", "why": ["file missing: ads/ruqyah-announce-v8.mp4"], "at": "2026-12-20T14:00:21+00:00"}
