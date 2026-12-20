@@ -125,6 +125,25 @@ def tasbeeh():
         add(dict(it, id=iid + '-story', slot='Tasbeeh counter story (3 parts, Stories max 60 s)', kind='carousel', platforms=[],
                  story_after_minutes=0, content_key=key + '-story', files=[f'tasbeeh/story/{n}-{k}.mp4' for k in (1, 2, 3, 3)]))
 
+    # tasbeeh v2 (person approved 20 Dec 2026): 16 unique looks, every 3rd day 22 Dec-5 Feb. Files in
+    # tasbeeh-counter/v2/final/ already carry the v2 end card and gated sound: byte copy, Stories cut like v1.
+    V = f'{I}/tasbeeh-counter/v2/'
+    for p in (json.load(open(V + 'plan.json')) if os.path.exists(V + 'plan.json') else []):
+        iid = 'tasbeeh-' + p['date']
+        if not (a <= p['date'] <= b) or iid in have: continue
+        n = p['name']; src = V + 'final/' + n + '.mp4'; assert os.path.exists(src), n
+        if not DRY:
+            os.makedirs(os.path.join(MEDIA, 'tasbeeh/v2/story'), exist_ok=True); out = os.path.join(MEDIA, f'tasbeeh/v2/{n}.mp4'); shutil.copyfile(src, out)
+            enc = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart']
+            for k, (ss, t) in enumerate(((0, 42), (42, 42), (84, 50)), 1):
+                subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(ss), '-i', out, '-t', str(t), *enc, os.path.join(MEDIA, f'tasbeeh/v2/story/{n}-{k}.mp4')], check=True)
+        key = f"tasbeeh-{p['dhikr']}-{p['date'].replace('-', '')}"
+        it = dict(id=iid, when=f"{p['date']}T{p['time']}:00+03:00", slot='Tasbeeh counter (every 3rd day, v2)', kind='reel', files=[f'tasbeeh/v2/{n}.mp4'],
+                  content_key=key, platforms=['instagram', 'facebook'], **p['text'])
+        add(it)
+        add(dict(it, id=iid + '-story', slot='Tasbeeh counter story (3 parts, Stories max 60 s)', kind='carousel', platforms=[],
+                 story_after_minutes=0, content_key=key + '-story', files=[f'tasbeeh/v2/story/{n}-{k}.mp4' for k in (1, 2, 3, 3)]))
+
 # ---------- affirmations (captions from affirmations/kit/load.py) ----------
 def affirmations():
     A = f'{I}/affirmations/'
