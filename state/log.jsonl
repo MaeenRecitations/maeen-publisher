@@ -1538,3 +1538,8 @@
 {"item": "bookquote-2026-12-20", "platform": "threads", "result": "posted", "post_id": "18130677769901382", "at": "2026-12-20T07:32:12+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-20T07:42:41+00:00"}
 {"item": "fix-140-dec20-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "17977242948196580", "at": "2026-12-20T08:36:41+00:00"}
+{"item": "20261220-1200-v2", "platform": "instagram", "result": "first-comment", "comment_id": "17961132474341792", "at": "2026-12-20T09:01:29+00:00"}
+{"item": "20261220-1200-v2", "platform": "instagram", "result": "posted", "post_id": "18104483927539864", "at": "2026-12-20T09:01:29+00:00"}
+{"item": "20261220-1200-v2", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122114939205560793", "at": "2026-12-20T09:01:39+00:00"}
+{"item": "20261220-1200-v2", "platform": "threads", "result": "posted", "post_id": "18205717513380410", "at": "2026-12-20T09:03:20+00:00"}
+{"item": "20261220-1200-v2", "platform": "telegram", "result": "posted", "post_id": "366,367,368,369,370", "at": "2026-12-20T09:03:22+00:00"}
