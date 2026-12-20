@@ -1530,3 +1530,4 @@
 {"item": "fix-140-dec20", "platform": "facebook", "result": "posted", "post_id": "1421439533282432", "at": "2026-12-20T06:02:07+00:00"}
 {"item": "fix-140-dec20", "platform": "telegram", "result": "posted", "post_id": "364", "at": "2026-12-20T06:02:11+00:00"}
 {"item": "fix-140-dec20", "platform": "threads", "result": "posted", "post_id": "18131439763671738", "at": "2026-12-20T06:03:58+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-20T06:42:05+00:00"}
