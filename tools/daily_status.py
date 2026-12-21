@@ -7,6 +7,10 @@ state/youtube-status.json, then sends one plain message via the alert bot.
 
   python3 tools/daily_status.py [--print]     (--print: show the message, send nothing)
 
+state/gate.json (written by the quality gate, his tick 21 Dec 2026): {"items": {"<item id>": {"files": {"<media path>":
+  "<sha256>"}, "stage": "B", "passed": "<ISO time>", "report": "<project-files path>"}}}. The message counts items due
+  in the next 48 hours whose files have no recorded pass.
+
 state/youtube-status.json (written by the YouTube side), all fields optional:
   {"updated": "2026-12-11T20:00:00+03:00", "surahs_public": 72, "surahs_total": 114,
    "captions_done": 70, "quota_used": 6400, "quota_total": 10000, "note": "..."}
@@ -69,6 +73,14 @@ def message(now=None):
                          + (f" (+{extra[p]} extra: re-sends or YouTube links)" if extra[p] else ""))
     if not any(due.values()): lines.append("• nothing was scheduled")
     lines += ["", "Missed or held yesterday:"] + ([f"• {l}" for l in lost[:10]] or ["• none"])
+
+    # gate ledger (his tick 21 Dec 2026): every pass is recorded in state/gate.json by the quality gate
+    ledger = load("state/gate.json", {}).get("items", {})
+    soon = [it for it in items if now <= bh(it["when"]) < now + timedelta(hours=48) and not it["id"].endswith("-tg")
+            and it.get("gate") != "hold" and any(p in NAMES for p in it.get("platforms", []))]
+    unpassed = [it for it in soon if not (ledger.get(it["id"]) and set(ledger[it["id"]].get("files", {})) >= set(it.get("files", [])))]
+    lines.append(f"Due in the next 48 hours with no recorded gate pass: {len(unpassed)} of {len(soon)}"
+                 + (" (first: " + ", ".join(f"{bh(u['when']):%-d %b %-I:%M %p} {u.get('slot', u['id'])}" for u in unpassed[:3]) + ")" if unpassed else ""))
 
     holds = [it for it in items if it.get("gate") == "hold" and bh(it["when"]) >= now]
     lines.append(f"On hold by the quality gate: {len(holds)}" + (" (next: " + ", ".join(f"{bh(h['when']):%-d %b %-I:%M %p}" for h in holds[:3]) + ")" if holds else ""))
