@@ -1,6 +1,7 @@
 {
  "_note": "Gate hold 19 Dec: voiced files with a listen-check error (quality-gate/reports/voicelisten-2026-12-19). voiced.py never swaps these in; the silent gated file stays. Remove a line only after the remake passes Stage B.",
  "files": [
+  "affirmations/aff-20261225-0730.mp4",
   "affirmations/aff-20270101-0030.mp4",
   "affirmations/aff-20270125-0030.mp4",
   "affirmations/aff-20270127-0030.mp4",
