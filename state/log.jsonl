@@ -1662,3 +1662,4 @@
 {"item": "bookquote-2026-12-21", "platform": "threads", "result": "posted", "post_id": "18154689229566109", "at": "2026-12-21T07:32:54+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-21T07:58:10+00:00"}
 {"item": "yt-tRL_aVgi4c0", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 401, "at": "2026-12-21T08:00:31+00:00"}
+{"item": "20261221-0900-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "18084069287423721", "at": "2026-12-21T08:38:07+00:00"}
