@@ -1,6 +1,22 @@
 {
  "_note": "Quality gate ledger (his tick 21 Dec 2026). Written only by the gate via quality-gate/tools/ledger.py. One entry per item id: files with sha256, stage, passed time, report path.",
  "items": {
+  "20261221-2030": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "m2-motion/m2reel-251.mp4": "streams:8ef51dc422cf8d9e72c37e16de4cd49997a8e9da7bf32e5c54283b03d8de59ab"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "20261222-2230": {
    "checks": [
     "clearance2",
@@ -32,6 +48,22 @@
     "strangers/fys04.mp4": "streams:53cac90c8caefb7cdcf0081e0da868e5e228213989b56748eb714020bb07bba6"
    },
    "passed": "2026-12-21T13:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "20261223-1830": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "m2-motion/m2reel-319.mp4": "streams:3dce5fb4a997dcccd2dc237616052fae981be4181ca12ed3cff7e560a66c4c3e"
+   },
+   "passed": "2026-12-21T14:10+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
@@ -463,6 +495,54 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "aff-20261223-0030": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "affirmations/aff-20261223-0030.mp4": "streams:082e0bf443ad797a0e660d0c3eddfd894cbc16e5e3a4eed2e40ff1f046bb59f7"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "aff-20261223-0030-fb": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "affirmations/aff-20261223-0030.mp4": "streams:082e0bf443ad797a0e660d0c3eddfd894cbc16e5e3a4eed2e40ff1f046bb59f7"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "aff-20261223-0030-isha-story": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "affirmations/aff-20261223-0030.mp4": "streams:082e0bf443ad797a0e660d0c3eddfd894cbc16e5e3a4eed2e40ff1f046bb59f7"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "aff-20261223-0730": {
    "checks": [
     "clearance2",
@@ -599,6 +679,54 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "dec-duaa-122": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "dec-reels/reel-duaa-122.mp4": "streams:0d2ef2921fa259950690ddede36e117a259af6cc7bc2e29eb78be6f8d9ace769"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "dec-duaa-159": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "dec-reels/reel-duaa-159.mp4": "streams:d9463ddb877fa7e0919996565db4601cc7aa1d7ed94bd0a3ac2692766145e124"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "dec-reel-123": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "fb-dec/reel-123.mp4": "streams:67ebb4ed0e032ba2460932fd5ad675eafe803689827b43325bfbc390440852b7"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "dec-reel-143": {
    "checks": [
     "textlint",
@@ -680,6 +808,70 @@
     "tawassul-reel/2026-12-22-0630-m11.mp4": "streams:a178f1b7b1896ea5f482416cbdf74ad0df704d7df216f73126bc2ef88d9a8730"
    },
    "passed": "2026-12-21T10:59+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "tawassul-2026-12-22-N11": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "tawassul-reel/2026-12-22-2330-n11.mp4": "streams:f6fced140867971a38e6df271be655c8564e60c0ed308a2e2cdf2aeb79947beb"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "tawassul-2026-12-23-M12": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "tawassul-reel/2026-12-23-0630-m12.mp4": "streams:3a691a2fb5d79530739199be4488562ef86091b2d4b1d5375e48f09ea7006bca"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "tawassul-2026-12-23-M12-fajr-story": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "tawassul-reel/2026-12-23-0630-m12.mp4": "streams:3a691a2fb5d79530739199be4488562ef86091b2d4b1d5375e48f09ea7006bca"
+   },
+   "passed": "2026-12-21T14:10+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "tawassul-2026-12-23-N12": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "tawassul-reel/2026-12-23-2330-n12.mp4": "streams:c7b1a5973639a6a5fb256c24ee13d68a429fed9f61934b8e10f1a6cfaaadac2b"
+   },
+   "passed": "2026-12-21T14:10+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   }
