@@ -1,0 +1,4 @@
+{
+ "_note": "Quality gate ledger (his tick 21 Dec 2026). Written only by the gate via quality-gate/tools/ledger.py. One entry per item id: files with sha256, stage, passed time, report path.",
+ "items": {}
+}
