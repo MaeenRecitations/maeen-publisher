@@ -21,6 +21,8 @@ else:   # history is reset every Sunday: always start from the current tip
 B3 = ('claude/b3-v4-1796817958', 'sound/b3-v4/')
 UNCH = ('claude/sound-m3-unchanged-1796816648', 'sound/m3-unchanged-v4/')
 TR = f'{I}/tawassul-reel-build/gated/'   # gate-passed tawassul Reels (Stage B), named <date>-<hhmm>-<code>.mp4
+TR2 = f'{I}/tawassul-reel-build/gated2/'   # 21 Dec re-layout (two-screen, lh 2.2; his 9 AM screenshot ask): wins over gated/ where present
+def trsrc(name): return TR2 + name if os.path.exists(TR2 + name) else TR + name
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
 BQR = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/bookquote-reel')   # gate-passed book quote Reels (Stage B 12 Dec), bookquote-reel/<date>-2pm|5pm.mp4
 _bq = []
@@ -90,11 +92,11 @@ def m3():
         if it.get('slot') in ('Tawassul morning', 'Tawassul late night'):   # nature glass tawassul Reel replaces the carousel once gated (person OK 12 Dec)
             m = re.search(r'(\d{4})-tawassul-([mn]\d+)', it['files'][0])
             r = m and f"{it['when'][:10]}-{m.group(1)}-{m.group(2)}"
-            if r and os.path.exists(TR + r + '.mp4'):
+            if r and os.path.exists(trsrc(r + '.mp4')):
                 it['files'] = [f'tawassul-reel/{r}.mp4']; it['kind'] = 'reel'; it.pop('alt', None)
         bq = bqreel(it, '2pm') if it.get('slot') == 'Book quote' else None
         for f in it['files']:
-            if not DRY: put(bq if bq else TR + os.path.basename(f) if f.startswith('tawassul-reel/') else src(f), f)
+            if not DRY: put(bq if bq else trsrc(os.path.basename(f)) if f.startswith('tawassul-reel/') else src(f), f)
         add(it)
 
 # ---------- tasbeeh (from tasbeeh-counter/beads-v1/load.py) ----------
