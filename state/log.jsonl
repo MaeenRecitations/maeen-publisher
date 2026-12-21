@@ -1663,3 +1663,8 @@
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-21T07:58:10+00:00"}
 {"item": "yt-tRL_aVgi4c0", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 401, "at": "2026-12-21T08:00:31+00:00"}
 {"item": "20261221-0900-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "18084069287423721", "at": "2026-12-21T08:38:07+00:00"}
+{"item": "20261221-1200-v2", "platform": "instagram", "result": "first-comment", "comment_id": "17956468059345899", "at": "2026-12-21T09:01:03+00:00"}
+{"item": "20261221-1200-v2", "platform": "instagram", "result": "posted", "post_id": "18404362009160177", "at": "2026-12-21T09:01:03+00:00"}
+{"item": "20261221-1200-v2", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122115280833560793", "at": "2026-12-21T09:01:15+00:00"}
+{"item": "20261221-1200-v2", "platform": "threads", "result": "posted", "post_id": "18136816111846846", "at": "2026-12-21T09:03:05+00:00"}
+{"item": "20261221-1200-v2", "platform": "telegram", "result": "posted", "post_id": "402,403,404,405,406", "at": "2026-12-21T09:03:08+00:00"}
