@@ -257,14 +257,19 @@ def th_post(it, tok, uid):
     500 characters (threads_more) follows as replies under the post, in order."""
     files = it.get("files") or [it["threads_file"]]
     extra = {"text": it["threads_text"], "topic_tag": it.get("threads_topic", "Islam")}
+    def mk(**a):   # parent container; ai_label -> Threads "AI info" label (is_made_with_ai, parent only); refused -> post without + log
+        if it.get("ai_label"):
+            try: return call("POST", f"{T}/{uid}/threads", is_made_with_ai="true", **a)["id"]
+            except Exception as e: log(item=it["id"], platform="threads", result="ai-label-refused", why=str(e)[:300])
+        return call("POST", f"{T}/{uid}/threads", **a)["id"]
     if it.get("kind") == "carousel" and len(files) >= 2:
         kids = []
         for f in files[:20]:
             k = call("POST", f"{T}/{uid}/threads", **th_media(f, tok, carousel=True))["id"]
             th_wait(k, tok); kids.append(k)
-        c = call("POST", f"{T}/{uid}/threads", media_type="CAROUSEL", children=",".join(kids), access_token=tok, **extra)["id"]
+        c = mk(media_type="CAROUSEL", children=",".join(kids), access_token=tok, **extra)
     else:
-        c = call("POST", f"{T}/{uid}/threads", **th_media(files[0], tok), **extra)["id"]
+        c = mk(**th_media(files[0], tok), **extra)
     th_wait(c, tok)
     pid = parent = th_publish(c, tok, uid)
     for i, t in enumerate(it.get("threads_more", [])):   # the post is live: never retry it, only the replies
