@@ -22,6 +22,16 @@ B3 = ('claude/b3-v4-1796817958', 'sound/b3-v4/')
 UNCH = ('claude/sound-m3-unchanged-1796816648', 'sound/m3-unchanged-v4/')
 TR = f'{I}/tawassul-reel-build/gated/'   # gate-passed tawassul Reels (Stage B), named <date>-<hhmm>-<code>.mp4
 TR2 = f'{I}/tawassul-reel-build/gated2/'   # 21 Dec re-layout (two-screen, lh 2.2; his 9 AM screenshot ask): wins over gated/ where present
+SWAP = '/mnt/project-files/quality-gate/swap-2026-12-21/'   # gate re-layout builds (his card 21 Dec "Rebuild all of them"); gate can't push staging branches
+def gated_swap(kind, iid, fallback):
+    """Use the gate's fixed build for this id if the ledger (state/gate.json) records a Stage B pass for it; else the staging file."""
+    f = f'{SWAP}{kind}/{iid}.mp4'
+    try: ok = json.load(open(os.path.join(R, 'state/gate.json')))['items'].get(iid, {}).get('stage') == 'B'
+    except Exception: ok = False
+    if os.path.exists(f):
+        if ok: return f
+        print(f'{kind}: fixed build for {iid} has no ledger pass yet, using staging')
+    return fallback
 def trsrc(name): return TR2 + name if os.path.exists(TR2 + name) else TR + name
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
 BQR = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/bookquote-reel')   # gate-passed book quote Reels (Stage B 12 Dec), bookquote-reel/<date>-2pm|5pm.mp4
@@ -170,7 +180,7 @@ def affirmations():
         r = subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', AFF[1], AFF[0], tmp], capture_output=True)
         if r.returncode: print('affirmations: staging branch not available yet, skipped'); return
     for p in todo:
-        f = f"{tmp}/{AFF[2]}{p['id']}.mp4"
+        f = gated_swap('affirmations', p['id'], f"{tmp}/{AFF[2]}{p['id']}.mp4")   # voiced copies still come later from voiced.py
         if not os.path.exists(f): print('affirmations: missing', p['id']); continue
         if not DRY: put(f, f"affirmations/{p['id']}.mp4")
         i = S[p['n']]
@@ -193,7 +203,7 @@ def abshir():
         r = subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', ABS[1], ABS[0], tmp], capture_output=True)
         if r.returncode: print('abshir: staging branch not available, skipped'); return
     for p in todo:
-        f = f"{tmp}/abshir/{p['id']}.mp4"
+        f = gated_swap('abshir', p['id'], f"{tmp}/abshir/{p['id']}.mp4")
         if not os.path.exists(f): print('abshir: missing', p['id']); continue
         if not DRY: put(f, f"abshir/{p['id']}.mp4")
         c = C[p['id']]; assert c['when'][:16] == f"{p['date']}T{p['time']}", p['id']
