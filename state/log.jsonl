@@ -1751,3 +1751,14 @@
 {"item": "aff-20261222-0730", "platform": "telegram", "result": "posted", "post_id": "429", "at": "2026-12-22T04:31:38+00:00"}
 {"item": "aff-20261222-0730", "platform": "threads", "result": "posted", "post_id": "18044833196894424", "at": "2026-12-22T04:32:43+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-22T04:38:58+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-22T05:39:19+00:00"}
+{"item": "dec-reel-143", "platform": "facebook", "result": "posted", "post_id": "1933287154602375", "at": "2026-12-22T06:00:59+00:00"}
+{"item": "dec-reel-143", "platform": "telegram", "result": "posted", "post_id": "430", "at": "2026-12-22T06:01:02+00:00"}
+{"item": "dec-reel-143", "platform": "threads", "result": "posted", "post_id": "18114687223899490", "at": "2026-12-22T06:01:48+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-22T06:40:59+00:00"}
+{"item": "yt-Sl8DJWoXbkU", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 431, "at": "2026-12-22T07:08:48+00:00"}
+{"item": "bookquote-2026-12-22", "platform": "instagram", "result": "first-comment", "comment_id": "18121842854175591", "at": "2026-12-22T07:31:42+00:00"}
+{"item": "bookquote-2026-12-22", "platform": "instagram", "result": "posted", "post_id": "18081944987749355", "at": "2026-12-22T07:31:42+00:00"}
+{"item": "bookquote-2026-12-22", "platform": "facebook", "result": "posted", "post_id": "2039614373621552", "at": "2026-12-22T07:31:50+00:00"}
+{"item": "bookquote-2026-12-22", "platform": "telegram", "result": "posted", "post_id": "432", "at": "2026-12-22T07:31:54+00:00"}
+{"item": "bookquote-2026-12-22", "platform": "threads", "result": "posted", "post_id": "18116345411615631", "at": "2026-12-22T07:32:38+00:00"}

@@ -17,7 +17,7 @@ HOLD = set(json.load(open(HOLD_F))['files']) if os.path.exists(HOLD_F) else set(
 
 def voiced_src(rel):
     if rel in HOLD: return None
-    if rel.startswith('tawassul-reel/'): p = V + 'tawassul/' + os.path.basename(rel)
+    if rel.startswith('tawassul-reel/'): p = V + 'tawassul2/' + os.path.basename(rel)   # two-screen layout only (gate 22 Dec); tawassul/ = old tight-line layout, never load
     else: return None   # person 22 Dec 7:36 AM: voice only on duaa and adhkar Reels; Notes (affirmations) are never voiced
     return p if os.path.exists(p) else None
 
