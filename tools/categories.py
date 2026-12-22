@@ -1,4 +1,5 @@
-"""The one table of Ma'een post categories, and whether the AI voice may read them (his list, 22 Dec 2026 7:42 AM Bahrain).
+"""The one table of Ma'een post categories, and whether the AI voice may read them (categories: his list, 22 Dec 2026
+7:42 AM Bahrain; voice: his card, 22 Dec 10:41 AM, "Test on tawassul only" until he decides on 2-3 January).
 Slot names say WHEN a post goes out; the category says WHAT it is. load_all, retime and stories depend on the slot
 names, so the category is worked out from the item and never stored in the slot.
   python3 tools/categories.py schedule.json [--from ISO_TIME]     counts per category, exits 1 if a voiced item may not be voiced"""
@@ -8,9 +9,9 @@ from datetime import datetime, timedelta, timezone
 # key: (Arabic name, English name, AI voice allowed). VOICE rule: Quran text is never read by the AI voice.
 CATS = {
     'tawassul':     ('توسّل', 'Tawassul', True),
-    'adhkar':       ('أذكار', 'Adhkar', True),
-    'duaa-sunnah':  ('دعاء من السنة', 'Duaa from the Sunnah', True),
-    'book':         ('من كتب أهل العلم', 'From the books of the scholars', True),
+    'adhkar':       ('أذكار', 'Adhkar', False),
+    'duaa-sunnah':  ('دعاء من السنة', 'Duaa from the Sunnah', False),
+    'book':         ('من كتب أهل العلم', 'From the books of the scholars', False),
     'duaa-quran':   ('دعاء من القرآن', 'Duaa from the Quran', False),
     'quran':        ('من القرآن الكريم', 'Verses and dhikr from the Quran', False),
     'hadith':       ('من السنة النبوية', 'Hadith', False),

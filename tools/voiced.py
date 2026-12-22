@@ -12,11 +12,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from categories import may_voice
 BH = timezone(timedelta(hours=3))
 
+PAUSED = True   # his card 22 Dec 10:41 AM: loaded voiced tawassul Reels post, no new ones go in until he decides on 2-3 January
+
 HOLD_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voiced_hold.json')
 HOLD = set(json.load(open(HOLD_F))['files']) if os.path.exists(HOLD_F) else set()
 
 def voiced_src(rel):
-    if rel in HOLD: return None
+    if PAUSED or rel in HOLD: return None
     if rel.startswith('tawassul-reel/'): p = V + 'tawassul2/' + os.path.basename(rel)   # two-screen layout only (gate 22 Dec); tawassul/ = old tight-line layout, never load
     else: return None   # person 22 Dec 7:36 AM: voice only on duaa and adhkar Reels; Notes (affirmations) are never voiced
     return p if os.path.exists(p) else None
