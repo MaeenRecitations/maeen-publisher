@@ -1746,3 +1746,7 @@
 {"item": "tawassul-2026-12-22-M11", "platform": "threads", "result": "posted", "post_id": "18085992494452427", "at": "2026-12-22T03:32:39+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-22T03:33:43+00:00"}
 {"item": "yt-xT1UOmMdULQ", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 428, "at": "2026-12-22T03:45:10+00:00"}
+{"item": "aff-20261222-0730", "platform": "instagram", "result": "first-comment", "comment_id": "17975998536200954", "at": "2026-12-22T04:31:35+00:00"}
+{"item": "aff-20261222-0730", "platform": "instagram", "result": "posted", "post_id": "18150969433594001", "at": "2026-12-22T04:31:35+00:00"}
+{"item": "aff-20261222-0730", "platform": "telegram", "result": "posted", "post_id": "429", "at": "2026-12-22T04:31:38+00:00"}
+{"item": "aff-20261222-0730", "platform": "threads", "result": "posted", "post_id": "18044833196894424", "at": "2026-12-22T04:32:43+00:00"}
