@@ -1843,3 +1843,4 @@
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T20:36:21+00:00"}
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T20:42:09+00:00"}
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T20:47:44+00:00"}
+{"item": "yt-uthkrFiQuAA", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 459, "at": "2026-12-22T20:48:49+00:00"}
