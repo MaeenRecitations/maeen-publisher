@@ -8,6 +8,8 @@ from datetime import datetime, timedelta, timezone
 
 V = '/mnt/project-files/ai-voice/voiced-reels/'
 LINE = 'صَوْتُ السَّرْدِ مَصْنُوعٌ بِأَدَوَاتِ الذَّكَاءِ الِاصْطِنَاعِيِّ.\nNarration voice made with AI tools.'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from categories import may_voice
 BH = timezone(timedelta(hours=3))
 
 HOLD_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voiced_hold.json')
@@ -51,6 +53,7 @@ def apply(items, media, posted_keys=(), ids=None, now=None, write=True):
         if not src: continue
         first = min(datetime.fromisoformat(i['when']) for i in its)
         if ids and not any(i['id'] in ids for i in its): continue
+        if not all(may_voice(i) for i in its): silent.append(rel); continue   # his category list, 22 Dec
         if first < cut or any(i['id'] in posted_ids for i in its): silent.append(rel); continue
         dst = os.path.join(media, rel)
         if write:
@@ -67,6 +70,6 @@ if __name__ == '__main__':
     d = json.load(open(sp)); st = os.path.join(os.path.dirname(os.path.abspath(sp)), 'state/posted.json')
     pk = json.load(open(st)).get('done', {}) if os.path.exists(st) else {}
     sw, si = apply(d['items'], media, pk, ids, write=w)
-    print(f'voiced: {len(sw)} files swapped, {len(si)} left silent (inside 48 h or posted)')
+    print(f'voiced: {len(sw)} files swapped, {len(si)} left silent (inside 48 h, posted, or a category without voice)')
     for r in si: print('  silent', r)
     if w: json.dump(d, open(sp, 'w'), ensure_ascii=False, indent=1)
