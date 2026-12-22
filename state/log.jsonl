@@ -1853,3 +1853,4 @@
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T21:09:22+00:00"}
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T21:14:45+00:00"}
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T21:20:15+00:00"}
+{"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T21:25:39+00:00"}
