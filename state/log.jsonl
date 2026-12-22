@@ -1841,3 +1841,4 @@
 {"item": "tawassul-2026-12-22-N11", "platform": "telegram", "result": "posted", "post_id": "458", "at": "2026-12-22T20:33:10+00:00"}
 {"item": "tawassul-2026-12-22-N11", "platform": "threads", "result": "posted", "post_id": "18117032666351125", "at": "2026-12-22T20:34:46+00:00"}
 {"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T20:36:21+00:00"}
+{"item": "verse-2026-12-22-2300", "platform": "telegram", "result": "error", "why": "Telegram sendVideo -> 413 Request Entity Too Large", "at": "2026-12-22T20:42:09+00:00"}
