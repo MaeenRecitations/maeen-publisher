@@ -3058,6 +3058,38 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "fri-2026-12-25-reel": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "friday/friday-2026-12-25.mp4": "streams:31951cae37edd8630437cfc2c0e3057e9221ec9c2c3e80c42c05e36c918b66ca"
+   },
+   "passed": "2026-12-22T11:11+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "fri-2027-01-01-reel": {
+   "checks": [
+    "clearance2",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "friday/friday-2027-01-01.mp4": "streams:9f47a1cc85f5e171ff3f579b96372ba5673eaa3313bf6ba79b22c3d98c97d9b8"
+   },
+   "passed": "2026-12-22T11:11+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "tawassul-2026-12-21-N10": {
    "checks": [
     "clearance2",
