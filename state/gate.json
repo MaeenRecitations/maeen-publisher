@@ -912,9 +912,8 @@
   },
   "abshir-20261223-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -922,17 +921,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261223-1730.mp4": "streams:ad753e870cb7fb0f6a89ba4bafd3129670ebf01a7be624a54c13b82ea4dfed76"
+    "abshir/abshir-20261223-1730.mp4": "streams:fa810ff50edc7c9297d7dca120c9e26b73b943d0540c4546380a1565e9569fe1"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261224-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -940,17 +938,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261224-1730.mp4": "streams:4c41b5beec3bb2b1cde1df17b032946fb409d0625caea603688da8bcb9afc419"
+    "abshir/abshir-20261224-1730.mp4": "streams:f9d5e3c59df6b18d3a719f28953fee1d1593573d4986b98976e9e9d9d04defe6"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261225-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -958,17 +955,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261225-1730.mp4": "streams:9e53d49f3364af7c90caec203cd05889484671b2ede7aee003c5fb5acce62e76"
+    "abshir/abshir-20261225-1730.mp4": "streams:87f7cfc2a1b2d5e961479cd602fce5b84385c6dc847074638021b0201a04ddf1"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261226-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -976,17 +972,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261226-1730.mp4": "streams:0a378cc560dec0e4671ba1875115fd12d4e3ca0a5b2b61bcc8bdb4390c4457c1"
+    "abshir/abshir-20261226-1730.mp4": "streams:2362c64732f6dd9665c20c3b37caf9f1c9e61e388fe13434d778343778a21218"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261227-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -994,17 +989,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261227-1730.mp4": "streams:2157263a008265d90af3c81ce44cf307f7f55dc98c83789b3e72b7b67eb4f78b"
+    "abshir/abshir-20261227-1730.mp4": "streams:18162d1a300d3033ca0e0cc7e9e1e35c93148c780b9cbb4745fe10e97de1df4e"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261228-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1012,17 +1006,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261228-1730.mp4": "streams:4882edf46200a53644778986086d62cfa35100b87be7e2c7d6c502f533fcf483"
+    "abshir/abshir-20261228-1730.mp4": "streams:b9e72d40473794252b73b6d1732413de108416857b16ac5b6bd0df3b79ad8c97"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261229-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1030,15 +1023,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261229-1730.mp4": "streams:5704f6e795567b7510af58f519e4ac64f25d6d846107c24e09d0e107a0e6566a"
+    "abshir/abshir-20261229-1730.mp4": "streams:c1d8b9c6619bb86de415210a2d25a92e9e20ce1d5184771ad2dad9505385fe3a"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261230-1730": {
    "checks": [
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1046,15 +1040,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261230-1730.mp4": "streams:c3cd2bc813e640bec85d024c9dc20216cc5bf50077375ab71bb416307a16a31d"
+    "abshir/abshir-20261230-1730.mp4": "streams:68025c8a4948a60f72f003374a4c9ae483b30b623e719ef123417d7c5b4d81b4"
    },
-   "passed": "2026-12-22T07:53+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20261231-1730": {
    "checks": [
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1062,15 +1057,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261231-1730.mp4": "streams:9c44d1f903179411061d8535e552dea5aa2ec7842be2942ff795482d2ef4f37a"
+    "abshir/abshir-20261231-1730.mp4": "streams:2a3cd85de3ae01e6fba098528de7a03e12e2fe06d62139dcaddb4084876fd118"
    },
-   "passed": "2026-12-22T08:38+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20270101-1730": {
    "checks": [
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1078,15 +1074,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20270101-1730.mp4": "streams:04f3b8809347e5bd3313d25805220bec2cd70875c5acc2ae0d148e7279bdd247"
+    "abshir/abshir-20270101-1730.mp4": "streams:a66f9ad6f6cf675b9f139cc41e504902af561769297ff5809c409fb0c4a8e459"
    },
-   "passed": "2026-12-22T07:53+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20270102-1730": {
    "checks": [
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1094,15 +1091,16 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20270102-1730.mp4": "streams:36072f5601a49fbfcee5d0965d14807f3e7671ec400bb1339b30b4a7cf2693e8"
+    "abshir/abshir-20270102-1730.mp4": "streams:f08e6584795abf28234fa9c4fa3d7e0510fcfcb459ae8b43c5eb28bcb0021f34"
    },
-   "passed": "2026-12-22T07:53+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
   "abshir-20270103-1730": {
    "checks": [
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -1110,9 +1108,9 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20270103-1730.mp4": "streams:857a117a0f94dbc81c7dc17ffa2407c5eeac69f1dfaea176a4f1fc91db5841b6"
+    "abshir/abshir-20270103-1730.mp4": "streams:5b074aca2c7f924d215069524f9cb0db8fe53f1ffce1b1a4cb159d756e323119"
    },
-   "passed": "2026-12-22T07:53+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
@@ -1146,7 +1144,7 @@
    "files": {
     "abshir/abshir-20270105-1730.mp4": "streams:5b9840be7ad89c32808e3bc2fc4132e7843acd9d55dcc8c9f68a5061c5e62d47"
    },
-   "passed": "2026-12-22T12:41+03:00",
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
@@ -1163,7 +1161,41 @@
    "files": {
     "abshir/abshir-20270106-1730.mp4": "streams:8e2984588aa996934369456eb9f9267889039604839eb7b74571570414172958"
    },
-   "passed": "2026-12-22T12:41+03:00",
+   "passed": "2026-12-22T12:56+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "abshir-20270107-1730": {
+   "checks": [
+    "clearance2",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "abshir/abshir-20270107-1730.mp4": "streams:8bbb127d4aa4bd15b3e8685a915b575eae11429e8494127c019f783508b68274"
+   },
+   "passed": "2026-12-22T12:56+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "abshir-20270108-1730": {
+   "checks": [
+    "clearance2",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "abshir/abshir-20270108-1730.mp4": "streams:2011318696c292ce095579f1a25d8d834c69611e491bcd09fd90cee447208609"
+   },
+   "passed": "2026-12-22T12:56+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
