@@ -895,9 +895,8 @@
   },
   "abshir-20261222-1730": {
    "checks": [
-    "textlint",
-    "qurancheck",
     "clearance2",
+    "labelgap",
     "soundcheck",
     "smoothcheck",
     "endcard",
@@ -905,9 +904,9 @@
     "visualcheck"
    ],
    "files": {
-    "abshir/abshir-20261222-1730.mp4": "streams:e359b80a84851a4b777af9ee23eace09514f7afe4a72d2e05414902bc9b2c546"
+    "abshir/abshir-20261222-1730.mp4": "streams:e613d8108911c9240900386074102d8779e2a94009b7823e87af064acae7ea70"
    },
-   "passed": "2026-12-21T13:46+03:00",
+   "passed": "2026-12-22T12:19+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
