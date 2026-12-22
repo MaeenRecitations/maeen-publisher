@@ -41,8 +41,16 @@ def trsrc(name): return TR2 + name if os.path.exists(TR2 + name) else TR + name
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
 BQR = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/bookquote-reel')   # gate-passed book quote Reels (Stage B 12 Dec), bookquote-reel/<date>-2pm|5pm.mp4
 _bq = []
+BQ_NEW = '2027-01-04'   # from this date every book quote Reel must be a rebuilt one
 def bqreel(it, tag):
     """Book quote carousel -> its gated nature glass Reel, if one exists (person 12 Dec: Reels replace carousels once gated)."""
+    d = it['when'][:10]
+    if d >= BQ_NEW:   # spacing rebuilds (gate 22 Dec): only the gate's rebuilt file with a ledger pass may load, never the old Reel or the carousel
+        rel = f'bookquote-reel/{d}-{tag}.mp4'; f = SWAP + rel   # matched by file, since the 10:30 item is m3-<date>-1400 here
+        led = json.load(open(os.path.join(R, 'state/gate.json')))['items'].values()
+        if not (os.path.exists(f) and any(g.get('stage') == 'B' and rel in (g.get('files') or {}) for g in led)): print(f"BOOK QUOTE HELD BACK: {it['id']} ({it['when'][:16]}) has no rebuilt Reel with a gate pass, slot left out"); return False
+        it['files'] = [rel]; it['kind'] = 'reel'; it.pop('alt', None)
+        return f
     tmp = '/tmp/bqreel-media'
     if not _bq:
         if os.path.isdir(tmp):
@@ -110,6 +118,7 @@ def m3():
             if r and os.path.exists(trsrc(r + '.mp4')):
                 it['files'] = [f'tawassul-reel/{r}.mp4']; it['kind'] = 'reel'; it.pop('alt', None)
         bq = bqreel(it, '2pm') if it.get('slot') == 'Book quote' else None
+        if bq is False: continue
         for f in it['files']:
             if not DRY: put(bq if bq else trsrc(os.path.basename(f)) if f.startswith('tawassul-reel/') else src(f), f)
         add(it)
@@ -221,6 +230,7 @@ def bookquote2():
     for it in L(W + 'schedule-items.json'):
         if not inwin(it) or it['id'] in have: continue
         d = it['when'][:10]; it = dict(it); bq = bqreel(it, '5pm')
+        if bq is False: continue
         for k, f in enumerate(it['files'], 1):
             if not DRY: put(bq if bq else f'{W}{d}/{os.path.basename(f)}', f)
         add(it)
