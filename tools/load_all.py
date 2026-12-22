@@ -257,7 +257,7 @@ def moment():
 PARKED = 'parked/media'   # maeen-media branch (22 Dec): far-ahead verse Reels wait here, so the Pages site stays small enough to deploy (6.8 GB timed out)
 def unpark():
     """Bring back every scheduled file due up to the end of the window that is not on main but is parked. Stops the load if one is nowhere."""
-    need = sorted({f for i in sched['items'] if i['id'] in have and a <= i['when'][:10] <= b for f in i['files'] if not os.path.exists(os.path.join(MEDIA, f))})
+    need = sorted({f for i in sched['items'] if i['id'] not in added and a <= i['when'][:10] <= b for f in i['files'] if not os.path.exists(os.path.join(MEDIA, f))})
     if not need: print('unparked: 0'); return
     mgit('fetch', '-q', '--depth', '1', 'origin', PARKED, check=True)
     tree = set(mgit('ls-tree', '-r', '--name-only', '-z', 'FETCH_HEAD', capture_output=True, text=True).stdout.split('\0'))
