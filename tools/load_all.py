@@ -40,16 +40,23 @@ def gated_swap(kind, iid, fallback):
 def trsrc(name): return TR2 + name if os.path.exists(TR2 + name) else TR + name
 AFF = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/affirmations', 'affirmations/')
 BQR = ('https://github.com/MaeenRecitations/maeen-media.git', 'staging/bookquote-reel')   # gate-passed book quote Reels (Stage B 12 Dec), bookquote-reel/<date>-2pm|5pm.mp4
+def L(p):
+    d = json.load(open(p)); return d if isinstance(d, list) else d.get('items', d)
 _bq = []
-BQ_NEW = '2027-01-04'   # from this date every book quote Reel must be a rebuilt one
+NEW = '2027-01-04'   # from this date every month-3 and book quote Reel must be a gate rebuild (spacing + header, gate 22 Dec)
+STR_IDS = {'m3-' + e['slot_id'] for e in L(os.path.join(R, 'tools/strangers-swap.json'))}   # these get their strangers Reel later in this run, the m3 file never posts
+def rebuilt(it, rel, own_id=True):
+    """The gate's rebuilt file for rel, only with a Stage B ledger pass (for this item id if own_id); else False: slot left out and printed."""
+    led = json.load(open(os.path.join(R, 'state/gate.json')))['items']
+    g = [led.get(it['id'], {})] if own_id else led.values()
+    if os.path.exists(SWAP + rel) and any(x.get('stage') == 'B' and rel in (x.get('files') or {}) for x in g): return SWAP + rel
+    print(f"HELD BACK: {it['id']} ({it['when'][:16]}, {rel}) has no rebuilt Reel with a gate pass, slot left out"); return False
 def bqreel(it, tag):
     """Book quote carousel -> its gated nature glass Reel, if one exists (person 12 Dec: Reels replace carousels once gated)."""
     d = it['when'][:10]
-    if d >= BQ_NEW:   # spacing rebuilds (gate 22 Dec): only the gate's rebuilt file with a ledger pass may load, never the old Reel or the carousel
-        rel = f'bookquote-reel/{d}-{tag}.mp4'; f = SWAP + rel   # matched by file, since the 10:30 item is m3-<date>-1400 here
-        led = json.load(open(os.path.join(R, 'state/gate.json')))['items'].values()
-        if not (os.path.exists(f) and any(g.get('stage') == 'B' and rel in (g.get('files') or {}) for g in led)): print(f"BOOK QUOTE HELD BACK: {it['id']} ({it['when'][:16]}) has no rebuilt Reel with a gate pass, slot left out"); return False
-        it['files'] = [rel]; it['kind'] = 'reel'; it.pop('alt', None)
+    if d >= NEW:   # never the old Reel or the carousel
+        rel = f'bookquote-reel/{d}-{tag}.mp4'; f = rebuilt(it, rel, own_id=False)   # by file: the 10:30 item is m3-<date>-1400 here
+        if f: it['files'] = [rel]; it['kind'] = 'reel'; it.pop('alt', None)
         return f
     tmp = '/tmp/bqreel-media'
     if not _bq:
@@ -64,8 +71,6 @@ def bqreel(it, tag):
     it['files'] = [f"bookquote-reel/{it['when'][:10]}-{tag}.mp4"]; it['kind'] = 'reel'; it.pop('alt', None)
     return f
 
-def L(p):
-    d = json.load(open(p)); return d if isinstance(d, list) else d.get('items', d)
 def git(*a, **k): return subprocess.run(['git', '-C', R, *a], capture_output=True, **k)
 def inwin(it): return a <= it['when'][:10] <= b
 sp = os.path.join(R, 'schedule.json'); sched = json.load(open(sp)); have = {i['id'] for i in sched['items']}
@@ -119,8 +124,13 @@ def m3():
                 it['files'] = [f'tawassul-reel/{r}.mp4']; it['kind'] = 'reel'; it.pop('alt', None)
         bq = bqreel(it, '2pm') if it.get('slot') == 'Book quote' else None
         if bq is False: continue
+        rb = None
+        if it['when'][:10] >= NEW and not bq and it['id'] not in STR_IDS and it['files'][0].endswith('.mp4') and not it['files'][0].startswith('tawassul-reel/'):
+            rb = rebuilt(it, it['files'][0])
+            if not rb: continue
         for f in it['files']:
-            if not DRY: put(bq if bq else trsrc(os.path.basename(f)) if f.startswith('tawassul-reel/') else src(f), f)
+            if it['id'] in STR_IDS: continue   # its strangers file is already in media/strangers/
+            if not DRY: put(bq or rb if bq or rb else trsrc(os.path.basename(f)) if f.startswith('tawassul-reel/') else src(f), f)
         add(it)
 
 # ---------- tasbeeh (from tasbeeh-counter/beads-v1/load.py) ----------
