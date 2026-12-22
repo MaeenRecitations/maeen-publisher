@@ -22,6 +22,9 @@ B3 = ('claude/b3-v4-1796817958', 'sound/b3-v4/')
 UNCH = ('claude/sound-m3-unchanged-1796816648', 'sound/m3-unchanged-v4/')
 TR = f'{I}/tawassul-reel-build/gated/'   # gate-passed tawassul Reels (Stage B), named <date>-<hhmm>-<code>.mp4
 TR2 = f'{I}/tawassul-reel-build/gated2/'   # 21 Dec re-layout (two-screen, lh 2.2; his 9 AM screenshot ask): wins over gated/ where present
+def _lufs(f):
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-map', '0:a:0', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = re.findall(r'I:\s+(-?[\d.]+) LUFS', e); return float(m[-1]) if m else None
 SWAP = '/mnt/project-files/quality-gate/swap-2026-12-21/'   # gate re-layout builds (his card 21 Dec "Rebuild all of them"); gate can't push staging branches
 def gated_swap(kind, iid, fallback):
     """Use the gate's fixed build for this id if the ledger (state/gate.json) records a Stage B pass for it; else the staging file."""
@@ -29,6 +32,8 @@ def gated_swap(kind, iid, fallback):
     try: ok = json.load(open(os.path.join(R, 'state/gate.json')))['items'].get(iid, {}).get('stage') == 'B'
     except Exception: ok = False
     if os.path.exists(f):
+        v = _lufs(f) if ok and kind == 'affirmations' else None   # Notes are silent (person 22 Dec): a voiced build (~-30) must never load
+        if v is not None and v > -42: print(f'{kind}: fixed build for {iid} is voiced ({v} LUFS), using staging'); return fallback
         if ok: return f
         print(f'{kind}: fixed build for {iid} has no ledger pass yet, using staging')
     return fallback
@@ -245,9 +250,6 @@ subprocess.run([sys.executable, os.path.join(R, 'tools/stories.py'), sp, a, '--w
 subprocess.run([sys.executable, os.path.join(R, 'tools/crosslinks.py'), sp, a, '--write'], check=True)   # cross-platform line (11 Dec, gated)
 # Reel sound 80% lower (person 16 Dec 2:40 PM, "Every Ma'een Reel"): 0.2x gain on any loaded Reel still at the old level
 # (> -42 LUFS). Video stream copied; already-quiet files are left alone. The gate's soundcheck targets match (-48 bed-only).
-def _lufs(f):
-    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-map', '0:a:0', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    m = re.findall(r'I:\s+(-?[\d.]+) LUFS', e); return float(m[-1]) if m else None
 if not DRY:
     _quiet = 0
     for rel in sorted({f for it in json.load(open(sp))['items'] if it['id'] in added for f in it['files'] if f.endswith('.mp4')}):

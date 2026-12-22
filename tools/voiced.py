@@ -16,8 +16,7 @@ HOLD = set(json.load(open(HOLD_F))['files']) if os.path.exists(HOLD_F) else set(
 def voiced_src(rel):
     if rel in HOLD: return None
     if rel.startswith('tawassul-reel/'): p = V + 'tawassul/' + os.path.basename(rel)
-    elif rel.startswith('affirmations/'): p = V + 'affirmations/' + os.path.basename(rel)
-    else: return None
+    else: return None   # person 22 Dec 7:36 AM: voice only on duaa and adhkar Reels; Notes (affirmations) are never voiced
     return p if os.path.exists(p) else None
 
 def u16(s): return len(s.encode('utf-16-le')) // 2

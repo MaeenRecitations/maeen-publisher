@@ -64,7 +64,7 @@ def tg(it):
 def th(it):
     key = "threads_more" if it.get("threads_more") else "threads_text"
     last = it[key][-1] if key == "threads_more" else it.get(key, "")
-    if not last or MARK in last: return False
+    if not last or any(MARK in t for t in [it.get("threads_text", "")] + it.get("threads_more", [])): return False   # once per thread (the AI-voice line may sit last)
     new = last.rstrip() + "\n\n" + TH_LINE
     if tg_len(new) > 500: return False
     if key == "threads_more": it[key][-1] = new
