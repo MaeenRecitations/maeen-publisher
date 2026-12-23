@@ -17143,6 +17143,36 @@
    "platforms": [],
    "story_after_minutes": 0,
    "prayer_story": "maghrib"
+  },
+  {
+   "id": "ad-to-hold-on-trailer-20261223",
+   "when": "2026-12-23T16:51:00+03:00",
+   "slot": "Ad: To Hold On trailer, wide (one-off, his words 23 Dec 4:33 PM)",
+   "kind": "reel",
+   "files": [
+    "ads/to-hold-on-trailer-16x9.mp4"
+   ],
+   "caption": "لم يُطلب منك أن توقف العالم عن الحركة. طُلب منك أن تحيا.\n«أن تتمسّك»، فيلم وثائقي من معين عن الفقد والشوق والتوكّل. الفيلم كاملًا على قناة معين في يوتيوب.\n\nYou were never asked to stop the world from moving. You were asked to live.\n\"To Hold On\", a Ma'een documentary about loss, longing and trust. The full film is on Ma'een's YouTube channel.\n\n▶️ الرابط في البايو | Link in bio\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.\n\nPiano samples: Salamander Grand Piano by Alexander Holm, Accurate-Salamander edition, CC BY 3.0 (tuned and equalised for this film): https://creativecommons.org/licenses/by/3.0/\n\n#documentary #islam #tawakkul #lettinggo #maeen",
+   "caption_fb": "لم يُطلب منك أن توقف العالم عن الحركة. طُلب منك أن تحيا.\n«أن تتمسّك»، فيلم وثائقي من معين عن الفقد والشوق والتوكّل. الفيلم كاملًا على قناة معين في يوتيوب.\n\nYou were never asked to stop the world from moving. You were asked to live.\n\"To Hold On\", a Ma'een documentary about loss, longing and trust. The full film is on Ma'een's YouTube channel.\n\n▶️ https://youtu.be/QbVjBYwBW6c\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.\n\nPiano samples: Salamander Grand Piano by Alexander Holm, Accurate-Salamander edition, CC BY 3.0 (tuned and equalised for this film): https://creativecommons.org/licenses/by/3.0/\n\n#documentary #islam #tawakkul #lettinggo #maeen",
+   "caption_tg": "لم يُطلب منك أن توقف العالم عن الحركة. طُلب منك أن تحيا.\n«أن تتمسّك»، فيلم وثائقي من معين عن الفقد والشوق والتوكّل. الفيلم كاملًا على قناة معين في يوتيوب.\n\nYou were never asked to stop the world from moving. You were asked to live.\n\"To Hold On\", a Ma'een documentary about loss, longing and trust. The full film is on Ma'een's YouTube channel.\n\n▶️ https://youtu.be/QbVjBYwBW6c\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.\n\nPiano samples: Salamander Grand Piano by Alexander Holm, Accurate-Salamander edition, CC BY 3.0 (tuned and equalised for this film): https://creativecommons.org/licenses/by/3.0/\n\n#documentary #islam #tawakkul #lettinggo #maeen",
+   "threads_text": "لم يُطلب منك أن توقف العالم عن الحركة. طُلب منك أن تحيا.\n«أن تتمسّك»، فيلم وثائقي من معين عن الفقد والشوق والتوكّل. الفيلم كاملًا على قناة معين في يوتيوب.\n\nYou were never asked to stop the world from moving. You were asked to live.\n\"To Hold On\", a Ma'een documentary about loss, longing and trust. The full film is on Ma'een's YouTube channel.\n\n▶️ https://youtu.be/QbVjBYwBW6c",
+   "threads_more": [
+    "صوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.\n\nPiano samples: Salamander Grand Piano by Alexander Holm, Accurate-Salamander edition, CC BY 3.0 (tuned and equalised for this film): https://creativecommons.org/licenses/by/3.0/"
+   ],
+   "threads_topic": "Documentary",
+   "content_key": "ad-to-hold-on-trailer",
+   "platforms": [
+    "instagram",
+    "facebook",
+    "telegram",
+    "threads"
+   ],
+   "ai_label": true,
+   "own_text": true,
+   "cover_ms": 77400,
+   "cover_file": "ads/to-hold-on-trailer-cover.jpg",
+   "w": 1280,
+   "h": 720
   }
  ]
 }
