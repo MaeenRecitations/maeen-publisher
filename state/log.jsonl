@@ -1928,3 +1928,8 @@
 {"item": "ad-to-hold-on-trailer-20261223", "platform": "facebook", "result": "posted", "post_id": "2506731773398749", "at": "2026-12-23T13:53:18+00:00"}
 {"item": "ad-to-hold-on-trailer-20261223", "platform": "telegram", "result": "posted", "post_id": "487", "at": "2026-12-23T13:53:21+00:00"}
 {"item": "ad-to-hold-on-trailer-20261223", "platform": "threads", "result": "posted", "post_id": "18120590390013516", "at": "2026-12-23T13:54:45+00:00"}
+{"item": "delete", "post_id": "ig:18356364598266716", "result": "error", "why": "https://graph.facebook.com/v26.0/18356364598266716 -> 400 {'message': \"Unsupported get request. Object with ID '18356364598266716' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'code': 100, 'type': 'GraphMethodException', 'error_subcode': 33, 'fbtrace_id': ", "at": "2026-12-23T14:11:59+00:00"}
+{"item": "delete", "post_id": "2506731773398749", "result": "deleted", "at": "2026-12-23T14:12:03+00:00"}
+{"item": "delete", "post_id": "th:18120590390013516", "result": "link", "why": "{'id': '18120590390013516', 'permalink': 'https://www.threads.com/@maeenrecitations/post/DhSx8oDqh4c'}", "at": "2026-12-23T14:12:03+00:00"}
+{"item": "delete", "post_id": "th:18120590390013516", "result": "error", "why": "https://graph.threads.net/v1.0/18120590390013516 -> 403 {'message': 'Application does not have permission for this action', 'code': 10, 'type': 'THApiException', 'fbtrace_id': 'AaXl56WyyXYz9AvBpQ6dYKF'}", "at": "2026-12-23T14:12:03+00:00"}
+{"item": "delete", "post_id": "tg:487", "result": "deleted", "at": "2026-12-23T14:12:05+00:00"}
