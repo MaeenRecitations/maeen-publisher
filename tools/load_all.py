@@ -274,6 +274,8 @@ print('strangers swap:', strangers.apply([i for i in sched['items'] if i['id'] i
 import retime   # respaced timetable from 19 Dec (person's card 16 Dec)
 print('retimed:', retime.apply(sched['items']))
 print('for-you moved for lit-book:', retime.bump_foryou(sched['items']))
+import to_reel   # Moment with an Ayah + single duaa image posts -> their gated Reels (his tick 23 Dec)
+print('images to Reels:', to_reel.apply(sched['items'], MEDIA, json.load(open(os.path.join(R, 'state/gate.json')))['items'], _lufs, set(added), json.load(open(os.path.join(R, 'state/posted.json'))).get('done', {}), dry=DRY))
 if DRY: print('dry run: nothing written', len(added)); sys.exit()
 json.dump(sched, open(sp, 'w'), ensure_ascii=False, indent=1)
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'telegram', '--write'], check=True)
