@@ -6879,9 +6879,9 @@
     "visualcheck"
    ],
    "files": {
-    "m3/2027-01-09/2030-reel-n13.mp4": "streams:fb1cfb6af7a4772ad2a190d7f3e1978b45a02514b8a2d25c9d66e550e9a7f542"
+    "m3/2027-01-09/2030-reel-n13.mp4": "streams:d10994e798e5df914c1fe4ba587862f1cdd1556bdc84bc576d89bdae0afc7ed2"
    },
-   "passed": "2026-12-23T09:29+03:00",
+   "passed": "2026-12-23T12:35+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
