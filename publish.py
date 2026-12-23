@@ -147,8 +147,9 @@ def ig_post(it, tok, ig, story=False):
                 break
         return ",".join(done)
     elif it["kind"] == "reel":
+        cover = {"thumb_offset": it["cover_ms"]} if it.get("cover_ms") else {}   # cover frame, in milliseconds
         mk = lambda **a: call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url(it["files"][0]),
-                              caption=cap, share_to_feed="true", access_token=tok, **a)["id"]
+                              caption=cap, share_to_feed="true", access_token=tok, **cover, **a)["id"]
         if it.get("ai_label"):   # Meta "AI info" label (ruling 11 Dec 8:55 PM); the caption also says it is made with AI
             try: cid = mk(is_ai_generated="true")
             except Exception as e:
@@ -214,6 +215,12 @@ def fb_post(it, tok, page, hidden=False):
         if r.status_code >= 400: raise RuntimeError(f"Facebook reel upload {r.status_code} {r.text[:300]}")
         call("POST", f"{G}/{page}/video_reels", upload_phase="finish", video_id=vid,
              video_state="PUBLISHED", description=msg, access_token=tok)
+        if it.get("cover_file"):   # cover picture; the Reel is already out, so a refusal is only logged
+            try:
+                r = requests.post(f"{G}/{vid}/thumbnails", data={"is_preferred": "true", "access_token": tok},
+                                  files={"source": ("cover.jpg", requests.get(url(it["cover_file"]), timeout=60).content, "image/jpeg")}, timeout=120)
+                log(item=it["id"], platform="facebook", result="cover", why=r.text[:200])
+            except Exception as e: log(item=it["id"], platform="facebook", result="cover-refused", why=str(e)[:200])
         return vid
     if it["kind"] == "image":
         return call("POST", f"{G}/{page}/photos", url=url(it["files"][0]), message=msg, access_token=tok)["id"]
