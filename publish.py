@@ -413,7 +413,19 @@ def main():
               "| Telegram:", ch.get("tg_name", "off"), "| Pinterest:", ch.get("pin_name", "off")); return
     if "--delete" in sys.argv:   # delete our own test posts by id (e.g. a test Reel to replace)
         for pid in os.environ.get("DELETE_IDS", "").split():
-            try: call("DELETE", f"{G}/{pid}", access_token=tok); log(item="delete", post_id=pid, result="deleted")
+            # plain id = Instagram or Facebook; th:<id> = Threads; tg:<message id> = the Telegram channel; ig:<id> prints its link first
+            try:
+                kind, _, raw = pid.rpartition(":")
+                if kind == "th":
+                    ttok = os.environ["THREADS_TOKEN"]
+                    try: log(item="delete", post_id=pid, result="link", why=str(call("GET", f"{T}/{raw}", fields="permalink", access_token=ttok)))
+                    except Exception as e: log(item="delete", post_id=pid, result="link", why=str(e)[:200])
+                    call("DELETE", f"{T}/{raw}", access_token=ttok)
+                elif kind == "tg": channels.tg_call(os.environ["TELEGRAM_BOT_TOKEN"], "deleteMessage", {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "message_id": raw})
+                else:
+                    if kind == "ig": log(item="delete", post_id=pid, result="link", why=str(call("GET", f"{G}/{raw}", fields="permalink", access_token=tok)))
+                    call("DELETE", f"{G}/{raw}", access_token=tok)
+                log(item="delete", post_id=pid, result="deleted")
             except Exception as e: log(item="delete", post_id=pid, result="error", why=str(e)[:400])
         if "--test" not in sys.argv: return
     if "--test" in sys.argv:
