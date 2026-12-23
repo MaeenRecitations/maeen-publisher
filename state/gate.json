@@ -8347,6 +8347,23 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270120-0900": {
+   "checks": [
+    "clearance2",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "m3/2027-01-20/0900-reel-r207.mp4": "streams:a9955c0ae43b2671bbae0836a78048ce05b176fb69475f5050e8a377e3cb22ae"
+   },
+   "passed": "2026-12-23T13:49+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "m3-20270120-1400": {
    "checks": [
     "clearance2",
