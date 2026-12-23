@@ -1887,3 +1887,4 @@
 {"item": "bookquote-2026-12-23", "platform": "telegram", "result": "posted", "post_id": "472", "at": "2026-12-23T07:31:38+00:00"}
 {"item": "bookquote-2026-12-23", "platform": "threads", "result": "posted", "post_id": "17983209813169143", "at": "2026-12-23T07:32:20+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-23T07:54:04+00:00"}
+{"item": "dec-reel-144-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "17931045762202223", "at": "2026-12-23T08:39:19+00:00"}
