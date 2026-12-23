@@ -114,7 +114,8 @@ def tg_post(it, tok, chat):
                                           "link_preview_options": json.dumps(lp)})
         ids = [r["message_id"]]
     elif kind == "reel":
-        fh, mt = _open(it["files"][0])
+        lite = "tg/" + it["files"][0]   # lighter copy for Reels over Telegram's 50 MB (tools/tgcopy.py)
+        fh, mt = _open(lite if os.path.isfile(os.path.join(MEDIA, lite)) else it["files"][0])
         with fh:
             r = tg_call(tok, "sendVideo", {**base, "caption": cap, "supports_streaming": "true",
                                            "width": str(it.get("w", 1080)), "height": str(it.get("h", 1920))},

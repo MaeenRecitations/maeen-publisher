@@ -298,6 +298,7 @@ if not DRY:
     import voiced; _d = json.load(open(sp)); _st = json.load(open(os.path.join(R, 'state/posted.json'))).get('done', {})
     _sw, _si = voiced.apply(_d['items'], MEDIA, _st); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)
     print(f'voiced: {len(_sw)} files swapped in, {len(_si)} left silent')
+    import tgcopy; tgcopy.run(_d['items'], MEDIA, a, b)   # lighter Telegram copies of Reels over 50 MB
 # pre-post checks (same rules the poster applies) + every file present
 sys.path.insert(0, R); os.environ.setdefault('META_PAGE_TOKEN', 'x')
 import importlib; pub = importlib.import_module('publish')
