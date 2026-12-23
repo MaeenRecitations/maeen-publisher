@@ -1,0 +1,8 @@
+{
+ "on": true,
+ "first_day": "2026-12-23",
+ "last_day": "2027-01-02",
+ "per_day": 5,
+ "minutes_after_slot": 45,
+ "skip": []
+}

@@ -68,6 +68,21 @@ if TOK:
                 except Exception as e2: refused.append(x); m["insights_error"] = str(e2)[:150]
             if m["insights"]:
                 for x in refused: BAD.setdefault(pt, set()).add(x)
+    # Trial Reels (state/posted.json "trials"): read by id, because the media list may leave them out; flagged so reports can split them
+    try: trials = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../state/posted.json"), encoding="utf-8")).get("trials", {})
+    except Exception as e: trials = {}; miss("ig_trials_record", e)
+    listed = {m["id"]: m for m in media}; out["ig"]["trials"] = []
+    for iid, r in trials.items():
+        if not r.get("media_id"): continue
+        row = {"item": iid, **r, "in_media_list": r["media_id"] in listed, "insights": {}}
+        if r["media_id"] in listed: listed[r["media_id"]]["trial_of"] = iid
+        if MODE == "full":
+            for x in WANT["REELS"]:
+                try:
+                    for d in get(f"{r['media_id']}/insights", metric=x).get("data", []):
+                        row["insights"][d["name"]] = d["values"][0]["value"] if d.get("values") else d.get("total_value", {}).get("value")
+                except Exception as e: row["insights_error"] = str(e)[:150]
+        out["ig"]["trials"].append(row)
     out["ig"]["refused_metrics"] = {k: sorted(v) for k, v in BAD.items()}
     out["ig"]["media"] = media
     # Stories: their numbers disappear 24 h after posting, so this part runs every 4 hours

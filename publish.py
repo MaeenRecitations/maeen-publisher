@@ -468,6 +468,11 @@ def main():
                 state.setdefault("tried", {})[key] = now.isoformat()
                 log(item=it["id"], platform=plat, result="error", why=str(e)[:500]); problems += 1
             save_state(state)
+    try:   # Instagram Trial Reels: extra posts, off switch in trials.json; can never stop or mark a normal post
+        import trials
+        trials.run(sched["items"], state, now, sys.modules[__name__], tok, ig, month_root)
+        save_state(state)
+    except Exception as e: print(f"trials skipped: {str(e)[:300]}")
     if os.environ.get("TELEGRAM_BOT_TOKEN") and not DRY and ch.ready("telegram"):
         try:   # new public YouTube surahs + verse Shorts -> Telegram link posts
             import yt_telegram
