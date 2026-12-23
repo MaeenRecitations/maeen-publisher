@@ -3,7 +3,7 @@ name: Ma'een post check (read only)
 on:
   workflow_dispatch:
     inputs:
-      what: { description: "films or music", default: films, type: choice, options: [films, music] }
+      what: { description: "films or music", default: films, type: choice, options: [films, music, music-facebook] }
       before: { description: "music: only videos posted before this date", default: "2027-12-31", type: string }
 permissions: { contents: read }
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -q requests numpy scipy
-      - if: inputs.what == 'music'
+      - if: inputs.what != 'films'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}

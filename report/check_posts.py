@@ -47,7 +47,9 @@ def films():
 def music(before):
     import tonecheck as tc
     from concurrent.futures import ThreadPoolExecutor
-    rows = [x for x in pages(f"{V}/{IG}/media", TOK, fields="id,caption,timestamp,permalink,media_type,media_url") if x["media_type"] == "VIDEO" and x["timestamp"] < before]
+    fb = [{"timestamp": x["created_time"], "permalink": "https://www.facebook.com" + x["permalink_url"], "media_url": x.get("source"), "caption": x.get("description"), "media_type": "VIDEO"}
+          for x in pages(f"{V}/{PAGE}/videos", TOK, fields="id,description,created_time,permalink_url,source")] if FB else None
+    rows = [x for x in (fb if FB else pages(f"{V}/{IG}/media", TOK, fields="id,caption,timestamp,permalink,media_type,media_url")) if x["media_type"] == "VIDEO" and x["timestamp"] < before]
     print("MUSIC videos:", len(rows), "without a file link:", [x["permalink"] for x in rows if not x.get("media_url")])
     def one(x):
         if not x.get("media_url"): return x, None
@@ -58,4 +60,5 @@ def music(before):
             if r is None or r == "silent": print("MUSIC | NO SOUND" if r else "MUSIC | NO AUDIO", x["timestamp"][:16], x["permalink"], cap, sep=" | ", flush=True); continue
             tag = "TONES" if r[0] >= 2 and r[2] >= .15 else ("LOOK" if r[0] else "none")
             print("MUSIC", tag, r[0], r[2], r[3], " ".join(r[1]), x["timestamp"][:16], x["permalink"], cap, sep=" | ", flush=True)
+FB = sys.argv[1] == "music-facebook"
 films() if sys.argv[1] == "films" else music(sys.argv[2])
