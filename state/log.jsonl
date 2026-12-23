@@ -1933,3 +1933,8 @@
 {"item": "delete", "post_id": "th:18120590390013516", "result": "link", "why": "{'id': '18120590390013516', 'permalink': 'https://www.threads.com/@maeenrecitations/post/DhSx8oDqh4c'}", "at": "2026-12-23T14:12:03+00:00"}
 {"item": "delete", "post_id": "th:18120590390013516", "result": "error", "why": "https://graph.threads.net/v1.0/18120590390013516 -> 403 {'message': 'Application does not have permission for this action', 'code': 10, 'type': 'THApiException', 'fbtrace_id': 'AaXl56WyyXYz9AvBpQ6dYKF'}", "at": "2026-12-23T14:12:03+00:00"}
 {"item": "delete", "post_id": "tg:487", "result": "deleted", "at": "2026-12-23T14:12:05+00:00"}
+{"item": "bookquote2-2026-12-23", "platform": "instagram", "result": "first-comment", "comment_id": "18124276861964333", "at": "2026-12-23T14:31:13+00:00"}
+{"item": "bookquote2-2026-12-23", "platform": "instagram", "result": "posted", "post_id": "18349498018258654", "at": "2026-12-23T14:31:13+00:00"}
+{"item": "bookquote2-2026-12-23", "platform": "facebook", "result": "posted", "post_id": "1138781459233735", "at": "2026-12-23T14:31:23+00:00"}
+{"item": "bookquote2-2026-12-23", "platform": "telegram", "result": "posted", "post_id": "488", "at": "2026-12-23T14:31:26+00:00"}
+{"item": "bookquote2-2026-12-23", "platform": "threads", "result": "posted", "post_id": "18122430644616787", "at": "2026-12-23T14:32:07+00:00"}
