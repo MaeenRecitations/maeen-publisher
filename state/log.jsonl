@@ -1875,3 +1875,4 @@
 {"item": "aff-20261223-0730", "platform": "instagram", "result": "posted", "post_id": "18107793545550122", "at": "2026-12-23T04:34:38+00:00"}
 {"item": "aff-20261223-0730", "platform": "telegram", "result": "posted", "post_id": "470", "at": "2026-12-23T04:34:41+00:00"}
 {"item": "aff-20261223-0730", "platform": "threads", "result": "posted", "post_id": "17939029641592858", "at": "2026-12-23T04:35:44+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-23T04:53:22+00:00"}
