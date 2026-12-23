@@ -38,6 +38,7 @@ def check_fields(it, plat):
     """Problems that stop a post (same idea as publish.checks)."""
     errs = []
     if plat == "telegram":
+        if it.get("tg_hold"): errs.append(it["tg_hold"])   # its lighter copy failed the check (tools/tgcopy.py)
         if not it.get("caption_tg") and it["kind"] != "youtube":
             errs.append("no caption_tg (run add_channels.py, then gate)")
         if tg_len(it.get("caption_tg")) > (TG_TEXT if it["kind"] == "youtube" else TG_CAP):
