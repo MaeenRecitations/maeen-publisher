@@ -356,6 +356,18 @@ def test_post(tok, page, ig, th, ch=None):
                         ig_wait(cid, tok, "check"); res.append(f"{f}: OK")
                     except Exception as e: res.append(f"{f}: {e}")
                 pid = " | ".join(res)
+            elif plat == "trial-check":   # quiet: does Instagram read trial_params? (wrong value must be refused; nothing is published)
+                res = []
+                try:
+                    call("POST", f"{G}/{ig}/media", media_type="REELS", video_url=url("dec-reels/reel-duaa-160.mp4"),
+                         trial_params=json.dumps({"graduation_strategy": "WRONG_VALUE"}), access_token=tok)
+                    res.append("wrong value ACCEPTED")
+                except Exception as e: res.append(f"wrong value refused: {str(e)[:250]}")
+                for mid in (os.environ.get("CHECK_FILES") or "").split("|"):
+                    for fl in ("is_shared_to_feed,media_product_type,permalink", "trial_params", "trial_reel_status"):
+                        try: res.append(f"{mid}: {call('GET', f'{G}/{mid}', fields=fl, access_token=tok)}")
+                        except Exception as e: res.append(f"{mid} {fl}: {str(e)[-200:]}")
+                pid = " | ".join(res)
             elif plat == "instagram-reel": pid = ig_post(it, tok, ig)        # public test Reel
             elif plat == "facebook-reel": pid = fb_post(it, tok, page)       # public test Reel
             elif plat == "threads": pid = th_post(it, os.environ["THREADS_TOKEN"], th)
@@ -372,7 +384,7 @@ def test_post(tok, page, ig, th, ch=None):
                 if not ch.ready("telegram"): raise RuntimeError("Telegram is not set up (see the setup error above)")
                 pid = channels.tg_post({**it, **add_channels.telegram_fields(it)}, ch["telegram"], ch["tg_chat"])
             else: continue
-            log(item=it["id"], platform=plat, result="posted" if plat not in ("instagram-container", "th-check") else "container-only", post_id=pid)
+            log(item=it["id"], platform=plat, result="posted" if plat not in ("instagram-container", "th-check", "trial-check") else "container-only", post_id=pid)
         except Exception as e:
             log(item=it["id"], platform=plat, result="error", why=str(e)[:500])
 
