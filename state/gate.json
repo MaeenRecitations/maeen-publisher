@@ -10285,6 +10285,91 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "moment-ayah-20270204": {
+   "checks": [
+    "layercheck",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "qurancheck",
+    "visualcheck"
+   ],
+   "files": {
+    "reel-conv/moment-ayah-20270204.mp4": "streams:022b370bd321c41d5c59d6c835ab569a6675e3a49234609886e89923c9379e4b"
+   },
+   "passed": "2026-12-23T13:32+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "moment-ayah-20270205": {
+   "checks": [
+    "layercheck",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "qurancheck",
+    "visualcheck"
+   ],
+   "files": {
+    "reel-conv/moment-ayah-20270205.mp4": "streams:986fca9ad3fa716af958a54a49ee05db99b34b51c20a4991ae22d190a996056c"
+   },
+   "passed": "2026-12-23T13:32+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "moment-ayah-20270206": {
+   "checks": [
+    "layercheck",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "qurancheck",
+    "visualcheck"
+   ],
+   "files": {
+    "reel-conv/moment-ayah-20270206.mp4": "streams:81e7b985fdf9b4b49c7d945cb89925c3359768f5a0b8ef3d1a450a7780aeea28"
+   },
+   "passed": "2026-12-23T13:32+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "moment-ayah-20270207": {
+   "checks": [
+    "layercheck",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "qurancheck",
+    "visualcheck"
+   ],
+   "files": {
+    "reel-conv/moment-ayah-20270207.mp4": "streams:bdf78b8b6e56cb1666077f6147ed1671e31e8c6ff10d35f79c42aaa6eebc46d7"
+   },
+   "passed": "2026-12-23T13:32+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "moment-ayah-20270208": {
+   "checks": [
+    "layercheck",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "qurancheck",
+    "visualcheck"
+   ],
+   "files": {
+    "reel-conv/moment-ayah-20270208.mp4": "streams:11f343416b1cd3024cf7900dfff751085cbcc891e1366845b7f3c299db482b17"
+   },
+   "passed": "2026-12-23T13:32+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "tawassul-2026-12-21-N10": {
    "checks": [
     "clearance2",
