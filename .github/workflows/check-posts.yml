@@ -1,0 +1,26 @@
+# Read only: which film posts are still online, or a musical-note check of the Reels as they are on Instagram.
+name: Ma'een post check (read only)
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "films or music", default: films, type: choice, options: [films, music] }
+      before: { description: "music: only videos posted before this date", default: "2027-12-31", type: string }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with: { sparse-checkout: report }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q requests numpy scipy
+      - if: inputs.what == 'music'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          WHAT: ${{ inputs.what }}
+          BEFORE: ${{ inputs.before }}
+        run: python3 report/check_posts.py "$WHAT" "$BEFORE"
