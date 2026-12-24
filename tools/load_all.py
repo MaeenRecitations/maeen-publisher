@@ -322,4 +322,6 @@ if not bad and '--no-push' not in sys.argv:
 for x in bad[:20]: print(' ', x)
 _sn = '/mnt/project-files/youtube-api/shorts-new'   # rolling list of new Shorts for the YouTube thread (16 Dec)
 if os.path.isdir(_sn): subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shorts_new.py'), sp, _sn + '/list.json'])
+_s11 = '/mnt/project-files/youtube/shorts-11-a-day'   # Reels for his 11 daily Shorts (24 Dec); needs the gate's pass, so re-run it after the gate records a load
+if os.path.isdir(_s11): subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shorts_11.py'), sp, _s11 + '/list.json'])
 sys.exit(1 if bad else 0)
