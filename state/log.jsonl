@@ -2004,3 +2004,4 @@
 {"item": "tawassul-2026-12-24-M13", "platform": "facebook", "result": "posted", "post_id": "1819722385794513", "at": "2026-12-24T03:36:14+00:00"}
 {"item": "tawassul-2026-12-24-M13", "platform": "telegram", "result": "posted", "post_id": "519", "at": "2026-12-24T03:36:16+00:00"}
 {"item": "tawassul-2026-12-24-M13", "platform": "threads", "result": "posted", "post_id": "18142123919496551", "at": "2026-12-24T03:37:38+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-24T04:04:45+00:00"}
