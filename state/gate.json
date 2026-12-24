@@ -12019,6 +12019,40 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "special-20270109-shaban": {
+   "checks": [
+    "clearance2",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "special/special-20270109-shaban.mp4": "streams:87decfa6fd3d5968e27adbfbd35867aa6985e4be1b756b7b6bb30c1e7eb6095d"
+   },
+   "passed": "2026-12-24T14:30+03:00",
+   "report": "quality-gate/reports/special-days-2027-01.md",
+   "stage": "B"
+  },
+  "special-20270122-midshaban": {
+   "checks": [
+    "clearance2",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "special/special-20270122-midshaban.mp4": "streams:baf39cd8b71da76f8af7171dd85e2f756a53be0dc9545ad74ea7d10129d29090"
+   },
+   "passed": "2026-12-24T14:30+03:00",
+   "report": "quality-gate/reports/special-days-2027-01.md",
+   "stage": "B"
+  },
   "tawassul-2026-12-21-N10": {
    "checks": [
     "clearance2",
