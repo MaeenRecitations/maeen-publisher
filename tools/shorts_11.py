@@ -23,7 +23,7 @@ for i in json.load(open(sys.argv[1]))['items']:
     d, t = i['when'][:10], i['when'][11:16]; kind, first = PLACES.get(t) or ((OTHER[t], '2027-01-04') if t in OTHER else (None, '9999'))
     if i['kind'] != 'reel' or i.get('prayer_story') or i['id'].endswith(('story', '-fb', '-tg')) or d < first: continue
     f = i['files'][0]
-    if f.startswith('lit-book/'): continue
+    if f.startswith(('lit-book/', 'special/')): continue   # special-day Reels belong to their own day
     if t == '13:30' and 'friday' not in f: continue          # the for-you Reel that lit-book days push to 1:30 PM is Instagram only
     if f.startswith('strangers/'): kind = 'For the strangers'
     e = gate.get(i['id']) or {}; p = os.path.join(MR, f)
