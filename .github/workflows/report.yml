@@ -22,7 +22,7 @@ jobs:
       - name: Collect numbers
         env:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
-        run: python3 report/yt_study.py report-data.json
+        run: python3 report/yt_meta.py report-data.json
       - name: Print encrypted data
         run: |
           openssl rand -out k.bin 32
