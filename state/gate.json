@@ -12019,6 +12019,23 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "special-20270104-27rajab": {
+   "checks": [
+    "clearance2",
+    "labelgap",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "special/special-20270104-27rajab.mp4": "streams:b3719eea862ee5f82a764fc2b60f9c1872c3c4024af4ce9bd359284989e20478"
+   },
+   "passed": "2026-12-25T02:50+03:00",
+   "report": "quality-gate/reports/special-days-2027-01.md",
+   "stage": "B"
+  },
   "special-20270109-shaban": {
    "checks": [
     "clearance2",
