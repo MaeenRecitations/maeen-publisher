@@ -2010,3 +2010,4 @@
 {"item": "aff-20261224-0730", "platform": "telegram", "result": "posted", "post_id": "520", "at": "2026-12-24T04:31:34+00:00"}
 {"item": "aff-20261224-0730", "platform": "threads", "result": "posted", "post_id": "17966845838997703", "at": "2026-12-24T04:32:38+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-24T05:04:48+00:00"}
+{"item": "yt-447GuA57PGk", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 521, "at": "2026-12-24T05:07:56+00:00"}
