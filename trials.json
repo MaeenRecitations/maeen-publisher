@@ -1,7 +1,8 @@
 {
  "on": true,
- "first_day": "2026-12-23",
- "last_day": "2027-01-02",
+ "days_ahead": 14,
+ "first_day": "2026-12-24",
+ "last_day": "2027-02-07",
  "per_day": 5,
  "minutes_after_slot": 45,
  "skip": []

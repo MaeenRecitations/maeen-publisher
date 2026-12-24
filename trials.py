@@ -1,7 +1,8 @@
-"""Instagram Trial Reels (his words 23 Dec 2026: post 5 of tomorrow's Reels as trials today, normal schedule unchanged).
+"""Instagram Trial Reels (his words 23 Dec 2026: 5 Reels a day also go out early as trials, normal schedule unchanged;
+24 Dec: "The reels of 2 weeks ahead will post as trail reels", until 7 Feb, decided again at the 2-3 Jan study).
 
-A trial is an extra Instagram Reel that only non-followers see. It goes out on the day before the normal Reel, at the same
-clock time + minutes_after_slot. Settings: trials.json ("on": false stops trials at once; the poster re-reads it every minute).
+A trial is an extra Instagram Reel that only non-followers see. It goes out days_ahead days before the normal
+Reel, at the same clock time + minutes_after_slot; so the schedule must be loaded more than days_ahead days ahead. Settings: trials.json ("on": false stops trials at once; the poster re-reads it every minute).
 Picked per day: A Moment with an Ayah (his words 23 Dec), the duaa Reels at 9 AM, 4 PM and 8:30 PM (best mean reach
 13-21 Dec) and the 6:30 PM for-you Reel. The 10:30 PM for-you Reel fills a free place; otherwise it has no trial, as the comparison.
 Kept apart from normal posting: records only in state["trials"], never in state["done"] or state["keys"]; one trial per run,
@@ -28,7 +29,7 @@ def plan(items, cfg):
     for it in items:
         k = kind_of(it)
         if k is None or it["id"] in cfg.get("skip", []): continue
-        t = datetime.fromisoformat(it["when"]) - timedelta(days=1)
+        t = datetime.fromisoformat(it["when"]) - timedelta(days=cfg["days_ahead"])
         if cfg["first_day"] <= t.date().isoformat() <= cfg["last_day"]: days.setdefault(t.date(), []).append((k, t, it))
     for d in days.values():
         d.sort(key=lambda x: (x[0], x[1]))
