@@ -1,0 +1,8 @@
+{
+ "note": "Special-day Reels hold the 8:30 PM slot on their day. replaced = month-3 items that never load again; moved = month-3 Reels they push to another day (same id, new time). Read by load_all.py m3().",
+ "replaced": ["m3-20270109-1930"],
+ "moved": {
+  "m3-20270109-2030": "2027-01-10T19:30:00+03:00",
+  "m3-20270122-2030": "2027-01-23T19:30:00+03:00"
+ }
+}

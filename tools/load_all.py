@@ -111,9 +111,11 @@ def m3():
         for p in (f'{I}/fixes-nocut/m3/{rel}', f'{I}/month-3/media/{rel}'):
             if os.path.exists(p): return p
         raise SystemExit(f'no source for {rel}')
+    sd = json.load(open(os.path.join(R, 'tools/special-days.json')))   # special-day Reels take 8:30 PM on their day (person, 24 Dec)
     for it in L(f'{I}/month-3/schedule-items-m3.json'):
+        if it['id'] in sd['replaced']: continue
+        it = dict(it); it['when'] = sd['moved'].get(it['id'], it['when'])
         if not inwin(it) or it['id'] in have: continue
-        it = dict(it)
         if it['id'] in nc:
             x = nc[it['id']]; it['files'] = x['new_files']; it['caption'] = x['new_caption']
             it['caption_fb'] = x.get('new_caption_fb') or it.get('caption_fb')

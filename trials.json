@@ -5,5 +5,5 @@
  "last_day": "2027-02-07",
  "per_day": 5,
  "minutes_after_slot": 45,
- "skip": []
+ "skip": ["special-20270104-27rajab", "special-20270109-shaban", "special-20270122-midshaban"]
 }
