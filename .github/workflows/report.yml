@@ -21,8 +21,10 @@ jobs:
       - run: pip install requests google-auth
       - name: Collect numbers
         env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
-        run: python3 report/yt_meta.py report-data.json
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python3 report/collect.py report-data.json
       - name: Print encrypted data
         run: |
           openssl rand -out k.bin 32
