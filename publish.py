@@ -466,6 +466,10 @@ def main():
                 state["done"][key] = f"{plat}-off"; continue
             if now > at + WINDOW:
                 state["done"][key] = "missed"; log(item=it["id"], platform=plat, result="missed"); problems += 1; lost += 1; continue
+            if plat == "instagram-story" and it.get("prayer_story"):   # never a Story before its post is really on Instagram (25 Dec)
+                src = it["id"].rsplit("-", 2)[0]; own = next((i for i in sched["items"] if i["id"] == src), None)
+                if own and "instagram" in own["platforms"] and not str(state["done"].get(f"{src}:instagram", "")).isdigit():
+                    print(f"{it['id']}: waits for its post"); continue
             if plat in SECRET:
                 if not ch.ready(plat): problems += 1; continue   # check failed: retry next run
                 errs = [e for e in checks(it, state, month_root) if e.startswith(("file missing", "never-repeat"))]
