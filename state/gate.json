@@ -613,7 +613,7 @@
     "names-duaa/name-36-4-duaa.jpg": "f62a7c2de3735131f3bdae3a30d2ee17371c23ca339c4965b21201313724d2ea",
     "names-v2/name-36-1-v2.jpg": "0b2c1ac505c979f5e58fee05e7fd1d9f1290e7279872e08f80d1309d1ea0e644",
     "names-v2/name-36-2-v2.jpg": "f526a10973eb77b316a8402e589a6f9ba8f549cddc91050514523588b2074b35",
-    "names-v2/name-36-3-v2.jpg": "3f0401c0f7caf04c35ab4c45adb9221dd6ca88f00b8513152f5d2b0355a255d0",
+    "names-v2/name-36-3-v2.jpg": "3ae7783ec3345afe9c074a682e319634c28ad2da963fbc9dfd3e7fe9e0899488",
     "names-v2/name-36-4-end-v2.jpg": "b3cc3f20da45090f25125dc5fb8e8457bd7ffffc2bdd67ba73fdc846c1e26a99"
    },
    "passed": "2026-12-25T18:04+03:00",
@@ -916,7 +916,7 @@
     "names-duaa/name-39-4-duaa.jpg": "38d57ff3f43a7710a7383a2faf56f91b332447ead174b020c978caffd55b5105",
     "names-v2/name-39-1-v2.jpg": "c7eb0910b57f43505217fbbe77a4fe1c3675b034e7b5f0575a496cc942bf5086",
     "names-v2/name-39-2-v2.jpg": "1152d08cf67d1bad169b3c18a5a0f21b10d4c18e9703a6b008bbf3d0da446117",
-    "names-v2/name-39-3-v2.jpg": "0ac407f1d2e8867d65d0e3f19a49f8d6aa0a9405925c92531b27559d567899c1",
+    "names-v2/name-39-3-v2.jpg": "5893ae5c748d44f0449d3268d7db9305a2cb672f53a9e393395482067f274ac8",
     "names-v2/name-39-4-end-v2.jpg": "e6881d322e02a7515145762b3fef14459be8ba383534e3b07c1a4724e1a0b1eb"
    },
    "passed": "2026-12-25T18:04+03:00",
@@ -1414,7 +1414,7 @@
     "names-duaa/name-48-4-duaa.jpg": "b6bd9e9b3e394cc9459a405e3765295b4a909de3b82f3e7ac0c596a7d9b226d2",
     "names-v2/name-48-1-v2.jpg": "2a2a0afbd7f295ab2257a6cad7b232bc227a7a205cc14de9f82f34c5a0908057",
     "names-v2/name-48-2-v2.jpg": "d52d1e7d51da5692714c7df751628deb0593b6e1e863c3a1f743f3dd5f666816",
-    "names-v2/name-48-3-v2.jpg": "c900e1ae7c4f7cab574dd0f7d848b28539a586ea54aa1de9caa05ddf430df5b0",
+    "names-v2/name-48-3-v2.jpg": "aa91827c98452bb3ebebd71359abf98d2d7f4157f608df8dfb74e4bc42e9d395",
     "names-v2/name-48-4-end-v2.jpg": "8842dcb1cf481aa6b0e958641bb88ede7beec0601e82663815ef4ee816cee980"
    },
    "passed": "2026-12-25T18:04+03:00",
@@ -1448,7 +1448,7 @@
     "names-duaa/name-50-4-duaa.jpg": "69bd3a8f92d4bbd68ec46f525f89242bac3ebcf09fdf85555faf11af0a64a388",
     "names-v2/name-50-1-v2.jpg": "01a992946a51244f0a935f8722adc13fbdb2c6c5705db571676b403288c6c02b",
     "names-v2/name-50-2-v2.jpg": "8c7292e4de3dcc781b6cb778610cdd88e1a76b045b2f2b816157cc1956fadd74",
-    "names-v2/name-50-3-v2.jpg": "d67ec5dffebbda253fd9586dbe21e6278294bad630c1abac3c799293c3dc80e7",
+    "names-v2/name-50-3-v2.jpg": "2d3566db74d332ad5b405f0677dced8e31085fe1c7850d9674b3e2f7aad1ca99",
     "names-v2/name-50-4-end-v2.jpg": "0768b3fa0f3621d27341d77ef39051aefff44b9ab3a28e1fd49e86626dd5ed26"
    },
    "passed": "2026-12-25T18:04+03:00",
@@ -1482,7 +1482,7 @@
     "names-duaa/name-52-4-duaa.jpg": "d6c0b4c49a8bfc53a30e35241b4b961da366c93136dfa4339b6c28b153d27b4a",
     "names-v2/name-52-1-v2.jpg": "7ac9aab246b1102d469eeabbd736fc4c3a7fbb3937597e597f162d1519ba36b8",
     "names-v2/name-52-2-v2.jpg": "2d8a2ffbd88cef8473a8b140a78fdb29e5e351dcb5e629535c0c470a85b00785",
-    "names-v2/name-52-3-v2.jpg": "bf4a58b481ead3cb4d0de4048b08a955e591251b4627e902c6637d8ba8fd7df0",
+    "names-v2/name-52-3-v2.jpg": "4a46f45d9c66c4ae2798e0f4553855e79fdc882100679ec73a16f9302cb3dada",
     "names-v2/name-52-4-end-v2.jpg": "1f8b79d2cf9cae3867e59f4bb156ecb55fb6722d60afb987963611b535f97d56"
    },
    "passed": "2026-12-25T18:04+03:00",
@@ -8606,10 +8606,10 @@
     "after-its-post"
    ],
    "files": {
-    "m3/2027-01-05/0900-reel-r136.mp4": "streams:ad8d1c9870f418db57fadfb7b09228063e9eacb30c578cd2dc32de54a74b8b01"
+    "m3/2027-01-05/0900-duaa-n01.mp4": "streams:23de845f752eaaeecdda8c36a187680a6bb77d0628407ae40f84b21c5db9f3d7"
    },
    "passed": "2026-12-25T18:39+03:00",
-   "report": "quality-gate/reports/records-25dec-10jan-2026-12-25.md",
+   "report": "quality-gate/reports/new-duaas-2026-12-25.md",
    "stage": "B"
   },
   "m3-20270105-1400": {
@@ -8978,10 +8978,10 @@
     "after-its-post"
    ],
    "files": {
-    "m3/2027-01-07/0900-reel-r139.mp4": "streams:3d5b24fe9a6beb6fece3a80df3a605f36ae4105513c35cf4b49ee474174c1a79"
+    "m3/2027-01-07/0900-duaa-n03.mp4": "streams:ffaeb6b8b5afcaebf29d255e61c749cba6588145f37b4ba77bd0889840db0e05"
    },
    "passed": "2026-12-25T18:39+03:00",
-   "report": "quality-gate/reports/records-25dec-10jan-2026-12-25.md",
+   "report": "quality-gate/reports/new-duaas-2026-12-25.md",
    "stage": "B"
   },
   "m3-20270107-1400": {
