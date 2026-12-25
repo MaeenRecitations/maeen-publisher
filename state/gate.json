@@ -8313,6 +8313,40 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270110-2230": {
+   "checks": [
+    "clearance2",
+    "textlint",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "strangers/fys12.mp4": "streams:39ad13f57add6b8fbfbc6bb030ea2fdc253a48e72cba80d08ebaf650213616df"
+   },
+   "passed": "2026-12-25T05:59+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270110-2230-maghrib-story": {
+   "checks": [
+    "clearance2",
+    "textlint",
+    "soundcheck",
+    "smoothcheck",
+    "endcard",
+    "contrast",
+    "visualcheck"
+   ],
+   "files": {
+    "strangers/fys12.mp4": "streams:39ad13f57add6b8fbfbc6bb030ea2fdc253a48e72cba80d08ebaf650213616df"
+   },
+   "passed": "2026-12-25T05:59+03:00",
+   "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
   "m3-20270111-0900": {
    "checks": [
     "clearance2",
