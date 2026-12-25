@@ -2111,3 +2111,8 @@
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-25T02:12:46+00:00"}
 {"item": "yt-VmceF-qQ1Tg", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 561, "at": "2026-12-25T03:06:06+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-25T03:13:35+00:00"}
+{"item": "tawassul-2026-12-25-M14", "platform": "instagram", "result": "first-comment", "comment_id": "18121225913042177", "at": "2026-12-25T03:31:16+00:00"}
+{"item": "tawassul-2026-12-25-M14", "platform": "instagram", "result": "posted", "post_id": "18042380015913832", "at": "2026-12-25T03:31:16+00:00"}
+{"item": "tawassul-2026-12-25-M14", "platform": "facebook", "result": "posted", "post_id": "1683969056761994", "at": "2026-12-25T03:31:24+00:00"}
+{"item": "tawassul-2026-12-25-M14", "platform": "telegram", "result": "posted", "post_id": "562", "at": "2026-12-25T03:31:29+00:00"}
+{"item": "tawassul-2026-12-25-M14", "platform": "threads", "result": "posted", "post_id": "18066294629571652", "at": "2026-12-25T03:32:34+00:00"}
