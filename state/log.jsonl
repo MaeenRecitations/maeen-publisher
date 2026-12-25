@@ -2137,3 +2137,8 @@
 {"item": "yt-KpKN9VBCziE", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 573, "at": "2026-12-25T06:41:17+00:00"}
 {"item": "m3-20270108-0900", "platform": "instagram-trial", "result": "trial-posted", "post_id": "17894654364468922", "at": "2026-12-25T06:46:16+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-25T07:16:56+00:00"}
+{"item": "bookquote-2026-12-25", "platform": "instagram", "result": "first-comment", "comment_id": "18078304283784660", "at": "2026-12-25T07:31:25+00:00"}
+{"item": "bookquote-2026-12-25", "platform": "instagram", "result": "posted", "post_id": "18139137268788903", "at": "2026-12-25T07:31:25+00:00"}
+{"item": "bookquote-2026-12-25", "platform": "facebook", "result": "posted", "post_id": "1399192835512369", "at": "2026-12-25T07:31:33+00:00"}
+{"item": "bookquote-2026-12-25", "platform": "telegram", "result": "posted", "post_id": "574", "at": "2026-12-25T07:31:38+00:00"}
+{"item": "bookquote-2026-12-25", "platform": "threads", "result": "posted", "post_id": "18119905340153467", "at": "2026-12-25T07:32:20+00:00"}
