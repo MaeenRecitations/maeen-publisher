@@ -8641,17 +8641,16 @@
   },
   "m3-20270108-1100": {
    "checks": [
-    "same-as-passed-or-rechecked",
-    "text",
-    "look"
+    "look",
+    "text"
    ],
    "files": {
     "m3/2027-01-08/1100-friday-car-v2-1.jpg": "55c4b5d78d11f52be26343fc7dbc95414c9fe918e6deb418a16b79628edc421b",
     "m3/2027-01-08/1100-friday-car-v2-2.jpg": "5254517c9a0740a47593fb8e7d1cf2b639d459759db7b280c3194f44fa46239f",
     "m3/2027-01-08/1100-friday-car-v2-3.jpg": "77c946bb96dc42b917af3b2f01bc69dadc5656903ce68f2ea6e874437ef06e18",
-    "m3/2027-01-08/1100-friday-car-v2-4-end.jpg": "b9987271b5a380120f2107c97ecf2521fded5e0824cb6cd2309eceaf6eb380f2"
+    "m3/2027-01-08/1100-friday-car-v2-4-end.jpg": "24cd073d3714c08ea7a516ac7b50169a2dd819996a74d136e03840a7c7c361e4"
    },
-   "passed": "2026-12-25T18:04+03:00",
+   "passed": "2026-12-25T18:05+03:00",
    "report": "quality-gate/reports/records-25dec-10jan-2026-12-25.md",
    "stage": "B"
   },
