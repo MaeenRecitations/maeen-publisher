@@ -7,6 +7,7 @@ Then: add_channels (telegram), extras (alt + first comment), pre-post checks. Me
 (default: this repo's media/; maeen-media/media once the poster reads from there). Commit/push is done by the caller.
 Media source priority for month-3 files (all gated):
   unified-c4c5/m3 (C4/C5 teal tawassul, gate PASS 11 Dec) > sky-glass/m3-swap > fixes-nocut/m3-sound34 > b3 sound-v4 branch > m3-unchanged sound-v4 branch > fixes-nocut/m3 > month-3 package."""
+from datetime import datetime, timedelta, timezone
 import json, os, re, sys, shutil, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I = '/mnt/project-files/instagram'
@@ -286,7 +287,7 @@ json.dump(sched, open(sp, 'w'), ensure_ascii=False, indent=1)
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'telegram', '--write'], check=True)
 subprocess.run([sys.executable, os.path.join(R, 'add_channels.py'), sp, '--from', a, '--only', 'threads', '--write'], check=True)   # Threads live 10 Dec
 subprocess.run([sys.executable, os.path.join(R, 'tools/extras.py'), sp, a], check=True)
-subprocess.run([sys.executable, os.path.join(R, 'tools/stories.py'), sp, a, '--write'], check=True)   # 5 Stories a day at the prayer times (person, 12 Dec)
+subprocess.run([sys.executable, os.path.join(R, 'tools/stories.py'), sp, max(a, datetime.now(timezone(timedelta(hours=3))).isoformat(timespec='seconds')), '--write'], check=True)   # 5 Stories a day at the prayer times (person, 12 Dec)
 subprocess.run([sys.executable, os.path.join(R, 'tools/crosslinks.py'), sp, a, '--write'], check=True)   # cross-platform line (11 Dec, gated)
 # Reel sound 80% lower (person 16 Dec 2:40 PM, "Every Ma'een Reel"): 0.2x gain on any loaded Reel still at the old level
 # (> -42 LUFS). Video stream copied; already-quiet files are left alone. The gate's soundcheck targets match (-48 bed-only).
