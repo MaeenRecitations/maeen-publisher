@@ -2265,3 +2265,6 @@
 {"item": "bookquote-2026-12-26", "platform": "telegram", "result": "posted", "post_id": "619", "at": "2026-12-26T07:31:30+00:00"}
 {"item": "bookquote-2026-12-26", "platform": "threads", "result": "posted", "post_id": "18118804157614303", "at": "2026-12-26T07:32:12+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-26T07:49:04+00:00"}
+{"item": "yt-YiVd6rzWySU", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 620, "at": "2026-12-26T08:00:41+00:00"}
+{"item": "yt-ZlO49B3B5M0", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 621, "at": "2026-12-26T08:00:44+00:00"}
+{"item": "yt-Np4dV4gyqNc", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 622, "at": "2026-12-26T08:00:48+00:00"}
