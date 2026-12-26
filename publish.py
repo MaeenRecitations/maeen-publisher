@@ -129,7 +129,7 @@ def ig_quota(tok, ig):
 def ig_post(it, tok, ig, story=False):
     cap = it["caption"]
     if story:
-        files = it["files"]
+        files = [it["story_file"]] if it.get("story_file") else it["files"]   # own copy when the Reel is over 60 s
         if it["kind"] == "carousel" and len(files) > 1:
             files = files[:-1]          # every slide in order, but not the end card (last slide)
         else:
@@ -234,7 +234,7 @@ def fb_story(it, tok, page):
     st = call("POST", f"{G}/{page}/video_stories", upload_phase="start", access_token=tok)
     vid = st["video_id"]
     r = requests.post(st.get("upload_url", f"https://rupload.facebook.com/video-upload/{V}/{vid}"),
-                      headers={"Authorization": f"OAuth {tok}", "file_url": url(it["files"][0])}, timeout=300)
+                      headers={"Authorization": f"OAuth {tok}", "file_url": url(it.get("story_file") or it["files"][0])}, timeout=300)
     if r.status_code >= 400: raise RuntimeError(f"Facebook story upload {r.status_code} {r.text[:300]}")
     return str(call("POST", f"{G}/{page}/video_stories", upload_phase="finish", video_id=vid, access_token=tok).get("post_id", vid))
 
@@ -445,7 +445,7 @@ def main():
         keep = set()
         for it in sched["items"]:
             last = datetime.fromisoformat(it["when"]) + timedelta(minutes=it.get("story_after_minutes") or 0)
-            if now < last + timedelta(days=1): keep.update(it["files"])
+            if now < last + timedelta(days=1): keep.update(it["files"] + [it["story_file"]] * bool(it.get("story_file")))
         gone = 0
         for root, _, files in os.walk("media"):
             for f in files:
