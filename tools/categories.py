@@ -24,10 +24,11 @@ CATS = {
     'friday':       ('الجمعة', 'Friday', False),
     'names':        ('أسماء الله الحسنى', 'Names of Allah', False),
     'special':      ('مناسبات', 'Special days', False),
+    'announce':     ('إعلان سلسلة', 'Film series announcement', True),   # his words, 26 Dec 7:39 PM: the film narrator reads it
 }
 SLOTS = (('Tawassul', 'tawassul'), ('Book quote', 'book'), ('A Note for Your Heart', 'note'), ('Abshir', 'abshir'),
          ('Lit-book', 'lit-book'), ('For you', 'for-you'), ('Tasbeeh', 'tasbeeh'), ('Friday', 'friday'),
-         ('Name of Allah', 'names'), ('Verse Reel', 'quran'), ('A Moment with an Ayah', 'quran'), ('Special', 'special'))
+         ('Name of Allah', 'names'), ('Verse Reel', 'quran'), ('A Moment with an Ayah', 'quran'), ('Special', 'special'), ('Announcement', 'announce'))
 # the type tag printed on every daily duaa caption
 TAGS = (('| دعاء من القرآن', 'duaa-quran'), ('| دعاء من السنة', 'duaa-sunnah'), ('| أذكار', 'adhkar'), ('| من السنة النبوية', 'hadith'))
 

@@ -7,7 +7,10 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert
 import publish, add_channels as ac
 MR = os.path.join(os.environ.get('MEDIA_REPO', '/home/user/maeen-media'), 'media')
 cov = [x for x in sys.argv if x.startswith('--cover=')]; a = [x for x in sys.argv[1:] if not x.startswith('--')]; iid, when, f, cap = a[:4]
-cap = open(cap, encoding='utf-8').read().strip(); paras = cap.split('\n\n')
+cap = open(cap, encoding='utf-8').read().strip()
+AI = 'صوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.'
+if '--ai' in sys.argv and 'AI tools' not in cap: h, t = cap.rsplit('\n\n', 1); cap = f'{h}\n\n{AI}\n\n{t}'
+paras = cap.split('\n\n')
 assert paras[-1].startswith('#'), 'hashtags must be the last paragraph'
 rel = f'ads/{iid}.mp4'; paras = [q.replace('\nوالرابط في نبذة الحساب أيضًا.', '').replace(' Link in bio.', '') for q in paras]   # the link can be tapped outside Instagram
 body = '\n\n'.join(paras[:-1]); u = lambda t: len(t.encode('utf-16-le')) // 2
