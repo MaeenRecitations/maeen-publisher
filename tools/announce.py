@@ -15,7 +15,7 @@ assert paras[-1].startswith('#'), 'hashtags must be the last paragraph'
 rel = f'ads/{iid}.mp4'; paras = [q.replace('\nوالرابط في نبذة الحساب أيضًا.', '').replace(' Link in bio.', '') for q in paras]   # the link can be tapped outside Instagram
 body = '\n\n'.join(paras[:-1]); u = lambda t: len(t.encode('utf-16-le')) // 2
 it = dict(id=iid, when=when, slot='Announcement', kind='reel', files=[rel], caption=cap, caption_fb=body, content_key=iid, own_text=True,
-          platforms=['instagram', 'facebook', 'telegram', 'threads'], story_after_minutes=3, threads_topic='Islam')
+          platforms=['instagram', 'facebook', 'telegram', 'threads'], story_after_minutes=3, fb_story_after_minutes=3, threads_topic='Islam')
 if len(a) > 4: it['first_comment'] = open(a[4], encoding='utf-8').read().strip()
 if '--ai' in sys.argv: it['ai_label'] = True   # AI voice or images
 if cov: it['cover_ms'] = int(float(cov[0][8:]) * 1000)

@@ -229,6 +229,15 @@ def fb_post(it, tok, page, hidden=False):
     p = {f"attached_media[{i}]": json.dumps({"media_fbid": x}) for i, x in enumerate(ids)}
     return call("POST", f"{G}/{page}/feed", message=msg, access_token=tok, **p)["id"]
 
+def fb_story(it, tok, page):
+    """Video Story on the Facebook Page (his ask 26 Dec 8:31 PM: film announcements also as Stories)."""
+    st = call("POST", f"{G}/{page}/video_stories", upload_phase="start", access_token=tok)
+    vid = st["video_id"]
+    r = requests.post(st.get("upload_url", f"https://rupload.facebook.com/video-upload/{V}/{vid}"),
+                      headers={"Authorization": f"OAuth {tok}", "file_url": url(it["files"][0])}, timeout=300)
+    if r.status_code >= 400: raise RuntimeError(f"Facebook story upload {r.status_code} {r.text[:300]}")
+    return str(call("POST", f"{G}/{page}/video_stories", upload_phase="finish", video_id=vid, access_token=tok).get("post_id", vid))
+
 # ---------- Threads ----------
 def th_wait(cid, tok, limit=600):
     """Wait until Threads has processed a container (videos can take a few minutes)."""
@@ -455,6 +464,7 @@ def main():
         when = datetime.fromisoformat(it["when"])
         jobs = [(p, when) for p in it["platforms"]]
         if it.get("story_after_minutes") is not None: jobs.append(("instagram-story", when + timedelta(minutes=it["story_after_minutes"])))
+        if it.get("fb_story_after_minutes") is not None: jobs.append(("facebook-story", when + timedelta(minutes=it["fb_story_after_minutes"])))
         for plat, at in jobs:
             key = f"{it['id']}:{plat}"
             if key in state["done"] or now < at: continue
@@ -470,6 +480,7 @@ def main():
                 src = it["id"].rsplit("-", 2)[0]; own = next((i for i in sched["items"] if i["id"] == src), None)
                 if own and "instagram" in own["platforms"] and not str(state["done"].get(f"{src}:instagram", "")).isdigit():
                     print(f"{it['id']}: waits for its post"); continue
+            if plat == "facebook-story" and not str(state["done"].get(f"{it['id']}:facebook", ""))[:1].isdigit(): continue   # after its post
             if plat in SECRET:
                 if not ch.ready(plat): problems += 1; continue   # check failed: retry next run
                 errs = [e for e in checks(it, state, month_root) if e.startswith(("file missing", "never-repeat"))]
@@ -486,6 +497,7 @@ def main():
                     if used >= total - 2: raise RuntimeError(f"Instagram daily limit nearly reached ({used}/{total})")
                     pid = ig_post(it, tok, ig)
                 elif plat == "instagram-story": pid = ig_post(it, tok, ig, story=True)
+                elif plat == "facebook-story": pid = fb_story(it, tok, page)
                 elif plat == "facebook": pid = fb_post(it, tok, page)
                 elif plat == "threads":
                     pid = th_post(it, os.environ["THREADS_TOKEN"], th)
