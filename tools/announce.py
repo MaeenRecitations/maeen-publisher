@@ -1,5 +1,5 @@
 """One-off announcement Reel on all four apps (his ask 26 Dec: the By Measure series). Prepares only; you push.
-Usage: announce.py ID "2026-12-26T21:00:00+03:00" reel.mp4 caption.txt [first_comment.txt] [--cover=SECOND] [--write]
+Usage: announce.py ID "2026-12-26T21:00:00+03:00" reel.mp4 caption.txt [first_comment.txt] [--cover=SECOND] [--ai] [--write]
 caption.txt: the full caption with exactly 5 hashtags as the last paragraph. Facebook, Telegram and Threads get it without the hashtags;
 long text goes to a reply (Telegram 1024, Threads 500). --write copies the file to the media repo and adds the item; without it only the checks run."""
 import json, os, shutil, sys
@@ -14,6 +14,7 @@ body = '\n\n'.join(paras[:-1]); u = lambda t: len(t.encode('utf-16-le')) // 2
 it = dict(id=iid, when=when, slot='Announcement', kind='reel', files=[rel], caption=cap, caption_fb=body, content_key=iid, own_text=True,
           platforms=['instagram', 'facebook', 'telegram', 'threads'], story_after_minutes=3, threads_topic='Islam')
 if len(a) > 4: it['first_comment'] = open(a[4], encoding='utf-8').read().strip()
+if '--ai' in sys.argv: it['ai_label'] = True   # AI voice or images
 if cov: it['cover_ms'] = int(float(cov[0][8:]) * 1000)
 th = ac.th_chunks(paras[:-1]); it['threads_text'] = th[0]
 if len(th) > 1: it['threads_more'] = th[1:]
