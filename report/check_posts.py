@@ -21,9 +21,10 @@ def pages(u, tok, **p):
         if "error" in j: raise RuntimeError(str(j["error"].get("message"))[:140])
 me = get(f"{V}/me", TOK, fields="id,instagram_business_account"); PAGE, IG = me["id"], me["instagram_business_account"]["id"]
 def grid():   # every feed post, with "shared to the profile grid", and the Stories that are up
-    for x in pages(f"{V}/{IG}/media", TOK, fields="id,timestamp,media_product_type,is_shared_to_feed"): print("GRID", x["id"], x["timestamp"], x.get("media_product_type"), x.get("is_shared_to_feed"))
+    for x in pages(f"{V}/{IG}/media", TOK, fields="id,timestamp,media_product_type,is_shared_to_feed,permalink"): print("GRID", x["id"], x["timestamp"], x.get("media_product_type"), x.get("is_shared_to_feed"), x.get("permalink"))
     for x in pages(f"{V}/{IG}/stories", TOK, fields="id,timestamp"): print("STORY", x["id"], x["timestamp"])
     for x in pages(f"{V}/{PAGE}/published_posts", TOK, fields="id,created_time,is_published,is_hidden,permalink_url"): print("FB", x["id"], x["created_time"], x.get("is_published"), x.get("is_hidden"), x.get("permalink_url"))
+    for x in get(f"{T}/me/threads", TH, fields="id,timestamp,permalink", limit=25).get("data", []): print("THREADS", x["id"], x["timestamp"], x.get("permalink"))
 def films():
     def show(app, rows, text):
         up = [x for x in rows if hit(text(x))]
