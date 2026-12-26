@@ -1416,7 +1416,11 @@
   "aff-20261226-0030-fb:facebook": "2125932038109357",
   "dec-reel-127:facebook": "2390362028414973",
   "dec-reel-127:telegram": "649",
-  "dec-reel-127:threads": "18137848873773644"
+  "dec-reel-127:threads": "18137848873773644",
+  "ad-the-witness-v3:instagram": "18000410073063132",
+  "ad-the-witness-v3:facebook": "1160789696850094",
+  "ad-the-witness-v3:telegram": "650",
+  "ad-the-witness-v3:threads": "18077277191790151"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -1738,7 +1742,8 @@
   "abshir-11": "abshir-20261226-1730",
   "dec-b742348c5c6e": "dec-duaa-161",
   "bookquote2-2026-12-26": "bookquote2-2026-12-26",
-  "litbook-lb05": "litbook-2026-12-26"
+  "litbook-lb05": "litbook-2026-12-26",
+  "ad-the-witness-v3": "ad-the-witness-v3"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
