@@ -462,7 +462,7 @@ def main():
     lost = 0   # items that will never go out (missed their window, or held by a check)
     for it in sched["items"]:
         if it.get("gate") == "hold":   # quality gate: failed review, wait for a fixed version
-            if not state.setdefault("held", {}).get(it["id"]):
+            if not it.get("hold_quiet") and not state.setdefault("held", {}).get(it["id"]):   # hold_quiet: waits by plan, no alert
                 state["held"][it["id"]] = datetime.now(timezone.utc).isoformat(); log(item=it["id"], result="held-by-gate")
             continue
         when = datetime.fromisoformat(it["when"])
