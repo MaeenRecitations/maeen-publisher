@@ -2373,6 +2373,21 @@
    "report": "quality-gate/reports/channel-ad-2026-12-27.md",
    "stage": "B"
   },
+  "ad-youtube-channel-v3": {
+   "checks": [
+    "look",
+    "text",
+    "contrast",
+    "qr",
+    "live-compare"
+   ],
+   "files": {
+    "ads/ad-youtube-channel-v3.jpg": "cc6fd51f67793f5bd49741ecf3f931614e1436469aa549c21c7d63a61183846d"
+   },
+   "passed": "2026-12-27T12:49+03:00",
+   "report": "quality-gate/reports/channel-ad-2026-12-27.md",
+   "stage": "B"
+  },
   "aff-20261222-0030-fb": {
    "checks": [
     "clearance2",
