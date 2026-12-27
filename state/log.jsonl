@@ -2377,3 +2377,4 @@
 {"item": "aff-20261227-0730", "platform": "telegram", "result": "posted", "post_id": "660", "at": "2026-12-27T04:36:54+00:00"}
 {"item": "aff-20261227-0730", "platform": "threads", "result": "posted", "post_id": "18001601265100375", "at": "2026-12-27T04:37:35+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-27T04:59:48+00:00"}
+{"item": "yt-Q5_wX3Jt28A", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 661, "at": "2026-12-27T05:22:02+00:00"}
