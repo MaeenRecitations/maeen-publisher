@@ -21350,7 +21350,7 @@
   },
   {
    "id": "ad-youtube-channel-v3",
-   "when": "2026-12-28T21:00:00+03:00",
+   "when": "2026-12-27T18:38:00+03:00",
    "slot": "Announcement",
    "kind": "image",
    "files": [
@@ -21376,6 +21376,36 @@
    "caption_tg": "كلّ هذا على قناة مَعِين في يوتيوب:\nتلاوات قرآنية بجودة 4K بصوت الحُصَري والعَفاسي، وسلاسلنا: الشاهد، بمقدار، أعِد النظر، حبر ونور، ما بقي، وقريبًا العمل الصغير.\nاشترك وكن جزءًا من الخير.\n\nAll of this is on the Ma'een YouTube channel:\nQuran recitations in 4K by Al-Hussary and Alafasy, and our series: The Witness, By Measure, Look Again, Ink and Light, What Remains, and coming soon, The Small Deed.\nSubscribe and be part of something good.\n\nYouTube: https://youtube.com/@MaeenRecitations",
    "gate": "hold",
    "hold_quiet": true
+  },
+  {
+   "id": "ad-all-series-v10",
+   "when": "2026-12-27T18:31:00+03:00",
+   "slot": "Announcement",
+   "kind": "reel",
+   "files": [
+    "ads/ad-all-series-v10.mp4"
+   ],
+   "caption": "ست سلاسل من مَعِين على يوتيوب، وهدف واحد: أن نزداد معرفةً بخالقنا.\n\nالشاهد: شيء واحد، نروي من خلاله قصة نبي.\nبمقدار: سؤال واحد، نجيب عنه بالوزن والعدّ والتجربة.\nأعِد النظر: شيء مألوف، حتى تعيد النظر إليه.\nحبر ونور: صفحة من كتاب قديم، والفكرة التي ما زالت تصل إلينا.\nما بقي: مكان حقيقي ذكره القرآن، وما بقي منه حتى اليوم.\nالعمل الصغير: قريبًا.\n\nشاهد الحلقات الأولى الآن على قناتنا في يوتيوب. والرابط في نبذة الحساب أيضًا.\n\nSix series by Ma'een, one goal: to know our Creator a little more. The Witness, By Measure, Look Again, Ink and Light, What Remains, and coming soon, The Small Deed.\nWatch the first episodes now on our YouTube channel. Link in bio.\n\nEnglish narration, Arabic subtitles. No music.\nBe part of something good · كن جزءًا من الخير\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.\n\n#مَعين #قصص_الأنبياء #العلم_والإيمان #IslamicHistory #maeen",
+   "caption_fb": "ست سلاسل من مَعِين على يوتيوب، وهدف واحد: أن نزداد معرفةً بخالقنا.\n\nالشاهد: شيء واحد، نروي من خلاله قصة نبي.\nبمقدار: سؤال واحد، نجيب عنه بالوزن والعدّ والتجربة.\nأعِد النظر: شيء مألوف، حتى تعيد النظر إليه.\nحبر ونور: صفحة من كتاب قديم، والفكرة التي ما زالت تصل إلينا.\nما بقي: مكان حقيقي ذكره القرآن، وما بقي منه حتى اليوم.\nالعمل الصغير: قريبًا.\n\nشاهد الحلقات الأولى الآن على قناتنا في يوتيوب.\nhttps://youtube.com/@MaeenRecitations\n\nSix series by Ma'een, one goal: to know our Creator a little more. The Witness, By Measure, Look Again, Ink and Light, What Remains, and coming soon, The Small Deed.\nWatch the first episodes now on our YouTube channel.\n\nEnglish narration, Arabic subtitles. No music.\nBe part of something good · كن جزءًا من الخير\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools.",
+   "content_key": "ad-all-series-v10",
+   "own_text": true,
+   "platforms": [
+    "instagram",
+    "facebook",
+    "telegram",
+    "threads"
+   ],
+   "story_after_minutes": 3,
+   "fb_story_after_minutes": 3,
+   "threads_topic": "Islam",
+   "ai_label": true,
+   "story_file": "ads/ad-all-series-v10-story.mp4",
+   "cover_ms": 9200,
+   "threads_text": "ست سلاسل من مَعِين على يوتيوب، وهدف واحد: أن نزداد معرفةً بخالقنا.\n\nالشاهد: شيء واحد، نروي من خلاله قصة نبي.\nبمقدار: سؤال واحد، نجيب عنه بالوزن والعدّ والتجربة.\nأعِد النظر: شيء مألوف، حتى تعيد النظر إليه.\nحبر ونور: صفحة من كتاب قديم، والفكرة التي ما زالت تصل إلينا.\nما بقي: مكان حقيقي ذكره القرآن، وما بقي منه حتى اليوم.\nالعمل الصغير: قريبًا.\n\nشاهد الحلقات الأولى الآن على قناتنا في يوتيوب.\nhttps://youtube.com/@MaeenRecitations",
+   "threads_more": [
+    "Six series by Ma'een, one goal: to know our Creator a little more. The Witness, By Measure, Look Again, Ink and Light, What Remains, and coming soon, The Small Deed.\nWatch the first episodes now on our YouTube channel.\n\nEnglish narration, Arabic subtitles. No music.\nBe part of something good · كن جزءًا من الخير\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools."
+   ],
+   "caption_tg": "ست سلاسل من مَعِين على يوتيوب، وهدف واحد: أن نزداد معرفةً بخالقنا.\n\nالشاهد: شيء واحد، نروي من خلاله قصة نبي.\nبمقدار: سؤال واحد، نجيب عنه بالوزن والعدّ والتجربة.\nأعِد النظر: شيء مألوف، حتى تعيد النظر إليه.\nحبر ونور: صفحة من كتاب قديم، والفكرة التي ما زالت تصل إلينا.\nما بقي: مكان حقيقي ذكره القرآن، وما بقي منه حتى اليوم.\nالعمل الصغير: قريبًا.\n\nشاهد الحلقات الأولى الآن على قناتنا في يوتيوب.\nhttps://youtube.com/@MaeenRecitations\n\nSix series by Ma'een, one goal: to know our Creator a little more. The Witness, By Measure, Look Again, Ink and Light, What Remains, and coming soon, The Small Deed.\nWatch the first episodes now on our YouTube channel.\n\nEnglish narration, Arabic subtitles. No music.\nBe part of something good · كن جزءًا من الخير\n\nصوت السرد مصنوع بأدوات الذكاء الاصطناعي.\nNarration voice made with AI tools."
   }
  ]
 }
