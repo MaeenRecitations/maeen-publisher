@@ -230,7 +230,11 @@ def fb_post(it, tok, page, hidden=False):
     return call("POST", f"{G}/{page}/feed", message=msg, access_token=tok, **p)["id"]
 
 def fb_story(it, tok, page):
-    """Video Story on the Facebook Page (his ask 26 Dec 8:31 PM: film announcements also as Stories)."""
+    """Video or picture Story on the Facebook Page (his ask 26 Dec 8:31 PM: film announcements also as Stories)."""
+    f = it.get("story_file") or it["files"][0]
+    if not f.endswith(".mp4"):   # still image: an unpublished photo, then the Story made from it
+        ph = call("POST", f"{G}/{page}/photos", url=url(f), published="false", access_token=tok)["id"]
+        return str(call("POST", f"{G}/{page}/photo_stories", photo_id=ph, access_token=tok).get("post_id", ph))
     st = call("POST", f"{G}/{page}/video_stories", upload_phase="start", access_token=tok)
     vid = st["video_id"]
     r = requests.post(st.get("upload_url", f"https://rupload.facebook.com/video-upload/{V}/{vid}"),
