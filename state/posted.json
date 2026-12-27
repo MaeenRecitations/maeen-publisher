@@ -1495,7 +1495,11 @@
   "20261227-1830:instagram": "18118867250229801",
   "20261227-1830:facebook": "1050564354081113",
   "20261227-1830:telegram": "689",
-  "20261227-1830:threads": "17894797269689902"
+  "20261227-1830:threads": "17894797269689902",
+  "ad-all-series-v10:instagram": "18162297643510038",
+  "ad-all-series-v10:facebook": "1543203804564630",
+  "ad-all-series-v10:telegram": "690",
+  "ad-all-series-v10:threads": "17923815339497585"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -1834,7 +1838,8 @@
   "names-v2-32": "20261227-1500-v2",
   "dec-96a7e9c88ead": "dec-duaa-128",
   "bookquote2-2026-12-27": "bookquote2-2026-12-27",
-  "813989dda8d03b2a": "20261227-1830"
+  "813989dda8d03b2a": "20261227-1830",
+  "ad-all-series-v10": "ad-all-series-v10"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
