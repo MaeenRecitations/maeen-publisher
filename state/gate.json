@@ -2356,6 +2356,23 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "ad-youtube-channel-20261228": {
+   "checks": [
+    "text",
+    "language",
+    "contrast",
+    "spacing",
+    "qr",
+    "look",
+    "gemini"
+   ],
+   "files": {
+    "ads/ad-youtube-channel-20261228.jpg": "74d9d0f2b49a703d91b7263a97c3adeb1dc2c77e91f207bbd95a3992d8636733"
+   },
+   "passed": "2026-12-27T09:52+03:00",
+   "report": "quality-gate/reports/channel-ad-2026-12-27.md",
+   "stage": "B"
+  },
   "aff-20261222-0030-fb": {
    "checks": [
     "clearance2",
