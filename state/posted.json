@@ -1501,7 +1501,11 @@
   "ad-all-series-v10:telegram": "690",
   "ad-all-series-v10:threads": "17923815339497585",
   "ad-all-series-v10:instagram-story": "18159240301622411",
-  "ad-all-series-v10:facebook-story": "2212057646051375"
+  "ad-all-series-v10:facebook-story": "2212057646051375",
+  "ad-youtube-channel-v3:instagram": "18036765203684756",
+  "ad-youtube-channel-v3:facebook": "122117261877560793",
+  "ad-youtube-channel-v3:telegram": "691",
+  "ad-youtube-channel-v3:threads": "17881034907584908"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -1841,7 +1845,8 @@
   "dec-96a7e9c88ead": "dec-duaa-128",
   "bookquote2-2026-12-27": "bookquote2-2026-12-27",
   "813989dda8d03b2a": "20261227-1830",
-  "ad-all-series-v10": "ad-all-series-v10"
+  "ad-all-series-v10": "ad-all-series-v10",
+  "ad-youtube-channel-v3": "ad-youtube-channel-v3"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
@@ -2462,7 +2467,9 @@
   "Ne_2kn8IiLM": 687,
   "dmWIm0ddi3Q": "skip-other",
   "tsImBBSi8rc": "skip-other",
-  "RDk0Byps0oY": "skip-other"
+  "RDk0Byps0oY": "skip-other",
+  "hvrUjDUxXYM": "skip-other",
+  "6sHayRa88j4": "skip-other"
  },
  "yt_error_at": "2026-12-27T07:06:06.992515+00:00",
  "alerted": {
