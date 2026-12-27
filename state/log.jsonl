@@ -2364,3 +2364,4 @@
 {"item": "yt-JlId87dby7o", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 656, "at": "2026-12-26T22:53:55+00:00"}
 {"item": "yt-WclcPKvbJNU", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 657, "at": "2026-12-27T00:39:04+00:00"}
 {"item": "20261226-2230-fajr-story", "platform": "instagram-story", "result": "posted", "post_id": "18136412557692636", "at": "2026-12-27T01:55:30+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-27T02:58:26+00:00"}
