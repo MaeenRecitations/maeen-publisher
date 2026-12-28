@@ -2498,3 +2498,4 @@
 {"item": "tawassul-2026-12-28-M17", "platform": "telegram", "result": "posted", "post_id": "699", "at": "2026-12-28T03:31:04+00:00"}
 {"item": "tawassul-2026-12-28-M17", "platform": "threads", "result": "posted", "post_id": "18146217925712758", "at": "2026-12-28T03:32:26+00:00"}
 {"item": "yt-1WAjr-LdnEU", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 700, "at": "2026-12-28T03:32:27+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-28T03:39:54+00:00"}
