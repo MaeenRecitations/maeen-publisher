@@ -2492,3 +2492,9 @@
 {"item": "aff-20261228-0030", "platform": "threads", "result": "posted", "post_id": "18133393303922943", "at": "2026-12-27T21:33:13+00:00"}
 {"item": "20261227-2230-fajr-story", "platform": "instagram-story", "result": "posted", "post_id": "18098015729700473", "at": "2026-12-28T01:57:09+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-28T02:39:21+00:00"}
+{"item": "tawassul-2026-12-28-M17", "platform": "instagram", "result": "first-comment", "comment_id": "18387162736241955", "at": "2026-12-28T03:30:49+00:00"}
+{"item": "tawassul-2026-12-28-M17", "platform": "instagram", "result": "posted", "post_id": "18020487186002951", "at": "2026-12-28T03:30:49+00:00"}
+{"item": "tawassul-2026-12-28-M17", "platform": "facebook", "result": "posted", "post_id": "1466445552307539", "at": "2026-12-28T03:31:00+00:00"}
+{"item": "tawassul-2026-12-28-M17", "platform": "telegram", "result": "posted", "post_id": "699", "at": "2026-12-28T03:31:04+00:00"}
+{"item": "tawassul-2026-12-28-M17", "platform": "threads", "result": "posted", "post_id": "18146217925712758", "at": "2026-12-28T03:32:26+00:00"}
+{"item": "yt-1WAjr-LdnEU", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 700, "at": "2026-12-28T03:32:27+00:00"}
