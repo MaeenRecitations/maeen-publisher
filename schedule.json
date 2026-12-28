@@ -9519,6 +9519,8 @@
   },
   {
    "id": "dec-reel-152",
+   "gate": "hold",
+   "hold_quiet": true,
    "when": "2026-12-28T09:01:00+03:00",
    "slot": "December fix: replaces a broken hand-scheduled post (person deletes the old one)",
    "kind": "reel",
@@ -20115,6 +20117,8 @@
   },
   {
    "id": "dec-reel-152-dhuhr-story",
+   "gate": "hold",
+   "hold_quiet": true,
    "when": "2026-12-28T11:40:00+03:00",
    "slot": "Story at Dhuhr (December fix: replaces a broken hand-scheduled post (person deletes the old one))",
    "kind": "reel",
