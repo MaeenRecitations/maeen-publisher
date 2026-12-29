@@ -2643,3 +2643,4 @@
 {"item": "dec-duaa-130", "platform": "facebook", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 408 Failed to get response from upstream: Error receiving response headers, err=Read timeout after 60000\"}}", "at": "2026-12-29T13:01:45+00:00"}
 {"item": "dec-duaa-130", "platform": "telegram", "result": "posted", "post_id": "739", "at": "2026-12-29T13:01:49+00:00"}
 {"item": "dec-duaa-130", "platform": "threads", "result": "posted", "post_id": "17984254824159874", "at": "2026-12-29T13:02:30+00:00"}
+{"item": "yt-rfHDcEa5CZw", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 740, "at": "2026-12-29T13:04:45+00:00"}
