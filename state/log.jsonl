@@ -2638,3 +2638,8 @@
 {"item": "20261230-1200-v2", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122117785863560793", "at": "2026-12-29T12:01:38+00:00"}
 {"item": "20261230-1200-v2", "platform": "threads", "result": "posted", "post_id": "18140538724775944", "at": "2026-12-29T12:02:39+00:00"}
 {"item": "20261230-1200-v2", "platform": "telegram", "result": "posted", "post_id": "734,735,736,737,738", "at": "2026-12-29T12:02:41+00:00"}
+{"item": "dec-duaa-130", "platform": "instagram", "result": "first-comment", "comment_id": "17915343018670771", "at": "2026-12-29T13:00:44+00:00"}
+{"item": "dec-duaa-130", "platform": "instagram", "result": "posted", "post_id": "18115463065926143", "at": "2026-12-29T13:00:44+00:00"}
+{"item": "dec-duaa-130", "platform": "facebook", "result": "error", "why": "Facebook reel upload 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 408 Failed to get response from upstream: Error receiving response headers, err=Read timeout after 60000\"}}", "at": "2026-12-29T13:01:45+00:00"}
+{"item": "dec-duaa-130", "platform": "telegram", "result": "posted", "post_id": "739", "at": "2026-12-29T13:01:49+00:00"}
+{"item": "dec-duaa-130", "platform": "threads", "result": "posted", "post_id": "17984254824159874", "at": "2026-12-29T13:02:30+00:00"}
