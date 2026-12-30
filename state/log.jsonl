@@ -2702,3 +2702,4 @@
 {"item": "aff-20261230-0730", "platform": "instagram", "result": "posted", "post_id": "18023001719991765", "at": "2026-12-30T04:32:03+00:00"}
 {"item": "aff-20261230-0730", "platform": "telegram", "result": "posted", "post_id": "752", "at": "2026-12-30T04:32:08+00:00"}
 {"item": "aff-20261230-0730", "platform": "threads", "result": "posted", "post_id": "17919605904281594", "at": "2026-12-30T04:32:48+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-30T04:59:18+00:00"}
