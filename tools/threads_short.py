@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Short text for the Threads app (person, 30 Dec 2026: "make it shorter so it fits threads style").
   tools/threads_short.py <schedule.json> [--from ISO-time] [--write]
-One post, no replies. Every line is copied from the item's own approved caption (caption_fb), nothing is reworded.
+One post, no replies. Every line is copied from the item's own approved caption (caption_fb); only the labels OURS, REFL, POST and AI_AR are added.
+Rules agreed with the quality gate: quality-gate/reports/threads-short-2026-12-30.md. Our own sentence never stands alone above a reference (it would read as the verse or hadith).
 A verse, duaa or hadith stands whole in Arabic and English, or whole in English only, or not at all (it is in the picture or video): never a part.
 Dropped: save/share/follow lines, the "also on" line, keywords, whatever the post itself already shows.
 Always kept: the reference, a care line (doctor / someone you trust), a note on a disputed date, the AI-voice line.
@@ -9,9 +10,17 @@ Kinds it doesn't know (announcements) are left alone and printed. Instagram, Fac
 import json, re, sys
 from datetime import datetime, timedelta, timezone
 AIM = 220     # a verse or duaa stands in both languages only up to this length
-MAX = 350     # above this the item is printed for a look
+NOTE = {'20261230-1600', 'm3-20270109-1600'}   # unclear without the note
+MAX = 400     # above this the item is printed for a look
 CARE = re.compile(r"If the heaviness|[Tt]alk to (someone|a doctor)|a doctor|crisis")
 AI = 'Narration voice made with AI tools.'
+OURS = "دعاء من كتابة معين · A duaa written by Ma'een"
+REFL = 'تأمّل في · A reflection on '
+POST = 'في هذا المنشور · In this post:\n'
+AI_AR = 'صوت السرد بالذكاء الاصطناعي · '
+FRAG = {f'bookquote2-{d}' for d in ('2026-12-31', '2027-01-01', '2027-01-08', '2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-14')}   # Arabic that starts or ends mid-sentence: left out
+OWN = {'m3-20270107-1400': ("In this world there is a paradise; whoever does not enter it will not enter the Paradise of the Hereafter. 🤍", " (saying of Ibn Taymiyya)", "Ibn Taymiyya meant the sweetness of knowing Allah, loving Him and remembering Him."),
+       'm3-20270110-1400': ("These are limbs we guarded from sins when we were young, so Allah guarded them for us in old age. 🤍", "", "")}   # the gate's wording, 30 Dec
 REF = re.compile(r"\(([^()]*(?:\([^()]*\))?[^()]*\d[^()]*(?:\([^()]*\))?)\)\s*$")
 u = lambda t: len(t.encode('utf-16-le')) // 2
 J = lambda *p: '\n\n'.join(x.strip() for x in p if x and x.strip())
@@ -33,7 +42,7 @@ def short(it):
     S = next((src(p) for p in P if p.startswith(('📖', '📜'))), '')
     if any('For the strangers' in p for p in P):   # hook, the message, the reference; the verse or hadith and tonight's step are in the Reel
         k = next(n for n, p in enumerate(P) if '\n📖' in p); r = re.search(r'\n(📖[^\n]*)', P[k])[1]
-        t = J(P[0], P[3], P[k - 1], r); return t if u(t) <= 300 else J(P[0], P[k - 1], r)
+        r = REFL + r.replace('📖 ', ''); t = J(P[0], P[3], P[k - 1], r); return t if u(t) <= 330 else J(P[0], P[k - 1], r)
     if s in ('Reel', 'Carousel') or s.startswith(('For you', 'Duaa', 'Hadith')):
         k = next((n for n, p in enumerate(P) if p.startswith(('📖', '📜'))), None)
         if k is None: return None
@@ -42,46 +51,66 @@ def short(it):
         if len(B) < 2: return None
         a, e = B[0], B[1]; ctx = B[2] if len(B) > 2 else ''
         if '\n' in a and not ar(a.split('\n')[-1]): a, e, ctx = *a.split('\n', 1), B[1]
-        return pair(a, e, S, top) or (J(top, ctx, S) if ctx and u(J(top, ctx, S)) <= 260 else pair(a, e, S, top, 300) or J(top or P[k].split(' · ')[-1], S))
-    if s.startswith('Book quote'): return J(P[0], S)
+        if i == 'm3-20270113-1600': return J(ctx, REFL + S.replace('📜 ', ''))   # the note is our own summary
+        if ctx and i in NOTE: return J(top, e, ctx, S)
+        kind = P[k].split('\n')[0].split(' · ')[-1]
+        for t in (pair(a, e, J(ctx, S), top, 260) if ctx else None, pair(a, e, S, top)):   # with its note where that stays short
+            if t and (u(t) <= AIM or ctx): return t
+        return J(top, kind, ctx, S) if ctx and u(J(top, kind, ctx, S)) <= 330 else pair(a, e, S, top, 300) or J(top or kind, S)
+    if s.startswith('Book quote'):
+        if i in OWN: h, by, more = OWN[i]; return J(h, P[0].split('\n')[0], more, S + by)
+        L = P[0].split('\n'); q = [x for x in L if x.startswith('«')]; h = '\n'.join(x for x in L if x not in q)
+        return J(h, *q, S) if q and i not in FRAG else J(h, REFL + S.replace('📖 ', ''))
     if s.startswith('Name of Allah'):
-        return J(P[0], P[1], P[2].split('\n')[-1])
+        w = next((p for p in P if "written by Ma'een" in p), ''); t = J(P[0], P[1], P[2], w)
+        return t if u(t) <= 420 else J(P[0], P[1], POST + ' · '.join(x for x in P[2].split('\n') if not ar(x)), w)   # several Names in one post
     if s.startswith('Verse'):
         return pair(P[0], P[1], S, '', 300) or S
     if s.startswith('A Moment'):
         k = next(n for n, p in enumerate(P) if p.startswith('📖')); return pair(P[1], P[2], S, '', 300) or J(P[0], S)
     if s.startswith('Lit-book'):
-        q = [p for p in P[2:] if p.endswith('?') and not p.startswith('«')]
+        q = [p for p in P[2:] if p.endswith('?') and not p.startswith('«') and 'Which of the five' not in p]
         return J(f'{P[0]}\n{P[1]}', q[0] if q else '')
     if s.startswith('Tawassul'):
         g = next(p for p in P if p.startswith('🤲')); x = next(p for p in P if p.startswith('✨')).split('\n')
         head = re.split(r' · [«﴿]', x[0])[0]
-        return J(g, 'توسّل بأسماء الله الحسنى | Calling on Allah by His Beautiful Names\n' + head)
+        return J(g, OURS, 'توسّل بأسماء الله الحسنى | Calling on Allah by His Beautiful Names\n' + head)
     if s.startswith('Abshir'):
-        k = P.index('—'); r = REF.search(P[k + 3]); return J(P[1], P[k + 2], f'({r[1]})' if r else 'NOREF')
+        k = P.index('—'); r = REF.search(P[k + 3]); return J(P[1], P[k + 2], REFL + r[1] if r else 'NOREF')
     if s.startswith('A Note'):
-        r = REF.search(P[3]); return J(P[0], P[2], f'({r[1]})' if r else 'NOREF')
+        r = REF.search(P[3]); return J(P[0], P[2], REFL + r[1] if r else 'NOREF')
     if s.startswith('Tasbeeh'):
-        r = REF.search(P[1]); return J(P[0].split('\n')[0] + '\n' + P[1].split('\n')[0], f'({r[1]})' if r else 'NOREF')
-    if s.startswith('Friday'): return J(P[0], S)
+        return J(P[0].split('\n')[0], P[1])
+    if s.startswith('Friday'): return J(P[0], POST + S)
     if s.startswith('Special'):
         k = next(n for n, p in enumerate(P) if p.startswith(('📖', '📜')))
-        return J(P[0], *P[3:k], S)
+        return J(P[0], *P[3:k], REFL + S.replace('📜 ', '') if 'midshaban' in i else S)
     return None
 
+bad = []   # ids whose short text dropped something that must stay: old text kept, the script and the load fail
+def must(it):
+    """What a short text may never lose."""
+    cap = it['caption_fb'] or ''; m = [x for x in cap.split('\n') if x.startswith('If the heaviness')]
+    if AI in cap: m.append(AI)
+    if "written by Ma'een" in cap or (it.get('slot') or '').startswith('Tawassul'): m.append("written by Ma'een")
+    m += re.findall(r'\(saying of [^()]*\)', cap)
+    if it['id'] in OWN and OWN[it['id']][1]: m.append(OWN[it['id']][1].strip())
+    return m
+
 def apply(items, start, done=()):
-    n, odd = 0, []
+    n, odd = 0, []; bad.clear()
     for it in items:
         if 'threads' not in it.get('platforms', []) or it['when'] < start or f"{it['id']}:threads" in done or it.get('gate') == 'hold': continue
         try: t = short(it)
         except Exception as e: t = None; odd.append((it['id'], repr(e)))
         if not t: odd.append((it['id'], it.get('slot'), 'left as it was')); continue
         cap = it['caption_fb'] or ''
-        for p in cap.split('\n\n'):
-            if CARE.search(p) and p.startswith(('If ', '"If')) and p not in t: t = J(t, p)
-        if AI in cap: t = J(t, 'صوت السرد بالذكاء الاصطناعي · ' + AI)
+        for p in cap.split('\n'):
+            if CARE.search(p) and p.startswith('If ') and p not in t: t = J(t, p)
+        if AI in cap: t = J(t, AI_AR + AI)
         if u(t) > MAX or 'NOREF' in t: odd.append((it['id'], u(t), 'look'))
-        if u(t) > 500: continue
+        lost = [x for x in must(it) if x not in t]
+        if lost or u(t) > 500: odd.append((it['id'], 'NOT USED, lost:', lost, u(t))); bad.append(it['id']); continue
         if it.get('threads_text') != t or 'threads_more' in it: n += 1
         it['threads_text'] = t; it.pop('threads_more', None)
     return n, odd
@@ -91,4 +120,5 @@ if __name__ == '__main__':
     a = [x for x in sys.argv if x.startswith('--from=')]
     n, odd = apply(d['items'], a[0][7:] if a else datetime.now(timezone(timedelta(hours=3))).isoformat())
     print('Threads short text:', n, 'items;', len(odd), 'to look at'); [print(' ', *o) for o in odd]
+    if bad: sys.exit(f'FAIL: {bad}')
     if '--write' in sys.argv: open(p, 'w').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
