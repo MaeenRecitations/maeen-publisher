@@ -2782,3 +2782,7 @@
 {"item": "yt-lmwrxxoDM4s", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 778, "at": "2026-12-30T18:36:20+00:00"}
 {"item": "moment-ayah-20270113", "platform": "instagram-trial", "result": "trial-posted", "post_id": "17997239535074371", "at": "2026-12-30T19:16:37+00:00"}
 {"item": "yt-v-x5Z-HnaGQ", "platform": "telegram", "result": "posted", "kind": "surah", "post_id": 779, "at": "2026-12-30T19:16:40+00:00"}
+{"item": "20261230-2230", "platform": "instagram", "result": "error", "why": "Instagram reel processing: {'id': '18122784923609690', 'status': 'Error: Media upload has failed with error code 2207077', 'status_code': 'ERROR'}", "at": "2026-12-30T19:31:36+00:00"}
+{"item": "20261230-2230", "platform": "facebook", "result": "posted", "post_id": "1091042620686371", "at": "2026-12-30T19:31:44+00:00"}
+{"item": "20261230-2230", "platform": "telegram", "result": "posted", "post_id": "780", "at": "2026-12-30T19:31:50+00:00"}
+{"item": "20261230-2230", "platform": "threads", "result": "posted", "post_id": "18069015074800179", "at": "2026-12-30T19:32:34+00:00"}
