@@ -307,6 +307,8 @@ if not DRY:
     _sw, _si = voiced.apply(_d['items'], MEDIA, _st); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)
     print(f'voiced: {len(_sw)} files swapped in, {len(_si)} left silent')
     import tgcopy; tgcopy.run(_d['items'], MEDIA, a, b); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)   # lighter, checked Telegram copies of Reels over 50 MB
+    import threads_short; _n, _odd = threads_short.apply(_d['items'], datetime.now(timezone(timedelta(hours=3))).isoformat(), _st); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)
+    print(f'Threads short text: {_n} items', *_odd)   # one short post, no replies (person, 30 Dec); runs last, over everything still to post
 # pre-post checks (same rules the poster applies) + every file present
 sys.path.insert(0, R); os.environ.setdefault('META_PAGE_TOKEN', 'x')
 import importlib; pub = importlib.import_module('publish')
