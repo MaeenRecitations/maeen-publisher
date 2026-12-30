@@ -56,8 +56,10 @@ def short(it):
         kind = P[k].split('\n')[0].split(' · ')[-1]
         for t in (pair(a, e, J(ctx, S), top, 260) if ctx else None, pair(a, e, S, top)):   # with its note where that stays short
             if t and (u(t) <= AIM or ctx): return t
+        if top: return (None if ctx else pair(a, e, S, top, 300)) or J(top, ctx, POST + S)   # for you: verse left to the Reel
         return J(top, kind, ctx, S) if ctx and u(J(top, kind, ctx, S)) <= 330 else pair(a, e, S, top, 300) or J(top or kind, S)
     if s.startswith('Book quote'):
+        if i == 'm3-20270112-1400': P[0] = "Sha'ban · شعبان\n\n" + P[0]   # which month (gate, 30 Dec)
         if i in OWN: h, by, more = OWN[i]; return J(h, P[0].split('\n')[0], more, S + by)
         L = P[0].split('\n'); q = [x for x in L if x.startswith('«')]; h = '\n'.join(x for x in L if x not in q)
         return J(h, *q, S) if q and i not in FRAG else J(h, REFL + S.replace('📖 ', ''))
