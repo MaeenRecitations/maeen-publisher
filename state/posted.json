@@ -2787,7 +2787,8 @@
   "X89qD-pUM78": "skip-other",
   "auH8wGd3JKY": 775,
   "eXbP5PO3YOo": 776,
-  "lmwrxxoDM4s": 778
+  "lmwrxxoDM4s": 778,
+  "v-x5Z-HnaGQ": 779
  },
  "yt_error_at": "2026-12-30T07:00:01.367140+00:00",
  "alerted": {
@@ -3325,6 +3326,16 @@
    "media_id": "18133175012485757",
    "result": "posted",
    "at": "2026-12-30T18:16:22+00:00"
+  },
+  "moment-ayah-20270113": {
+   "tried": "2026-12-30T19:15:56.434341+00:00",
+   "n": 1,
+   "normal_when": "2027-01-13T21:30:00+03:00",
+   "slot": "A Moment with an Ayah (9:30 PM carousel)",
+   "file": "reel-conv/moment-ayah-20270113.mp4",
+   "media_id": "17997239535074371",
+   "result": "posted",
+   "at": "2026-12-30T19:16:37+00:00"
   }
  }
 }
