@@ -307,10 +307,12 @@ if not DRY:
     _sw, _si = voiced.apply(_d['items'], MEDIA, _st); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)
     print(f'voiced: {len(_sw)} files swapped in, {len(_si)} left silent')
     import tgcopy; tgcopy.run(_d['items'], MEDIA, a, b); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)   # lighter, checked Telegram copies of Reels over 50 MB
+    import threads_short; _n, _odd = threads_short.apply(_d['items'], datetime.now(timezone(timedelta(hours=3))).isoformat(), _st); json.dump(_d, open(sp, 'w'), ensure_ascii=False, indent=1)
+    _tbad = list(threads_short.bad); print(f'Threads short text: {_n} items', *_odd)   # one short post, no replies (person, 30 Dec); runs last, over everything still to post
 # pre-post checks (same rules the poster applies) + every file present
 sys.path.insert(0, R); os.environ.setdefault('META_PAGE_TOKEN', 'x')
 import importlib; pub = importlib.import_module('publish')
-sched = json.load(open(sp)); bad = []
+sched = json.load(open(sp)); bad = [(x, ['Threads short text lost a line that must stay']) for x in _tbad]
 for it in sched['items']:
     if it['id'] not in added: continue
     miss = [f for f in it['files'] if not os.path.exists(os.path.join(MEDIA, f))]
