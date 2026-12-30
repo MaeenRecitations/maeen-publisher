@@ -1677,7 +1677,18 @@
   "tawassul-2026-12-30-M19:instagram": "18115499225225166",
   "tawassul-2026-12-30-M19:facebook": "1694551288876044",
   "tawassul-2026-12-30-M19:telegram": "750",
-  "tawassul-2026-12-30-M19:threads": "18003544311065277"
+  "tawassul-2026-12-30-M19:threads": "18003544311065277",
+  "aff-20261230-0730:instagram": "18023001719991765",
+  "aff-20261230-0730:telegram": "752",
+  "aff-20261230-0730:threads": "17919605904281594",
+  "20261230-0900:instagram": "18095441123703498",
+  "20261230-0900:facebook": "1150121267842086",
+  "20261230-0900:telegram": "754",
+  "20261230-0900:threads": "18128649041316196",
+  "bookquote-2026-12-30:instagram": "18158569312523919",
+  "bookquote-2026-12-30:facebook": "2031197491192083",
+  "bookquote-2026-12-30:telegram": "755",
+  "bookquote-2026-12-30:threads": "18158826955555917"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -2055,7 +2066,10 @@
   "verse-2:261": "verse-2026-12-29-2300",
   "tawassul-2-N18": "tawassul-2026-12-29-N18",
   "affirmation-set2-51": "aff-20261230-0030",
-  "tawassul-2-M19": "tawassul-2026-12-30-M19"
+  "tawassul-2-M19": "tawassul-2026-12-30-M19",
+  "affirmation-set2-34": "aff-20261230-0730",
+  "672ae795165b0c0a": "20261230-0900",
+  "bookquote-2026-12-30": "bookquote-2026-12-30"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
@@ -2703,11 +2717,14 @@
   "Yj5lERzU2Hs": "skip-other",
   "hs0vCEUGW0Q": "skip-other",
   "F5JquxG61AQ": "skip-other",
-  "ivaa8n-MMNY": "skip-other"
+  "ivaa8n-MMNY": "skip-other",
+  "riI3lEh2Trw": 751,
+  "H9m4k0aEn0Y": 753,
+  "r0e-29pVEpM": "skip-other",
+  "CjiJ__0K8ig": "skip-other"
  },
- "yt_error_at": "2026-12-30T02:58:12.990784+00:00",
+ "yt_error_at": "2026-12-30T07:00:01.367140+00:00",
  "alerted": {
-  "youtube:telegram:error:2026-12-16": "2026-12-16T04:12:50.944955+00:00",
   "verse-2026-12-19-1300::held-by-gate": "2026-12-16T15:46:49.321814+00:00",
   "verse-2026-12-20-1300::held-by-gate": "2026-12-16T15:46:49.321814+00:00",
   "verse-2026-12-23-1300::held-by-gate": "2026-12-16T15:46:49.321814+00:00",
@@ -3202,6 +3219,16 @@
    "media_id": "18057147575824594",
    "result": "posted",
    "at": "2026-12-29T19:16:07+00:00"
+  },
+  "m3-20270113-0900": {
+   "tried": "2026-12-30T06:45:04.340492+00:00",
+   "n": 1,
+   "normal_when": "2027-01-13T09:00:00+03:00",
+   "slot": "Reel",
+   "file": "m3/2027-01-13/0900-duaa-n05.mp4",
+   "media_id": "18152521522576379",
+   "result": "posted",
+   "at": "2026-12-30T06:46:17+00:00"
   }
  }
 }
