@@ -1540,6 +1540,74 @@
    "report": "quality-gate/reports/records-11-12jan-2026-12-27.md",
    "stage": "B"
   },
+  "20270113-1500-v2": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "names-duaa/name-56-4-duaa.jpg": "1677c12d49f45223121ae2432269336aed4f757a0e3e5e9f9a753de9b89dedc4",
+    "names-v2/name-56-1-v2.jpg": "3b306d600a51fcf806ee901faf69e735275b9011fdbee7c04cf5eeb63c290b1c",
+    "names-v2/name-56-2-v2.jpg": "2a8538d3645967f9a08f60f066118f5d6765901d838a829b2770b0cd5e1de893",
+    "names-v2/name-56-3-v2.jpg": "a44b536cfb2757c5e97ce7554aa74ad29df23f890c72acfb3bfa5aef3ee90f4f",
+    "names-v2/name-56-4-end-v2.jpg": "d24966ac6d1d51b269e69defa90ea8f1ed99b78d3b73f8aff807cd07b661f4ab"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "20270115-1200-v2": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "names-duaa/name-58-4-duaa.jpg": "bbd7567d149731946dc2ced0cfab3b30c573d9107e0790bea189ba91c138d744",
+    "names-v2/name-58-1-v2.jpg": "0850cf3ee03a44c2fbf66e6b5e1c3abc971e13ba6427d89cfd1be54d22cf722a",
+    "names-v2/name-58-2-v2.jpg": "b0f3bc31cfa9a8c01563d5b5d60b8f27b32a507cd685466577cbbc2ea60b7e7a",
+    "names-v2/name-58-3-v2.jpg": "8c9690453696decd9a225cf93e57336ca50a5e20b28fa801dddfb5fe38073e7a",
+    "names-v2/name-58-4-end-v2.jpg": "12ccae3bc48194c831747bcc342b06b103889d5f2f60c467864531024cf839ea"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "20270115-1500-v2": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "names-duaa/name-59-4-duaa.jpg": "4dd11aa2af267a933cf47b62dea2b34f5f42d0c3053f767a4e9271ab07110852",
+    "names-v2/name-59-1-v2.jpg": "ef3cb14a895eb0b174e8fb176c403c98d610bba01f7e0d6a23151426bb626088",
+    "names-v2/name-59-2-v2.jpg": "b4ec14c43bfde91112fdf2dcb40bdbe0ae617b0075f492c93eebf4754fbfa04c",
+    "names-v2/name-59-3-v2.jpg": "c4970fdcc9af062880f7fbd4dda47ac462e3d2350d7bebb159317a06cb444904",
+    "names-v2/name-59-4-end-v2.jpg": "86d187ac9e292fc99795655462766a7fc3c4de196067e26f1024c6dacc1c31bf"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "20270116-1200-v2": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "names-duaa/name-60-4-duaa.jpg": "7962f50de6b399e4618325f96ba13229dbbbe60f2be21318f968829195a779ee",
+    "names-v2/name-60-1-v2.jpg": "c745ac12b77afb0f28fbb1547d07e9bbe7a55edc23a677b6b7c59b3201a04f6d",
+    "names-v2/name-60-2-v2.jpg": "7fbc9b96d3443d99bf2b64c6d19f4da07974cc57aa940c96bd002d301f266102",
+    "names-v2/name-60-3-v2.jpg": "1a9bfef1c2e6c860a765a129669c419a55584b3d1b425cd9b69a9af7934e96b0",
+    "names-v2/name-60-4-end-v2.jpg": "14f97d4ea8d9e8eac501eff151f1a545948da5a47426d390829da81afbc8a0c8"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "abshir-20261222-1730": {
    "checks": [
     "clearance2",
@@ -4473,6 +4541,19 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "aff-20270113-0730-isha-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "affirmations/aff-20270113-0730.mp4": "streams:99e8442cf994e24ef09d1bc554e2b87a45717c001d9cb95726e78e55bbda8f0e"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "aff-20270114-0030": {
    "checks": [
     "clearance2",
@@ -4556,6 +4637,19 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "aff-20270114-0730-isha-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "affirmations/aff-20270114-0730.mp4": "streams:4f67a1a266ab143852b0effc60497341264204eee7cbd1556c0025c70295532c"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "aff-20270115-0030": {
@@ -4643,6 +4737,19 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "aff-20270115-0730-isha-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "affirmations/aff-20270115-0730.mp4": "streams:095bb2808791d26f07a51d07a2151e8ce56a6e05ecc098f3c9e7eb0d36eeb930"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "aff-20270116-0030": {
    "checks": [
     "clearance2",
@@ -4726,6 +4833,19 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "aff-20270116-0730-isha-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "affirmations/aff-20270116-0730.mp4": "streams:f30fa51730ada3a990012b774c76a2217b6776666abf0813e1c1597108f2aec2"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "aff-20270117-0030": {
@@ -8500,6 +8620,32 @@
    "report": "quality-gate/reports/records-11-12jan-2026-12-27.md",
    "stage": "B"
   },
+  "litbook-2027-01-13": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "lit-book/lb18.mp4": "streams:bc7339b9ae68c077a2747cc9154bf238068b8567cfa791ae7ab7a0e6b7bbf367"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "litbook-2027-01-16": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "lit-book/lb07.mp4": "streams:5b1316b71cba0da9a4570c8db078eb6be269fbee38ce81c15666eb0aaa6b6155"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270104-0630": {
    "checks": [
     "same-as-passed-or-rechecked",
@@ -10150,6 +10296,19 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270112-2230-fajr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-12/2230-fy-f43.mp4": "streams:7a9551251a9b0713298431f52c3f5195965838136384633291c2a4b7114c4eda"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270112-2330": {
    "checks": [
     "same-as-passed-or-rechecked",
@@ -10161,6 +10320,32 @@
    },
    "passed": "2026-12-27T06:06+03:00",
    "report": "quality-gate/reports/records-11-12jan-2026-12-27.md",
+   "stage": "B"
+  },
+  "m3-20270113-0630": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-13-0630-m10.mp4": "streams:9a6d88c53bf1e9fbf0e1fcf8c0c70cbefad310d0208b848f926da73bbe241ae7"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270113-0630-maghrib-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-13-0630-m10.mp4": "streams:9a6d88c53bf1e9fbf0e1fcf8c0c70cbefad310d0208b848f926da73bbe241ae7"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270113-0900": {
@@ -10183,6 +10368,19 @@
    "report": "quality-gate/reports/new-duaas-2026-12-25.md",
    "stage": "B"
   },
+  "m3-20270113-0900-dhuhr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-13/0900-duaa-n05.mp4": "streams:f8159e702a368de27ef983a4a7c2ab66d1a18a673d1e3cb4837a83fa015bdeeb"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270113-1400": {
    "checks": [
     "clearance2",
@@ -10198,6 +10396,19 @@
    },
    "passed": "2026-12-23T10:19+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270113-1400-asr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "bookquote-reel/2027-01-13-2pm.mp4": "streams:db3e85a12d84f14994ae76cf8e87c208da61692482a81ada2c8e73ee49b30551"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270113-1600": {
@@ -10268,6 +10479,58 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270113-2230-fajr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-13/2230-fy-f29.mp4": "streams:e2a8409a718aacba539fabf2fac9062d1a8590cb954209eb5cd342d948f4504f"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270113-2330": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-13-2330-n10.mp4": "streams:82e778484a5eba2106e84b107fdc117f6a6d67db781be3cb55abf92daac7863f"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270114-0630": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-14-0630-m11.mp4": "streams:a459d8cd746e27aa8731f6bd4e15487fd13b32d7be39a2b4fc22ce8b6fee742e"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270114-0630-maghrib-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-14-0630-m11.mp4": "streams:a459d8cd746e27aa8731f6bd4e15487fd13b32d7be39a2b4fc22ce8b6fee742e"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270114-0900": {
    "checks": [
     "clearance2",
@@ -10285,6 +10548,19 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270114-0900-dhuhr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-14/0900-reel-r275.mp4": "streams:f0583855cf664f29035f3bcce17ced8f2bd274e5acc888ade421196c67c0af69"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270114-1400": {
    "checks": [
     "clearance2",
@@ -10300,6 +10576,19 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270114-1400-asr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "bookquote-reel/2027-01-14-2pm.mp4": "streams:bccd4036e63b8ea883c2e65c512d6f65c763331fc6c3231561ad0deb5c1e7679"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270114-1600": {
@@ -10370,6 +10659,58 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270114-2230-fajr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-14/2230-fy-f60.mp4": "streams:75bd5babf3f108dbe440a2a90d8297801ea3fbbd3c4e44af14583786d2c30202"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270114-2330": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-14-2330-n11.mp4": "streams:277d36fe64ebd5fce41bb820819a1d2e8c17d33384877b721e74973ff992fd72"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270115-0630": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-15-0630-m12.mp4": "streams:e16f684b6fab78887286f94d176df88dd963efb6d8ae44556a30158e026e2b02"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270115-0630-maghrib-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-15-0630-m12.mp4": "streams:e16f684b6fab78887286f94d176df88dd963efb6d8ae44556a30158e026e2b02"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270115-0900": {
    "checks": [
     "clearance2",
@@ -10385,6 +10726,37 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270115-0900-dhuhr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-15/0900-reel-n02.mp4": "streams:5dc7ac0d1679849c05e3724b188527a097b437eea86c59dc44799b8e9e7d19cd"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270115-1100": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-15/1100-friday-car-v3-1.jpg": "bd0e242394609a02afc9ab0b0cc8c8573723510318acd550bdcf0391ed9423f4",
+    "m3/2027-01-15/1100-friday-car-v3-2.jpg": "7dc30dfc207273a64ed243ba99fabd6adff1ac4b1d394c6c8860982f527fdcf0",
+    "m3/2027-01-15/1100-friday-car-v3-3.jpg": "277d73477bdac5cf0e5bbf109b422fe3a4ba2fe80ffbe7f838cf6cc623f794b7",
+    "m3/2027-01-15/1100-friday-car-v3-4.jpg": "fb9cdd7a1ab56f4bd1e46d0644b09a6c53ec8fba8125a9a43175fd43e04d7627",
+    "m3/2027-01-15/1100-friday-car-v3-5.jpg": "4c4fbd2a95a74f4d8a0f0bc58265da45f7064fb602162935dd4e5409b95e995c",
+    "m3/2027-01-15/1100-friday-car-v3-6-end.jpg": "24cd073d3714c08ea7a516ac7b50169a2dd819996a74d136e03840a7c7c361e4"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270115-1330": {
@@ -10419,6 +10791,19 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270115-1400-asr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "bookquote-reel/2027-01-15-2pm.mp4": "streams:3c3da5aaf197c4c824a84f0f188867edec2b4ceaee9c1d794a9668482e95c019"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270115-1600": {
@@ -10492,6 +10877,58 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270115-2230-fajr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-15/2230-fy-f19.mp4": "streams:01762663e4c95b93460b8d63af08a42e1e21b076625c3eda949b757417670a20"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270115-2330": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-15-2330-n12.mp4": "streams:d1e77897d45388ac2da23029104d9604f71e5922c50b2d16784223e677af6c31"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270116-0630": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-16-0630-m13.mp4": "streams:c83e614c361b46dd70e04b0ad6136bd746409f1a752e1c7a1e419fc384b72a0c"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "m3-20270116-0630-maghrib-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-16-0630-m13.mp4": "streams:c83e614c361b46dd70e04b0ad6136bd746409f1a752e1c7a1e419fc384b72a0c"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270116-0900": {
    "checks": [
     "clearance2",
@@ -10509,6 +10946,19 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "m3-20270116-0900-dhuhr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "m3/2027-01-16/0900-reel-r267.mp4": "streams:c0a1780cda1d73eb94d7df68c5dcadea6005e3e787320e288a42e08a32ae4e1f"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "m3-20270116-1400": {
    "checks": [
     "clearance2",
@@ -10524,6 +10974,19 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270116-1400-asr-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "bookquote-reel/2027-01-16-2pm.mp4": "streams:ea46d6b11672fd179b046a639430e4b749a2996cf4f8620af7c749d907f22ce9"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270116-1600": {
@@ -10595,6 +11058,19 @@
    },
    "passed": "2026-12-23T10:34+03:00",
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
+   "stage": "B"
+  },
+  "m3-20270116-2330": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tawassul-reel/2027-01-16-2330-n13.mp4": "streams:44233714f5c2c792ee7dc4803960a5fe9164a161dd900d858704163029524878"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   },
   "m3-20270117-0900": {
@@ -13947,6 +14423,34 @@
    "report": "quality-gate/reports/records-11-12jan-2026-12-27.md",
    "stage": "B"
   },
+  "tasbeeh-2027-01-15": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tasbeeh/v2/20270115-istighfar-glass-forest.mp4": "streams:432c920e12e8930a919a7eecc0bd4693e34cc9235c782ecccd5d8d56c2810f11"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "tasbeeh-2027-01-15-story": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "tasbeeh/v2/story/20270115-istighfar-glass-forest-1.mp4": "streams:1bfabf126c7baf2160ad684c3ebcc14de0f87199f1f613e76e38b39b6294a0a8",
+    "tasbeeh/v2/story/20270115-istighfar-glass-forest-2.mp4": "streams:eb79e561a3244aac74c5cf7051b0f8e9e7b53f170d16b7cbb8e8af1f4e6de0e3",
+    "tasbeeh/v2/story/20270115-istighfar-glass-forest-3.mp4": "streams:8b46897c2d42cd89a2818f54eec4289590a23f1eaa8444be8c14f2ff3abe7689"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
   "tawassul-2026-12-21-N10": {
    "checks": [
     "clearance2",
@@ -15174,6 +15678,110 @@
    },
    "passed": "2026-12-27T06:06+03:00",
    "report": "quality-gate/reports/records-11-12jan-2026-12-27.md",
+   "stage": "B"
+  },
+  "verse-2027-01-13-1300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/0Y1e-23tkfo.mp4": "streams:885cc498aba68e1b280495149286474b23ad9f880fee658b54f21f6e3a8a985d"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-13-2300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/x1tBc0B3_xc.mp4": "streams:4933e01425322ce88a56bcdfec644f3ac038a95e1109e650a3655daca0afbdaa"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-14-1300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/KFanGYSpX-Y.mp4": "streams:3633978cc07447178674bf3d76111c40b750d446558e6207191bab9158cc5aca"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-14-2300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/ciZBjX7kOHQ.mp4": "streams:66d3d7738c0ebddc622bfa8e4e6127f474cef1f511ca6786e676bf5484927898"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-15-1300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/NmUy2iFT_Ls.mp4": "streams:823386b156a009e7b9eb7222e8160cd36649c4f9225a8fe64e1d690f44e651fe"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-15-2300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/_JcGZxBTWN4.mp4": "streams:7f9b0ee7e3a5d96ec52eb3db0532833f20269b1b6f75370b29eef7c1e2e2ba88"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-16-1300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/SXHuPLeXYaE.mp4": "streams:783f9d5efb60fcef8770195952cea2bdc0001839718da82a4fd9bc1e4b7178ae"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
+   "stage": "B"
+  },
+  "verse-2027-01-16-2300": {
+   "checks": [
+    "same-as-passed-or-rechecked",
+    "text",
+    "look"
+   ],
+   "files": {
+    "verse/-VV21AcndPQ.mp4": "streams:8ecaa75e11a75481ac0371ca3e9e403e8c62348d7a194d06bbc7e5fa94d542d5"
+   },
+   "passed": "2026-12-31T06:17+03:00",
+   "report": "quality-gate/reports/records-13-16jan-2026-12-31.md",
    "stage": "B"
   }
  }
