@@ -19,8 +19,19 @@ FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOOTER = "🤍 مَعِين | Ma'een\n📸 instagram.com/maeenrecitations"
-SURAH_AR = "🎧 سورة كاملة بصوت الشيخ محمود خليل الحصري (مرتّل)، بدقة 4K، مع الترجمة الإنجليزية والأردية والإندونيسية"
-SURAH_EN = "A complete surah recited by Sheikh Mahmoud Khalil Al-Hussary (Murattal), in 4K, with English, Urdu and Indonesian on screen."
+RECITERS = (("alafasy", "الشيخ مشاري راشد العفاسي", "Sheikh Mishary Rashid Alafasy"),
+            ("sudais", "الشيخ عبد الرحمن السديس", "Sheikh Abdur-Rahman As-Sudais"),
+            ("hussary", "الشيخ محمود خليل الحصري (مرتّل)", "Sheikh Mahmoud Khalil Al-Hussary (Murattal)"))   # named only from the video's own title
+FIX = os.path.join(HERE, "yt_fix.json")   # posted notices whose text must be corrected: [{"id", "mid", "title"}]
+
+
+def surah_lines(title):
+    t = title.lower().replace("-", "").replace(" ", "")
+    ar, en = next(((" بصوت " + a, " recited by " + e) for k, a, e in RECITERS if k in t), ("", ""))
+    return (f"🎧 سورة كاملة{ar}، بدقة 4K، مع الترجمة الإنجليزية والأردية والإندونيسية",
+            f"A complete surah{en}, in 4K, with English, Urdu and Indonesian on screen.")
+
+
 VERSE_RE = re.compile(r"Quran \d+:\d+.*Al-Hussary")
 
 
@@ -46,7 +57,8 @@ def classify(v, shorts):
 def text_for(v, kind, shorts):
     url = f"https://youtu.be/{v['id']}"
     if kind == "surah":
-        return f"{v['title']}\n\n{SURAH_AR}\n{SURAH_EN}\n\n▶️ {url}\n\n{FOOTER}"
+        ar, en = surah_lines(v["title"])
+        return f"{v['title']}\n\n{ar}\n{en}\n\n▶️ {url}\n\n{FOOTER}"
     body = (shorts.get(v["id"]) or {}).get("text") or v["title"]
     return f"{body}\n\n▶️ {url}\n\n{FOOTER}"
 
@@ -57,7 +69,23 @@ def post(tok, chat, text, url):
     return r["message_id"]
 
 
+def correct(tok, chat, state, log, n=12):
+    """Edit already posted surah notices listed in yt_fix.json, a few per run, each one once."""
+    if not os.path.exists(FIX): return
+    done = state.setdefault("yt_fixed", {})
+    for v in [v for v in json.load(open(FIX, encoding="utf-8")) if v["id"] not in done][:n]:
+        url = f"https://youtu.be/{v['id']}"
+        lp = {"url": url, "prefer_large_media": True, "show_above_text": True}
+        try:
+            channels.tg_call(tok, "editMessageText", {"chat_id": chat, "message_id": v["mid"], "text": text_for(v, "surah", {}), "link_preview_options": json.dumps(lp)})
+            done[v["id"]] = "ok"; log(item=f"yt-{v['id']}", platform="telegram", result="text-corrected", post_id=v["mid"])
+        except Exception as e:
+            done[v["id"]] = "error"; log(item=f"yt-{v['id']}", platform="telegram", result="correct-error", why=str(e)[:200])
+        time.sleep(3)
+
+
 def run(tok, chat, state, log, dry=False):
+    if not dry: correct(tok, chat, state, log)
     try:
         shorts = json.load(open(os.path.join(HERE, "youtube_shorts.json"), encoding="utf-8"))
     except FileNotFoundError:
