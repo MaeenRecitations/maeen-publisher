@@ -18,9 +18,11 @@ OURS = "دعاء من كتابة معين · A duaa written by Ma'een"
 REFL = 'تأمّل في · A reflection on '
 POST = 'في هذا المنشور · In this post:\n'
 AI_AR = 'صوت السرد بالذكاء الاصطناعي · '
-FRAG = {f'bookquote2-{d}' for d in ('2026-12-31', '2027-01-01', '2027-01-08', '2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-14')}   # Arabic that starts or ends mid-sentence: left out
+FRAG = {f'bookquote2-{d}' for d in ('2026-12-31', '2027-01-01', '2027-01-08', '2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-14', '2027-01-15', '2027-01-16')}   # Arabic that starts or ends mid-sentence: left out
 OWN = {'m3-20270107-1400': ("In this world there is a paradise; whoever does not enter it will not enter the Paradise of the Hereafter. 🤍", " (saying of Ibn Taymiyya)", "Ibn Taymiyya meant the sweetness of knowing Allah, loving Him and remembering Him."),
-       'm3-20270110-1400': ("These are limbs we guarded from sins when we were young, so Allah guarded them for us in old age. 🤍", "", "")}   # the gate's wording, 30 Dec
+       'm3-20270110-1400': ("These are limbs we guarded from sins when we were young, so Allah guarded them for us in old age. 🤍", "", ""),
+       'm3-20270116-1400': ("Allah guards the faith of the believer who keeps His limits. He keeps away what would ruin it, in ways the believer may not notice, and may even dislike. 🤍", "", "")}   # the gate's wording, 30 and 31 Dec
+NOAR = {'m3-20270116-1400'}   # OWN texts that stand without the Arabic line (gate, 31 Dec)
 REF = re.compile(r"\(([^()]*(?:\([^()]*\))?[^()]*\d[^()]*(?:\([^()]*\))?)\)\s*$")
 u = lambda t: len(t.encode('utf-16-le')) // 2
 J = lambda *p: '\n\n'.join(x.strip() for x in p if x and x.strip())
@@ -60,7 +62,7 @@ def short(it):
         return J(top, kind, ctx, S) if ctx and u(J(top, kind, ctx, S)) <= 330 else pair(a, e, S, top, 300) or J(top or kind, S)
     if s.startswith('Book quote'):
         if i == 'm3-20270112-1400': P[0] = "Sha'ban · شعبان\n\n" + P[0]   # which month (gate, 30 Dec)
-        if i in OWN: h, by, more = OWN[i]; return J(h, P[0].split('\n')[0], more, S + by)
+        if i in OWN: h, by, more = OWN[i]; return J(h, '' if i in NOAR else P[0].split('\n')[0], more, S + by)
         L = P[0].split('\n'); q = [x for x in L if x.startswith('«')]; h = '\n'.join(x for x in L if x not in q)
         return J(h, *q, S) if q and i not in FRAG else J(h, REFL + S.replace('📖 ', ''))
     if s.startswith('Name of Allah'):
