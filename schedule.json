@@ -12553,8 +12553,6 @@
   },
   {
    "id": "20270114-1200-v2",
-   "gate": "hold",
-   "hold_quiet": true,
    "when": "2027-01-14T12:00:00+03:00",
    "slot": "Name of Allah (carousel)",
    "kind": "carousel",
