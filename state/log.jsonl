@@ -2822,3 +2822,8 @@
 {"item": "aff-20261231-0730", "platform": "threads", "result": "posted", "post_id": "17933174964448162", "at": "2026-12-31T04:32:04+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-31T04:41:37+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2026-12-31T05:44:29+00:00"}
+{"item": "20261231-0900", "platform": "instagram", "result": "first-comment", "comment_id": "18035032334928230", "at": "2026-12-31T06:01:15+00:00"}
+{"item": "20261231-0900", "platform": "instagram", "result": "posted", "post_id": "18365304259216173", "at": "2026-12-31T06:01:15+00:00"}
+{"item": "20261231-0900", "platform": "facebook", "result": "posted", "post_id": "1671217631420942", "at": "2026-12-31T06:01:22+00:00"}
+{"item": "20261231-0900", "platform": "telegram", "result": "posted", "post_id": "792", "at": "2026-12-31T06:01:26+00:00"}
+{"item": "20261231-0900", "platform": "threads", "result": "posted", "post_id": "18008245475808839", "at": "2026-12-31T06:02:09+00:00"}
