@@ -3076,3 +3076,7 @@
 {"item": "fri-2027-01-01-car", "platform": "telegram", "result": "posted", "post_id": "834,835,836,837", "at": "2027-01-01T08:01:22+00:00"}
 {"item": "fri-2027-01-01-car", "platform": "threads", "result": "posted", "post_id": "17985872286150483", "at": "2027-01-01T08:02:08+00:00"}
 {"item": "20270101-0900-dhuhr-story", "platform": "instagram-story", "result": "posted", "post_id": "18403951984162748", "at": "2027-01-01T08:42:39+00:00"}
+{"item": "20270101-1500-v2", "platform": "instagram", "result": "error", "why": "https://graph.facebook.com/v26.0/17841448290695901/media_publish -> 400 {'message': 'Media ID is not available', 'code': 9007, 'type': 'OAuthException', 'error_subcode': 2207027, 'is_transient': False, 'error_user_msg': 'The media is not ready for publishing, please wait for a moment', 'error_user_title': 'Cannot Publish', 'fbtrace_id': 'Apf7qRh1YObKSTBhP3vsDRj'}", "at": "2027-01-01T09:00:48+00:00"}
+{"item": "20270101-1500-v2", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122118591789560793", "at": "2027-01-01T09:01:00+00:00"}
+{"item": "20270101-1500-v2", "platform": "threads", "result": "posted", "post_id": "18020314524005512", "at": "2027-01-01T09:02:07+00:00"}
+{"item": "20270101-1500-v2", "platform": "telegram", "result": "posted", "post_id": "838,839,840,841,842", "at": "2027-01-01T09:02:09+00:00"}
