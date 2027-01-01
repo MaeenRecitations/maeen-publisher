@@ -1644,18 +1644,18 @@
   },
   "20270117-1500-v2": {
    "checks": [
-    "same-as-passed-or-rechecked",
     "text",
-    "look"
+    "look",
+    "gemini"
    ],
    "files": {
     "names-duaa/name-62-4-duaa.jpg": "86b7e64ea7f53c68ca92db3d82b365a470673493f5315bc5d49291171bb322e3",
     "names-v2/name-62-1-v2.jpg": "1463023d61271f460c2f667c4e95be53c6ea63c681dcef64e2bd52a162ca5335",
-    "names-v2/name-62-2-v2.jpg": "2b3734f762ee6fa9bab1bd54cc8e700db8fc022fea69d5e6781817b29c8dad96",
+    "names-v2/name-62-2-v2.jpg": "d1b21a023aa38265db74aa90a564e70f9c4c4ebd33675e864b8e8b88f53d4661",
     "names-v2/name-62-3-v2.jpg": "a29d0556c80ded4eff42374df3766a86c0db18027f1ff4fdbddaa1fa74e80af6",
     "names-v2/name-62-4-end-v2.jpg": "099823b356a2bab4f665fcba3dd772123192e2417eadf8cd4d10ea1cc6f1b54b"
    },
-   "passed": "2027-01-01T06:03+03:00",
+   "passed": "2027-01-01T06:22+03:00",
    "report": "quality-gate/reports/records-17jan-2027-01-01.md",
    "stage": "B"
   },
