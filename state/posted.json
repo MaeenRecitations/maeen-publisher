@@ -1877,7 +1877,11 @@
   "20270101-1600:threads": "18035857175865126",
   "20270101-1600:telegram": "848",
   "tawassul-2027-01-01-M21-maghrib-story:instagram-story": "17924004930498436",
-  "reel-744-v2-maghrib-story:instagram-story": "18081320501790030"
+  "reel-744-v2-maghrib-story:instagram-story": "18081320501790030",
+  "bookquote2-2027-01-01:instagram": "17964111642314859",
+  "bookquote2-2027-01-01:facebook": "1671288441466774",
+  "bookquote2-2027-01-01:telegram": "850",
+  "bookquote2-2027-01-01:threads": "17996475750086461"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -2301,7 +2305,8 @@
   "fri-2027-01-01-reel": "fri-2027-01-01-reel",
   "abshir-17": "abshir-20270101-1730",
   "bukhari-744-v2": "reel-744-v2",
-  "3c4cd135696344d0": "20270101-1600"
+  "3c4cd135696344d0": "20270101-1600",
+  "bookquote2-2027-01-01": "bookquote2-2027-01-01"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
