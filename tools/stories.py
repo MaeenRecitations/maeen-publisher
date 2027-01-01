@@ -30,10 +30,10 @@ def pick(items, d, prayer):
     if prayer == 'isha': return first(lambda i: i['when'][:10] == ds and i['when'][11:16] == '07:30' and i.get('slot', '').startswith('A Note for Your Heart'))
 
 def apply(doc_items, start):
-    items = [i for i in doc_items if not (i.get('prayer_story') and i['when'] >= start)]
+    items = [i for i in doc_items if not (i.get('prayer_story') and i['when'] >= start and not i.get('keep_story'))]   # keep_story: an extra Story added by hand
     removed = 0
     for it in items:       # feed items lose their own Story; old stand-alone story items (tasbeeh) go quiet
-        if it['when'] < start: continue
+        if it['when'] < start or it.get('keep_story'): continue
         if 'instagram-story' in it.get('platforms', []) or it.get('story_after_minutes') is not None:
             it['platforms'] = [p for p in it.get('platforms', []) if p != 'instagram-story']; it.pop('story_after_minutes', None); removed += 1
     d0 = date.fromisoformat(start[:10]); d1 = max(date.fromisoformat(i['when'][:10]) for i in items)

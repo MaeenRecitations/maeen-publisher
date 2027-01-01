@@ -23,6 +23,7 @@ OWN = {'m3-20270107-1400': ("In this world there is a paradise; whoever does not
        'm3-20270110-1400': ("These are limbs we guarded from sins when we were young, so Allah guarded them for us in old age. 🤍", "", ""),
        'm3-20270116-1400': ("Allah guards the faith of the believer who keeps His limits. He keeps away what would ruin it, in ways the believer may not notice, and may even dislike. 🤍", "", "")}   # the gate's wording, 30 and 31 Dec
 NOAR = {'m3-20270116-1400'}   # OWN texts that stand without the Arabic line (gate, 31 Dec)
+SWAP = {'reel-744-v2': (('يقولها بين', 'يقول هذا الدعاء بين'), ('said it in prayer', 'said this duaa in prayer'))}   # the duaa is not in the short text (gate, 31 Dec)
 REF = re.compile(r"\(([^()]*(?:\([^()]*\))?[^()]*\d[^()]*(?:\([^()]*\))?)\)\s*$")
 u = lambda t: len(t.encode('utf-16-le')) // 2
 J = lambda *p: '\n\n'.join(x.strip() for x in p if x and x.strip())
@@ -108,6 +109,7 @@ def apply(items, start, done=()):
         try: t = short(it)
         except Exception as e: t = None; odd.append((it['id'], repr(e)))
         if not t: odd.append((it['id'], it.get('slot'), 'left as it was')); continue
+        for x, y in SWAP.get(it['id'], ()): t = t.replace(x, y)
         cap = it['caption_fb'] or ''
         for p in cap.split('\n'):
             if CARE.search(p) and p.startswith('If ') and p not in t: t = J(t, p)
