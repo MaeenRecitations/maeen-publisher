@@ -3080,3 +3080,5 @@
 {"item": "20270101-1500-v2", "platform": "facebook", "result": "posted", "post_id": "1401148983091646_122118591789560793", "at": "2027-01-01T09:01:00+00:00"}
 {"item": "20270101-1500-v2", "platform": "threads", "result": "posted", "post_id": "18020314524005512", "at": "2027-01-01T09:02:07+00:00"}
 {"item": "20270101-1500-v2", "platform": "telegram", "result": "posted", "post_id": "838,839,840,841,842", "at": "2027-01-01T09:02:09+00:00"}
+{"item": "20270101-1500-v2", "platform": "instagram", "result": "first-comment", "comment_id": "17922931506261168", "at": "2027-01-01T09:07:08+00:00"}
+{"item": "20270101-1500-v2", "platform": "instagram", "result": "posted", "post_id": "17956279692143876", "at": "2027-01-01T09:07:08+00:00"}
