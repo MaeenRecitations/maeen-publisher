@@ -3132,3 +3132,8 @@
 {"item": "20270101-2030", "platform": "telegram", "result": "posted", "post_id": "852", "at": "2027-01-01T17:33:17+00:00"}
 {"item": "20270101-2030", "platform": "threads", "result": "posted", "post_id": "18175157227499422", "at": "2027-01-01T17:33:58+00:00"}
 {"item": "m3-20270115-2030", "platform": "instagram-trial", "result": "trial-posted", "post_id": "18480234973190663", "at": "2027-01-01T18:17:08+00:00"}
+{"item": "moment-ayah-20270101", "platform": "instagram", "result": "first-comment", "comment_id": "18087265805725777", "at": "2027-01-01T18:31:31+00:00"}
+{"item": "moment-ayah-20270101", "platform": "instagram", "result": "posted", "post_id": "17923332519500690", "at": "2027-01-01T18:31:31+00:00"}
+{"item": "moment-ayah-20270101", "platform": "facebook", "result": "posted", "post_id": "1334519955810132", "at": "2027-01-01T18:31:47+00:00"}
+{"item": "moment-ayah-20270101", "platform": "telegram", "result": "posted", "post_id": "853", "at": "2027-01-01T18:46:41+00:00"}
+{"item": "moment-ayah-20270101", "platform": "threads", "result": "posted", "post_id": "18142941496655850", "at": "2027-01-01T18:47:24+00:00"}
