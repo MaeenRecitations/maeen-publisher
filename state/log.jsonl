@@ -3051,3 +3051,4 @@
 {"item": "tawassul-2027-01-01-M21", "platform": "telegram", "result": "posted", "post_id": "829", "at": "2027-01-01T03:31:37+00:00"}
 {"item": "tawassul-2027-01-01-M21", "platform": "threads", "result": "posted", "post_id": "17962263618280584", "at": "2027-01-01T03:32:19+00:00"}
 {"item": "yt-hpfOCv-2SOE", "platform": "telegram", "result": "posted", "kind": "verse", "post_id": 830, "at": "2027-01-01T03:34:25+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2027-01-01T04:09:49+00:00"}
