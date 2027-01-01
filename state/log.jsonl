@@ -3143,3 +3143,8 @@
 {"item": "20270101-2230", "platform": "facebook", "result": "posted", "post_id": "1495627698774196", "at": "2027-01-01T19:31:26+00:00"}
 {"item": "20270101-2230", "platform": "telegram", "result": "posted", "post_id": "854", "at": "2027-01-01T19:31:31+00:00"}
 {"item": "20270101-2230", "platform": "threads", "result": "posted", "post_id": "18008456054805964", "at": "2027-01-01T19:32:13+00:00"}
+{"item": "verse-2027-01-01-2300", "platform": "instagram", "result": "first-comment", "comment_id": "18139777981898351", "at": "2027-01-01T20:01:07+00:00"}
+{"item": "verse-2027-01-01-2300", "platform": "instagram", "result": "posted", "post_id": "18671645893021085", "at": "2027-01-01T20:01:07+00:00"}
+{"item": "verse-2027-01-01-2300", "platform": "facebook", "result": "posted", "post_id": "1657375439411918", "at": "2027-01-01T20:01:21+00:00"}
+{"item": "verse-2027-01-01-2300", "platform": "telegram", "result": "posted", "post_id": "855", "at": "2027-01-01T20:16:32+00:00"}
+{"item": "verse-2027-01-01-2300", "platform": "threads", "result": "posted", "post_id": "18464371624130946", "at": "2027-01-01T20:17:12+00:00"}
