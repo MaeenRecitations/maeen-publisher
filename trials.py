@@ -16,7 +16,7 @@ LATE = timedelta(hours=6)       # a trial later than this is dropped
 HAND = "December (hand-scheduled on Instagram)"   # the normal Instagram post is scheduled in the app, so it is not in platforms
 
 def kind_of(it):
-    if it.get("kind") != "reel" or it.get("gate") == "hold" or it.get("ai_label") or it["id"].endswith("-fb"): return None
+    if it.get("kind") != "reel" or it.get("gate") == "hold" or it.get("ai_label") or it.get("trial_at") or it["id"].endswith("-fb"): return None
     if "instagram" not in it.get("platforms", []) and it.get("slot") != HAND: return None
     if it["id"].startswith("moment-ayah-"): return 0
     if it["when"][11:16] in ("09:00", "09:01", "16:00", "16:01", "20:30"): return 1
@@ -34,6 +34,8 @@ def plan(items, cfg):
     for d in days.values():
         d.sort(key=lambda x: (x[0], x[1]))
         out += [(t + timedelta(minutes=cfg["minutes_after_slot"]), it) for _, t, it in d[:cfg["per_day"]]]
+    # one-off: an item with its own "trial_at" time (Abdullatif, 2 Jan 2027: the English ad as a trial first, everywhere a week later)
+    out += [(datetime.fromisoformat(it["trial_at"]), it) for it in items if it.get("trial_at") and it.get("kind") == "reel" and it.get("gate") != "hold"]
     return sorted(out, key=lambda x: x[0])
 
 def run(items, state, now, P, tok, ig, month_root):
@@ -59,7 +61,8 @@ def run(items, state, now, P, tok, ig, month_root):
             used, total = P.ig_quota(tok, ig)
             if used >= total - 25: raise RuntimeError(f"daily limit kept free for normal posts ({used}/{total})")
             cid = P.call("POST", f"{P.G}/{ig}/media", media_type="REELS", video_url=P.url(it["files"][0]), caption=it["caption"],
-                         trial_params=json.dumps({"graduation_strategy": "MANUAL"}), access_token=tok)["id"]
+                         trial_params=json.dumps({"graduation_strategy": "MANUAL"}), access_token=tok,
+                         **({"is_ai_generated": "true"} if it.get("ai_label") else {}), **({"thumb_offset": it["cover_ms"]} if it.get("cover_ms") else {}))["id"]
             P.ig_wait(cid, tok, "trial reel")
             publishing = True
             r["media_id"] = P.call("POST", f"{P.G}/{ig}/media_publish", creation_id=cid, access_token=tok)["id"]
