@@ -3171,3 +3171,4 @@
 {"item": "aff-20270102-0730", "platform": "telegram", "result": "posted", "post_id": "860", "at": "2027-01-02T04:31:29+00:00"}
 {"item": "aff-20270102-0730", "platform": "threads", "result": "posted", "post_id": "17991789996124163", "at": "2027-01-02T04:32:10+00:00"}
 {"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2027-01-02T04:48:49+00:00"}
+{"item": "youtube", "platform": "telegram", "result": "error", "why": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCWWObQZjS2z69m86iv6bSAg", "at": "2027-01-02T05:53:27+00:00"}
