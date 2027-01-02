@@ -1955,7 +1955,11 @@
   "bookquote2-2027-01-02:facebook": "2098282560880959",
   "bookquote2-2027-01-02:telegram": "873",
   "bookquote2-2027-01-02:threads": "17951740347385538",
-  "aff-20270102-0730-isha-story:instagram-story": "18122055512015800"
+  "aff-20270102-0730-isha-story:instagram-story": "18122055512015800",
+  "litbook-2027-01-02:instagram": "17905769109681247",
+  "litbook-2027-01-02:facebook": "2288324202039650",
+  "litbook-2027-01-02:telegram": "874",
+  "litbook-2027-01-02:threads": "17982699656936306"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -2397,7 +2401,8 @@
   "87de2f438373ff2b": "20270102-1830",
   "abshir-18": "abshir-20270102-1730",
   "cc6c792810599a85": "20270102-1600",
-  "bookquote2-2027-01-02": "bookquote2-2027-01-02"
+  "bookquote2-2027-01-02": "bookquote2-2027-01-02",
+  "litbook-lb13": "litbook-2027-01-02"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
