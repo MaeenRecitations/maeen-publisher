@@ -1986,7 +1986,13 @@
   "tawassul-2027-01-02-N22:instagram": "17942905953412830",
   "tawassul-2027-01-02-N22:facebook": "1168495776071324",
   "tawassul-2027-01-02-N22:telegram": "880",
-  "tawassul-2027-01-02-N22:threads": "18063330341573899"
+  "tawassul-2027-01-02-N22:threads": "18063330341573899",
+  "ad-why-follow-ar-20270102:instagram": "18159716698526820",
+  "ad-why-follow-ar-20270102:facebook": "1743768630616344",
+  "ad-why-follow-ar-20270102:telegram": "881",
+  "ad-why-follow-ar-20270102:threads": "18177201112474599",
+  "ad-why-follow-ar-20270102:instagram-story": "18155071351683542",
+  "ad-why-follow-ar-20270102:facebook-story": "1905452783994940"
  },
  "keys": {
   "fri-2026-12-04-car": "fri-2026-12-04-car",
@@ -2435,7 +2441,8 @@
   "moment-ayah-21-87-88": "moment-ayah-20270102",
   "a5360aad9e44e750": "20270102-2230",
   "verse-19:65": "verse-2027-01-02-2300",
-  "tawassul-2-N22": "tawassul-2027-01-02-N22"
+  "tawassul-2-N22": "tawassul-2027-01-02-N22",
+  "ad-why-follow-ar-20270102": "ad-why-follow-ar-20270102"
  },
  "tried": {
   "tasbeeh-2026-12-08:instagram-story": "2026-12-08T19:22:30.908941+00:00",
@@ -3754,6 +3761,16 @@
    "media_id": "18131014844296342",
    "result": "posted",
    "at": "2027-01-02T19:15:58+00:00"
+  },
+  "ad-why-follow-en-20270108": {
+   "tried": "2027-01-02T20:50:53.480728+00:00",
+   "n": 1,
+   "normal_when": "2027-01-08T20:00:00+03:00",
+   "slot": "Announcement",
+   "file": "ads/ad-why-follow-en-20270108.mp4",
+   "media_id": "18138817444766746",
+   "result": "posted",
+   "at": "2027-01-02T20:54:47+00:00"
   }
  },
  "yt_fixed": {
