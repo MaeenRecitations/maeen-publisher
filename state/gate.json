@@ -8549,6 +8549,24 @@
    "report": "quality-gate/reports/screenshot-fixes-2026-12-21/STAGE-B.md",
    "stage": "B"
   },
+  "duaa-protect-lands-20270102": {
+   "checks": [
+    "text",
+    "sound",
+    "smooth",
+    "contrast",
+    "clearance",
+    "endcard",
+    "gemini",
+    "look"
+   ],
+   "files": {
+    "ads/duaa-protect-lands-20270102.mp4": "streams:8dd16dd20a4ab46b30233978589b69a3a52c245be79fa20f22280f152e0bf651"
+   },
+   "passed": "2027-01-02T19:13+03:00",
+   "report": "quality-gate/reports/duaa-fire-smoke-2027-01-02.md",
+   "stage": "B"
+  },
   "fri-2026-12-25-reel": {
    "checks": [
     "clearance2",
